@@ -1,6 +1,6 @@
 /* eslint-disable react/no-unknown-property */
 import { useGLTF, useTexture } from '@react-three/drei';
-import { useFrame, type ThreeEvent } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import {
   BallCollider,
   CuboidCollider,
@@ -9,12 +9,12 @@ import {
   useSphericalJoint,
 } from '@react-three/rapier';
 import type { RapierRigidBody as RapierBody } from '@react-three/rapier';
-import type { RefObject } from 'react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 
 import { drawBackCard, drawFrontCard } from './lanyardCardDrawing';
 import { createCardFaceGeometry, useCardTexture } from './lanyardCardGeometry';
+import { LanyardCardMesh } from './LanyardCardMesh';
 import {
   BACK_CARD_UV,
   FRONT_CARD_UV,
@@ -23,10 +23,10 @@ import {
 import { initMeshLine } from './lanyardSetup';
 import type {
   LanyardCardNodes,
-  LanyardDragOffset,
   LanyardRigidBody,
   MeshLineGeometryWithPoints,
 } from './lanyardTypes';
+import { useCardPressFlip } from './useCardPressFlip';
 
 import { useSharedState } from '@/app';
 import mathcoLogoPic from '@/assets/images/companies/mathco_logo.webp';
@@ -34,12 +34,6 @@ import profilePic from '@/assets/images/my/me-2.webp';
 import cardGLB from '@/assets/models/card.glb';
 
 initMeshLine();
-
-const asBodyRef = (ref: RefObject<RapierBody | null>) =>
-  ref as RefObject<RapierBody>;
-
-const getPointerElement = (event: ThreeEvent<PointerEvent>) =>
-  event.nativeEvent.target as HTMLElement;
 
 export interface LanyardBandProps {
   maxSpeed?: number;
@@ -49,20 +43,15 @@ export interface LanyardBandProps {
 
 export function LanyardBand({ maxSpeed = 50, minSpeed = 0, isMobile = false }) {
   const { isDarkTheme } = useSharedState();
+  // Rapier's joint hooks expect non-null body refs and only read them after
+  // mount, so the bodies are typed non-null here instead of cast per call.
   const band = useRef<THREE.Mesh | null>(null),
-    fixed = useRef<RapierBody | null>(null),
-    j1 = useRef<LanyardRigidBody | null>(null),
-    j2 = useRef<LanyardRigidBody | null>(null),
-    j3 = useRef<RapierBody | null>(null),
-    card = useRef<RapierBody | null>(null),
-    cardVisual = useRef<THREE.Group | null>(null),
-    pressState = useRef({
-      active: false,
-      pointerId: null as number | null,
-      startX: 0,
-      startY: 0,
-      maxDistance: 0,
-    });
+    fixed = useRef<RapierBody>(null!),
+    j1 = useRef<LanyardRigidBody>(null!),
+    j2 = useRef<LanyardRigidBody>(null!),
+    j3 = useRef<RapierBody>(null!),
+    card = useRef<RapierBody>(null!),
+    cardVisual = useRef<THREE.Group | null>(null);
 
   const vec = useMemo(() => new THREE.Vector3(), []),
     ang = useMemo(() => new THREE.Vector3(), []),
@@ -82,23 +71,19 @@ export function LanyardBand({ maxSpeed = 50, minSpeed = 0, isMobile = false }) {
   const profileTexture = useTexture(profilePic);
   const mathcoLogoTexture = useTexture(mathcoLogoPic);
 
-  const frontTexture = useCardTexture(
-    (ctx) =>
-      drawFrontCard(
-        ctx,
-        profileTexture.image as HTMLImageElement,
-        mathcoLogoTexture.image as HTMLImageElement,
-        isDarkTheme,
-      ),
-    FRONT_CARD_UV,
-    [profileTexture.image, mathcoLogoTexture.image, isDarkTheme],
+  const profileImage = profileTexture.image as HTMLImageElement;
+  const mathcoLogoImage = mathcoLogoTexture.image as HTMLImageElement;
+  const drawFront = useCallback(
+    (ctx: CanvasRenderingContext2D) =>
+      drawFrontCard(ctx, profileImage, mathcoLogoImage, isDarkTheme),
+    [profileImage, mathcoLogoImage, isDarkTheme],
   );
-
-  const backTexture = useCardTexture(
-    (ctx) => drawBackCard(ctx, isDarkTheme),
-    BACK_CARD_UV,
+  const drawBack = useCallback(
+    (ctx: CanvasRenderingContext2D) => drawBackCard(ctx, isDarkTheme),
     [isDarkTheme],
   );
+  const frontTexture = useCardTexture(drawFront, FRONT_CARD_UV);
+  const backTexture = useCardTexture(drawBack, BACK_CARD_UV);
   const { frontGeometry, backGeometry } = useMemo(
     () => ({
       frontGeometry: createCardFaceGeometry(nodes.card.geometry, 1),
@@ -107,105 +92,27 @@ export function LanyardBand({ maxSpeed = 50, minSpeed = 0, isMobile = false }) {
     [nodes.card.geometry],
   );
 
-  const [curve] = useState(
-    () =>
-      new THREE.CatmullRomCurve3([
-        new THREE.Vector3(),
-        new THREE.Vector3(),
-        new THREE.Vector3(),
-        new THREE.Vector3(),
-      ]),
-  );
-  const [dragged, drag] = useState<LanyardDragOffset>(false);
-  const [hovered, hover] = useState(false);
-  const [isFlipped, setIsFlipped] = useState(false);
+  const [curve] = useState(() => {
+    const c = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(),
+      new THREE.Vector3(),
+      new THREE.Vector3(),
+      new THREE.Vector3(),
+    ]);
+    c.curveType = 'chordal';
+    return c;
+  });
+  // Tap to flip, drag to pull the card around (pointer logic + cursors).
+  const { dragged, isFlipped, pointerHandlers } = useCardPressFlip(card);
   const flipTargetY = isFlipped ? Math.PI : 0;
-  const clickThreshold = 8;
 
-  useRopeJoint(asBodyRef(fixed), asBodyRef(j1), [[0, 0, 0], [0, 0, 0], 1.125]);
-  useRopeJoint(asBodyRef(j1), asBodyRef(j2), [[0, 0, 0], [0, 0, 0], 1.125]);
-  useRopeJoint(asBodyRef(j2), asBodyRef(j3), [[0, 0, 0], [0, 0, 0], 1.125]);
-  useSphericalJoint(asBodyRef(j3), asBodyRef(card), [
+  useRopeJoint(fixed, j1, [[0, 0, 0], [0, 0, 0], 1.125]);
+  useRopeJoint(j1, j2, [[0, 0, 0], [0, 0, 0], 1.125]);
+  useRopeJoint(j2, j3, [[0, 0, 0], [0, 0, 0], 1.125]);
+  useSphericalJoint(j3, card, [
     [0, 0, 0],
     [0, 2.25, 0],
   ]);
-
-  useEffect(() => {
-    if (hovered) {
-      document.body.style.cursor = dragged ? 'grabbing' : 'grab';
-      return () => void (document.body.style.cursor = 'auto');
-    }
-  }, [hovered, dragged]);
-
-  const clearPressState = useCallback(() => {
-    pressState.current.active = false;
-    pressState.current.pointerId = null;
-    pressState.current.startX = 0;
-    pressState.current.startY = 0;
-    pressState.current.maxDistance = 0;
-  }, []);
-
-  const handlePointerDown = useCallback(
-    (e: ThreeEvent<PointerEvent>) => {
-      getPointerElement(e).setPointerCapture(e.pointerId);
-      pressState.current.active = true;
-      pressState.current.pointerId = e.pointerId;
-      pressState.current.startX = e.clientX;
-      pressState.current.startY = e.clientY;
-      pressState.current.maxDistance = 0;
-      drag(
-        new THREE.Vector3()
-          .copy(e.point)
-          .sub(vec.copy(card.current?.translation() || new THREE.Vector3())),
-      );
-    },
-    [drag, card, vec],
-  );
-
-  const handlePointerMove = useCallback((e: ThreeEvent<PointerEvent>) => {
-    if (
-      !pressState.current.active ||
-      pressState.current.pointerId !== e.pointerId
-    ) {
-      return;
-    }
-
-    const distance = Math.hypot(
-      e.clientX - pressState.current.startX,
-      e.clientY - pressState.current.startY,
-    );
-    pressState.current.maxDistance = Math.max(
-      pressState.current.maxDistance,
-      distance,
-    );
-  }, []);
-
-  const handlePointerUp = useCallback(
-    (e: ThreeEvent<PointerEvent>) => {
-      const wasClick =
-        pressState.current.active &&
-        pressState.current.pointerId === e.pointerId &&
-        pressState.current.maxDistance <= clickThreshold;
-
-      getPointerElement(e).releasePointerCapture?.(e.pointerId);
-      drag(false);
-      clearPressState();
-
-      if (wasClick) {
-        setIsFlipped((prev) => !prev);
-      }
-    },
-    [drag, clearPressState, clickThreshold],
-  );
-
-  const handlePointerCancel = useCallback(
-    (e: ThreeEvent<PointerEvent>) => {
-      getPointerElement(e).releasePointerCapture?.(e.pointerId);
-      drag(false);
-      clearPressState();
-    },
-    [drag, clearPressState],
-  );
 
   useFrame((state, delta) => {
     if (dragged) {
@@ -267,7 +174,6 @@ export function LanyardBand({ maxSpeed = 50, minSpeed = 0, isMobile = false }) {
     }
   });
 
-  curve.curveType = 'chordal';
   // if (texture) {
   //   texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
   //   texture.anisotropy = 16;
@@ -296,62 +202,17 @@ export function LanyardBand({ maxSpeed = 50, minSpeed = 0, isMobile = false }) {
           <group
             scale={3.375}
             position={[0, -1.8, -0.075]}
-            onPointerOver={() => hover(true)}
-            onPointerOut={() => hover(false)}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerCancel}
+            {...pointerHandlers}
           >
-            <group ref={cardVisual}>
-              {/* ── FRONT FACE ───────────────────────────────────────── */}
-              <mesh geometry={frontGeometry}>
-                <meshPhysicalMaterial
-                  map={frontTexture}
-                  clearcoat={1}
-                  clearcoatRoughness={0.08}
-                  roughness={0.2}
-                  metalness={0}
-                  reflectivity={0.85}
-                  ior={1.45}
-                  side={THREE.FrontSide}
-                />
-              </mesh>
-
-              {/* ── BACK FACE ────────────────────────────────────────── */}
-              <mesh geometry={backGeometry}>
-                <meshPhysicalMaterial
-                  map={backTexture}
-                  clearcoat={1}
-                  clearcoatRoughness={0.08}
-                  roughness={0.2}
-                  metalness={0}
-                  reflectivity={0.85}
-                  ior={1.45}
-                  side={THREE.FrontSide}
-                />
-              </mesh>
-
-              {/* ── Clip & clamp (unchanged) ───────────────────────── */}
-              <mesh geometry={nodes.clip.geometry}>
-                <meshPhysicalMaterial
-                  color="#ffffff"
-                  metalness={1}
-                  roughness={0.05}
-                  clearcoat={1}
-                  envMapIntensity={3}
-                />
-              </mesh>
-              <mesh geometry={nodes.clamp.geometry}>
-                <meshPhysicalMaterial
-                  color="#ffffff"
-                  metalness={1}
-                  roughness={0.05}
-                  clearcoat={1}
-                  envMapIntensity={3}
-                />
-              </mesh>
-            </group>
+            <LanyardCardMesh
+              visualRef={cardVisual}
+              frontGeometry={frontGeometry}
+              backGeometry={backGeometry}
+              frontTexture={frontTexture}
+              backTexture={backTexture}
+              clipGeometry={nodes.clip.geometry}
+              clampGeometry={nodes.clamp.geometry}
+            />
           </group>
         </RigidBody>
       </group>

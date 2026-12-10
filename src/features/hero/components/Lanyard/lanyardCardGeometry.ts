@@ -7,10 +7,14 @@ import {
   setupCardTexture,
 } from './lanyardConstants';
 
+/**
+ * Paints a card face onto a canvas texture. The texture is rebuilt whenever
+ * `drawCard` or `uvRect` change identity, so callers should memoise `drawCard`
+ * with useCallback over the values it draws.
+ */
 export function useCardTexture(
   drawCard: (ctx: CanvasRenderingContext2D) => void,
   uvRect: { x: number; y: number; width: number; height: number },
-  deps: unknown[] = [],
 ) {
   const texture = useMemo(() => {
     const canvas = document.createElement('canvas');
@@ -20,8 +24,7 @@ export function useCardTexture(
     if (!ctx) return null;
     drawCard(ctx);
     return setupCardTexture(new THREE.CanvasTexture(canvas), uvRect);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [drawCard, uvRect, ...deps]);
+  }, [drawCard, uvRect]);
 
   useEffect(() => {
     return () => {

@@ -261,6 +261,13 @@
   pointer-events: none;
 }
 
+/* Mobile/tablet: once the visitor opens the ID card, lift the lanyard layer
+   above .headline and .stats-container (z 100 on phones, 1000 on tablets) so
+   the card and its "Snap up" button receive taps. Desktop never sets this. */
+.image-container:has(.lanyard-container[data-raised='true']) {
+  z-index: 1001;
+}
+
 /* ── old image-card styles kept but unused (image replaced by Lanyard) ── */
 .image-card,
 .image-card-part-one,
@@ -493,6 +500,8 @@
     background-color 0.3s ease,
     border-color 0.3s ease;
   border-top: 1px solid var(--theme-dark-bg);
+  /* Native <button>: keep the text alignment of the old div wrapper */
+  text-align: inherit;
 }
 
 .hero-section-scroll-container.dark {

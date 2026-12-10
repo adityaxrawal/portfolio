@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { HiLocationMarker, HiArrowDown } from 'react-icons/hi';
 import { LuAsterisk } from 'react-icons/lu';
@@ -61,9 +61,18 @@ const HeroSection = ({
       // Save the original HTML to restore structure on cleanup
       const originalHTML = el.innerHTML;
       const words = el.innerText.split(' ').filter(Boolean);
-      el.innerHTML = words
-        .map((w) => `<span class="gsap-word" style="display:inline-block;overflow:hidden;">${w}</span>`)
-        .join(' ');
+      // Build real DOM nodes with textContent (never re-parse text as HTML).
+      const fragment = document.createDocumentFragment();
+      words.forEach((w, i) => {
+        if (i > 0) fragment.append(' ');
+        const span = document.createElement('span');
+        span.className = 'gsap-word';
+        span.style.display = 'inline-block';
+        span.style.overflow = 'hidden';
+        span.textContent = w;
+        fragment.append(span);
+      });
+      el.replaceChildren(fragment);
       return { el, originalHTML };
     };
 
@@ -89,7 +98,7 @@ const HeroSection = ({
   }, [prefersReducedMotion]);
 
   return (
-    <motion.section
+    <m.section
       className="hero-section-wrapper"
       style={{ width: '100%', height: '100%', position: 'relative' }}
       initial="hidden"
@@ -103,7 +112,7 @@ const HeroSection = ({
         <div ref={headlineRef} className="headline">
           {/* --- ORIGINAL TEXT CONTENT BELOW --- */}
           <section className="headline-header">
-            <motion.div
+            <m.div
               className="headline-pre-title"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -115,7 +124,7 @@ const HeroSection = ({
               <span className="headline-pre-title-text">
                 Bengaluru, India <HiLocationMarker className="location-icon" />
               </span>
-            </motion.div>
+            </m.div>
             <div className="headline-title">
               <RevealHeading delay={0.2} as="h1" className="headline-text-1">नमस्ते.</RevealHeading>
               <RevealHeading delay={0.25} as="h1" className="headline-text-2">I build software</RevealHeading>
@@ -219,8 +228,8 @@ const HeroSection = ({
               <span>TECH STACK</span>
             </div>
             <div className="tech-tags">
-              {TECH_STACK_TAGS.map((tech, i) => (
-                <div key={i} className="tech-tag-reveal-wrapper">
+              {TECH_STACK_TAGS.map((tech) => (
+                <div key={tech} className="tech-tag-reveal-wrapper">
                   <span className="tech-tag">
                     {tech}
                   </span>
@@ -267,33 +276,31 @@ const HeroSection = ({
           </RevealBox>
         </section>
       </div>
-      <div
+      <button
+        type="button"
         className={`hero-section-scroll-container ${isDarkTheme ? 'dark' : ''}`}
         onClick={() => goToSlide?.(1)}
-        role="button"
-        tabIndex={0}
         aria-label="Scroll to next section"
-        onKeyDown={(e) => e.key === 'Enter' && goToSlide?.(1)}
         style={{ cursor: 'pointer' }}
       >
-        <div className="scroll-indicator-left">
-          <div className="scroll-arrow-circle">
+        <span className="scroll-indicator-left">
+          <span className="scroll-arrow-circle">
             <HiArrowDown className="scroll-arrow-icon" />
-          </div>
-          <div className="scroll-text-block">
+          </span>
+          <span className="scroll-text-block">
             <span className="scroll-text-main">SCROLL TO EXPLORE</span>
             <span className="scroll-text-sub">
               Deployments, Projects & more
             </span>
-          </div>
-        </div>
+          </span>
+        </span>
 
-        <div className="scroll-indicator-right">
+        <span className="scroll-indicator-right">
           <span className="scroll-text-open">Open to what comes next.</span>
           <LuAsterisk className="scroll-asterisk-icon" />
-        </div>
-      </div>
-    </motion.section>
+        </span>
+      </button>
+    </m.section>
   );
 };
 
