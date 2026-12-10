@@ -17,6 +17,27 @@
   box-sizing: border-box;
 }
 
+/* The backdrop is a native <dialog>: undo the browser's default dialog box
+   (centered fit-content card with border/padding) so it stays full-screen. */
+dialog.contact-modal-backdrop {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: none;
+  color: inherit;
+}
+
+dialog.contact-modal-backdrop:not([open]) {
+  display: none;
+}
+
+/* The dialog element itself draws the dim + blur, so hide the default ::backdrop */
+dialog.contact-modal-backdrop::backdrop {
+  background: transparent;
+}
+
 .contact-info-modal {
   display: flex;
   flex-direction: column;

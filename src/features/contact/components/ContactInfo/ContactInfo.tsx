@@ -1,4 +1,12 @@
-import { memo, useCallback, useEffect, useState } from 'react';
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import {
   DAILY_CONTACT_LIMIT,
@@ -32,26 +40,48 @@ const ContactInfo = memo(({ open, onClose }: ContactInfoProps) => {
     }
   }, [open, clearAlert]);
 
-  useEffect(() => {
-    if (!open) {
-      return undefined;
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  // Latest onClose for the native listener, without re-running the open effect.
+  const requestClose = useEffectEvent(() => onClose());
+
+  // Open as a native modal dialog: the browser traps focus, makes the page
+  // behind inert and fires `cancel` on Escape. Layout effect so it is modal
+  // before the first paint.
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return undefined;
+
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+
+    if (!dialog.open && typeof dialog.showModal === 'function') {
+      dialog.showModal();
     }
+    // Intentional initial focus: the Subject field ("To" is fixed/disabled).
+    dialog.querySelector<HTMLElement>('input:not([disabled])')?.focus();
 
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
+    // Click on the dimmed area around the compose window (the dialog element
+    // itself, not its content) closes it. Keyboard users close with Escape.
+    const handleBackdropClick = (event: MouseEvent) => {
+      if (event.target === dialog) requestClose();
     };
+    dialog.addEventListener('click', handleBackdropClick);
 
-    window.addEventListener('keydown', handleEscape);
-    return () => window.removeEventListener('keydown', handleEscape);
-  }, [onClose, open]);
+    return () => {
+      dialog.removeEventListener('click', handleBackdropClick);
+      if (dialog.open) dialog.close();
+      // Return focus to whatever opened the modal (e.g. the contact button).
+      if (previouslyFocused?.isConnected) previouslyFocused.focus();
+    };
+  }, [open]);
 
-  const handleBackdropClick = useCallback(
-    (event: React.MouseEvent | React.KeyboardEvent) => {
-      if (event.target === event.currentTarget) {
-        onClose();
-      }
+  // Escape: keep React in control of closing instead of the browser.
+  const handleCancel = useCallback(
+    (event: React.SyntheticEvent<HTMLDialogElement>) => {
+      event.preventDefault();
+      onClose();
     },
     [onClose],
   );
@@ -111,7 +141,15 @@ const ContactInfo = memo(({ open, onClose }: ContactInfoProps) => {
   if (!open) return null;
 
   return (
-    <>
+    <dialog
+      ref={dialogRef}
+      className="contact-modal-backdrop"
+      aria-labelledby="contact-compose-title"
+      onCancel={handleCancel}
+      onClose={onClose}
+    >
+      {/* Inside the dialog: a modal dialog renders in the top layer and makes
+          everything outside it inert, so the alert must live in here. */}
       {alert.message && (
         <Alert
           message={alert.message}
@@ -123,37 +161,21 @@ const ContactInfo = memo(({ open, onClose }: ContactInfoProps) => {
       )}
 
       <div
-        className="contact-modal-backdrop"
-        onClick={handleBackdropClick}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            handleBackdropClick(event);
-          }
-        }}
-        role="button"
-        tabIndex={0}
-        aria-label="Close compose window"
+        className={`contact-info-modal contact-compose-modal ${
+          isDarkTheme ? 'dark' : 'light'
+        }`}
       >
-        <div
-          className={`contact-info-modal contact-compose-modal ${
-            isDarkTheme ? 'dark' : 'light'
-          }`}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="contact-compose-title"
-        >
-          <h2 id="contact-compose-title" className="sr-only">
-            Compose message
-          </h2>
-          <ContactForm
-            onSubmit={handleFormSubmit}
-            isSubmitting={isSubmitting}
-            onClose={onClose}
-            notify={notify}
-          />
-        </div>
+        <h2 id="contact-compose-title" className="sr-only">
+          Compose message
+        </h2>
+        <ContactForm
+          onSubmit={handleFormSubmit}
+          isSubmitting={isSubmitting}
+          onClose={onClose}
+          notify={notify}
+        />
       </div>
-    </>
+    </dialog>
   );
 });
 
