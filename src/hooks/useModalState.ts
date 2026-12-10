@@ -4,6 +4,14 @@ const BODY_STYLE_DEFAULTS = { overflow: '', paddingRight: '' };
 
 export const useModalState = (open: boolean, onClose: () => void) => {
   const [currentStep, setCurrentStep] = useState('options');
+  // Each time the modal closes, go back to the first step so it reopens fresh.
+  // Done while rendering (React's "adjust state when a prop changes" pattern)
+  // instead of in an effect, which would paint the stale step first.
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (!open) setCurrentStep('options');
+  }
   const bodyStylesRef = useRef(BODY_STYLE_DEFAULTS);
   const onCloseRef = useRef(onClose);
 
@@ -38,8 +46,7 @@ export const useModalState = (open: boolean, onClose: () => void) => {
         document.removeEventListener('keydown', handleKeyDown);
       };
     }
-
-    setCurrentStep('options');
+    return undefined;
   }, [open, handleKeyDown]);
 
   const handleBackdropClick = useCallback((e: React.MouseEvent) => {

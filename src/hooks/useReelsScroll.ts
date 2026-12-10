@@ -1,5 +1,34 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 
+/** Elements whose own Space/Enter activation must win over slide navigation. */
+const INTERACTIVE_SELECTOR = [
+  'button',
+  'a[href]',
+  'summary',
+  '[role="button"]',
+  '[role="link"]',
+  '[role="tab"]',
+  '[role="checkbox"]',
+  '[role="switch"]',
+  '[role="menuitem"]',
+  '[role="option"]',
+].join(',');
+
+/** Nearest ancestor (including `el`) that scrolls vertically, if any. */
+function findScrollableParent(el: HTMLElement | null): HTMLElement | null {
+  if (!el || el === document.body || el === document.documentElement)
+    return null;
+
+  const hasOverflow = el.scrollHeight > el.clientHeight;
+  const style = window.getComputedStyle(el);
+  const isScrollable =
+    style.overflowY === 'auto' || style.overflowY === 'scroll';
+
+  if (hasOverflow && isScrollable) return el;
+
+  return findScrollableParent(el.parentElement);
+}
+
 /**
  * useReelsScroll
  *
@@ -39,24 +68,6 @@ export function useReelsScroll(totalSlides: number, duration = 600) {
       }
     },
     [totalSlides, duration],
-  );
-
-  // Helper to recursively find the nearest scrollable parent
-  const findScrollableParent = useCallback(
-    (el: HTMLElement | null): HTMLElement | null => {
-      if (!el || el === document.body || el === document.documentElement)
-        return null;
-
-      const hasOverflow = el.scrollHeight > el.clientHeight;
-      const style = window.getComputedStyle(el);
-      const isScrollable =
-        style.overflowY === 'auto' || style.overflowY === 'scroll';
-
-      if (hasOverflow && isScrollable) return el;
-
-      return findScrollableParent(el.parentElement);
-    },
-    [],
   );
 
   // ── Event Listeners ───────────────────────────────────────────────────────
@@ -118,8 +129,11 @@ export function useReelsScroll(totalSlides: number, duration = 600) {
     const handleTouchEnd = (e: TouchEvent) => {
       if (touchStartY.current === null || isAnimating.current) return;
 
-      const deltaY = touchStartY.current - e.changedTouches[0].clientY;
+      const endTouch = e.changedTouches[0];
+      const startY = touchStartY.current;
       touchStartY.current = null;
+      if (!endTouch) return;
+      const deltaY = startY - endTouch.clientY;
 
       if (Math.abs(deltaY) < 20) return;
 
@@ -148,8 +162,28 @@ export function useReelsScroll(totalSlides: number, duration = 600) {
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Allow natural browser behavior for inputs/textareas
-      if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName))
+      // Allow natural browser behavior while typing (inputs, textareas, selects
+      // and rich-text editors like the contact message box), and never navigate
+      // slides behind an open modal dialog.
+      const target = e.target as HTMLElement;
+      if (
+        ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) ||
+        target.isContentEditable ||
+        target.closest?.('dialog[open]')
+      )
+        return;
+
+      // A control already handled this key (e.g. a role="button" calling
+      // preventDefault), so it isn't a page-level navigation key press.
+      if (e.defaultPrevented) return;
+
+      // Space (and Enter) press a focused button, link or tab. Don't hijack it
+      // to change slides, otherwise the control can never be activated by
+      // keyboard.
+      if (
+        (e.key === ' ' || e.key === 'Enter') &&
+        target.closest?.(INTERACTIVE_SELECTOR)
+      )
         return;
 
       if (isAnimating.current) return;
@@ -193,7 +227,7 @@ export function useReelsScroll(totalSlides: number, duration = 600) {
       window.removeEventListener('resize', handleResize);
       container.removeEventListener('transitionend', handleTransitionEnd);
     };
-  }, [totalSlides, findScrollableParent, goToSlide]);
+  }, [totalSlides, goToSlide]);
 
   return { activeIndex, containerRef, goToSlide };
 }

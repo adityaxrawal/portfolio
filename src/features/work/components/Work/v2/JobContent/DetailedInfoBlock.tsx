@@ -44,16 +44,14 @@ export const DetailedInfoBlock: FC<DetailedInfoBlockProps> = ({ sections }) => (
               </span>
               <span className="jc-domain-separator-line" />
             </div>
-            <div
+            <ul
               className="jc-domain-chips"
-              role="list"
               aria-label="Architecture domains"
             >
               {section.domains.map((domain) => (
-                <div
+                <li
                   key={domain.label}
                   className="jc-domain-chip"
-                  role="listitem"
                   style={
                     {
                       '--chip-color': domain.color ?? '#64748b',
@@ -64,9 +62,9 @@ export const DetailedInfoBlock: FC<DetailedInfoBlockProps> = ({ sections }) => (
                     {domain.icon}
                   </span>
                   <span className="jc-domain-chip-label">{domain.label}</span>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         )}
 

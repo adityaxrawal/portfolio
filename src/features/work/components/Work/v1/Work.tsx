@@ -10,29 +10,27 @@ import leadsquaredLogo from '@/assets/images/companies/lsq.webp';
 import mathcoLogo from '@/assets/images/companies/mathco.webp';
 import wiproLogo from '@/assets/images/companies/wipro.webp';
 
+/** Image box size for the current viewport: (innerWidth − 10%) / 2 at 1.8:1. */
+const getImageDimensions = () => {
+  const width = (window.innerWidth * 0.9) / 2;
+  return { width, height: width / 1.8 };
+};
+
 const Work = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const imagesRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const [isPinned, setIsPinned] = useState(false);
   const [isHeadingOverflowing, setHeadingOverflowing] = useState(false);
-  const [imageDimensions, setImageDimensions] = useState({
-    width: 0,
-    height: 0,
-  });
+  // Measured once on first render, then kept in sync by the resize listener.
+  const [imageDimensions, setImageDimensions] = useState(getImageDimensions);
   // const { isDarkTheme, backgroundColor, setBackgroundColor } = useSharedState();
 
-  const calculateImageDimensions = useCallback(() => {
-    const width = (window.innerWidth * 0.9) / 2; // (innerWidth - 10%)/2
-    const height = width / 1.8; // height = width/2.2
-    setImageDimensions({ width, height });
-  }, []);
-
   useEffect(() => {
-    calculateImageDimensions();
-    window.addEventListener('resize', calculateImageDimensions);
-    return () => window.removeEventListener('resize', calculateImageDimensions);
-  }, [calculateImageDimensions]);
+    const handleResize = () => setImageDimensions(getImageDimensions());
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const handleScroll = useCallback(async () => {
     if (!sectionRef.current || !imagesRef.current || !textRef.current) return;
@@ -100,9 +98,9 @@ const Work = () => {
         <div className="work-container">
           <div className="work-container-text" ref={textRef}>
             {WorkExperience.map(
-              ({ companyName, title, years, description }, index) => {
+              ({ companyName, title, years, description }) => {
                 return (
-                  <article className="work-text" key={index}>
+                  <article className="work-text" key={`${companyName}-${years}`}>
                     <div className="work-text-details">
                       <header className="work-details-headings">
                         <div className="work-details-heading-container">

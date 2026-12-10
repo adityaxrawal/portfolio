@@ -1,4 +1,4 @@
-import { RefObject, useEffect, useRef } from 'react';
+import { RefObject, useEffect, useRef, useState } from 'react';
 
 interface UseWorkSectionScrollOptions {
   containerRef: RefObject<HTMLDivElement | null>;
@@ -15,7 +15,10 @@ export function useWorkSectionScroll({
   setActiveJob,
   setDirection,
 }: UseWorkSectionScrollOptions) {
-  const lastSnapTime = useRef(Date.now());
+  // Mount time, read once (lazy initializer) so Date.now() doesn't run every render.
+  // Seeds the snap cooldown so an immediate wheel/touch right after mount is ignored.
+  const [mountedAt] = useState(() => Date.now());
+  const lastSnapTimeRef = useRef(mountedAt);
   const touchStartY = useRef<number | null>(null);
   const activeJobRef = useRef(activeJob);
 
@@ -50,7 +53,7 @@ export function useWorkSectionScroll({
 
     const handleWheel = (e: WheelEvent) => {
       const now = Date.now();
-      const timeSinceLastSnap = now - lastSnapTime.current;
+      const timeSinceLastSnap = now - lastSnapTimeRef.current;
 
       if (timeSinceLastSnap < 1000) {
         e.preventDefault();
@@ -73,9 +76,9 @@ export function useWorkSectionScroll({
           e.stopPropagation();
           setDirection(1);
           setActiveJob(currentJob + 1);
-          lastSnapTime.current = Date.now();
+          lastSnapTimeRef.current = Date.now();
         } else {
-          lastSnapTime.current = Date.now();
+          lastSnapTimeRef.current = Date.now();
         }
       } else if (e.deltaY < 0) {
         if (currentJob > 0) {
@@ -83,9 +86,9 @@ export function useWorkSectionScroll({
           e.stopPropagation();
           setDirection(-1);
           setActiveJob(currentJob - 1);
-          lastSnapTime.current = Date.now();
+          lastSnapTimeRef.current = Date.now();
         } else {
-          lastSnapTime.current = Date.now();
+          lastSnapTimeRef.current = Date.now();
         }
       }
     };
@@ -96,11 +99,14 @@ export function useWorkSectionScroll({
 
     const handleTouchEnd = (e: TouchEvent) => {
       if (touchStartY.current === null) return;
-      const deltaY = touchStartY.current - e.changedTouches[0].clientY;
+      const endTouch = e.changedTouches[0];
+      const startY = touchStartY.current;
       touchStartY.current = null;
+      if (!endTouch) return;
+      const deltaY = startY - endTouch.clientY;
 
       const now = Date.now();
-      const timeSinceLastSnap = now - lastSnapTime.current;
+      const timeSinceLastSnap = now - lastSnapTimeRef.current;
 
       if (timeSinceLastSnap < 1000) {
         e.stopPropagation();
@@ -121,18 +127,18 @@ export function useWorkSectionScroll({
           e.stopPropagation();
           setDirection(1);
           setActiveJob(currentJob + 1);
-          lastSnapTime.current = Date.now();
+          lastSnapTimeRef.current = Date.now();
         } else {
-          lastSnapTime.current = Date.now();
+          lastSnapTimeRef.current = Date.now();
         }
       } else if (deltaY < 0) {
         if (currentJob > 0) {
           e.stopPropagation();
           setDirection(-1);
           setActiveJob(currentJob - 1);
-          lastSnapTime.current = Date.now();
+          lastSnapTimeRef.current = Date.now();
         } else {
-          lastSnapTime.current = Date.now();
+          lastSnapTimeRef.current = Date.now();
         }
       }
     };
@@ -150,5 +156,5 @@ export function useWorkSectionScroll({
     };
   }, [containerRef, setActiveJob, setDirection, totalJobs]);
 
-  return { lastSnapTime };
+  return { lastSnapTimeRef };
 }

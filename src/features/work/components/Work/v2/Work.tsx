@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { useState, useRef, useEffect, useCallback } from 'react';
 
 import {
@@ -47,7 +47,7 @@ const Work = ({
   const containerRef = useRef<HTMLDivElement>(null);
 
   const totalJobs = WorkExperience.length;
-  const { lastSnapTime } = useWorkSectionScroll({
+  const { lastSnapTimeRef } = useWorkSectionScroll({
     containerRef,
     totalJobs,
     activeJob,
@@ -62,8 +62,7 @@ const Work = ({
   useEffect(() => {
     if (globalActiveIndex === 1 && previousGlobalIndex.current !== 1) {
       // Transitioned INTO Work section — reset momentum guard.
-      // lastSnapTime is a stable ref; it doesn't need to be in the dep array.
-      lastSnapTime.current = Date.now();
+      lastSnapTimeRef.current = Date.now();
 
       if (previousGlobalIndex.current < 1) {
         // Coming from Hero
@@ -76,21 +75,20 @@ const Work = ({
       }
     }
     previousGlobalIndex.current = globalActiveIndex;
-  }, [globalActiveIndex, totalJobs]); // eslint-disable-line react-hooks/exhaustive-deps
-  // ↑ lastSnapTime.current intentionally omitted — it's a stable ref mutation, not state
+  }, [globalActiveIndex, totalJobs, lastSnapTimeRef]);
 
   const handleJobSelect = useCallback(
     (idx: number) => {
       if (idx > activeJob) setDirection(1);
       else if (idx < activeJob) setDirection(-1);
       setActiveJob(idx);
-      lastSnapTime.current = Date.now();
+      lastSnapTimeRef.current = Date.now();
     },
-    [activeJob, lastSnapTime],
+    [activeJob, lastSnapTimeRef],
   );
 
   return (
-    <motion.div
+    <m.div
       className={`work-v2-section ${isDarkTheme ? 'dark' : 'light'}`}
       ref={containerRef}
       style={{ width: '100%', height: '100%' }}
@@ -124,7 +122,7 @@ const Work = ({
         {/* CONTENT AREA */}
         <div className="work-v2-content">
           <AnimatePresence mode="wait" custom={direction}>
-            <motion.div
+            <m.div
               key={activeJob}
               custom={direction}
               variants={CONTENT_VARIANTS}
@@ -137,7 +135,7 @@ const Work = ({
               <JobContent
                 job={WorkExperience[activeJob] as WorkExperienceItem}
               />
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </div>
       </div>
@@ -158,7 +156,7 @@ const Work = ({
         setActiveJob={setActiveJob}
         setDirection={setDirection}
       />
-    </motion.div>
+    </m.div>
   );
 };
 
