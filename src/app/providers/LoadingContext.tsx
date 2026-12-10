@@ -15,7 +15,7 @@ interface LoadingState {
   resolveTask: (taskId: string) => void;
 }
 
-export const LoadingContext = createContext<LoadingState | undefined>(undefined);
+const LoadingContext = createContext<LoadingState | undefined>(undefined);
 
 export const LoadingProvider = ({ children }: { children: ReactNode }) => {
   // Define initial critical tasks that the app *must* wait for

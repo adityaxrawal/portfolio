@@ -37,7 +37,7 @@ const CompaniesTable = () => {
         {filteredCompanies.map((company: Company, index) => (
           <RevealBox 
             delay={0.2 + (index % 10) * 0.05} 
-            key={`${company.name}-${index}`}
+            key={company.name}
             className="company-card-wrapper"
           >
             <a

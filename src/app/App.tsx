@@ -1,4 +1,5 @@
 import { Analytics } from '@vercel/analytics/react';
+import { LazyMotion, domAnimation } from 'framer-motion';
 import { useCallback, useEffect, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { BrowserRouter as Router } from 'react-router-dom';
@@ -28,15 +29,19 @@ function App() {
   useKonamiCode(triggerEasterEgg);
 
   return (
-    <Router>
-      <LoadingProvider>
-        <AppProvider>
-          <Analytics />
-          {showEasterEgg && <EasterEgg onComplete={handleEasterEggComplete} />}
-          <ThemedApp />
-        </AppProvider>
-      </LoadingProvider>
-    </Router>
+    // LazyMotion + `m` components load only the animation features the app uses
+    // (no drag/pan/layout), instead of the full `motion` bundle.
+    <LazyMotion features={domAnimation}>
+      <Router>
+        <LoadingProvider>
+          <AppProvider>
+            <Analytics />
+            {showEasterEgg && <EasterEgg onComplete={handleEasterEggComplete} />}
+            <ThemedApp />
+          </AppProvider>
+        </LoadingProvider>
+      </Router>
+    </LazyMotion>
   );
 }
 

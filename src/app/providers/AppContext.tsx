@@ -15,10 +15,10 @@ interface ViewState {
 }
 
 // Create contexts
-export const SharedStateContext = createContext<SharedState | undefined>(
+const SharedStateContext = createContext<SharedState | undefined>(
   undefined,
 );
-export const ViewContext = createContext<ViewState | undefined>(undefined);
+const ViewContext = createContext<ViewState | undefined>(undefined);
 
 // Initial values loader: defaults to dark theme unless explicitly set to 'light'
 const getInitialTheme = (): boolean => {
