@@ -1,5 +1,5 @@
-import { motion, useInView, type MotionProps } from 'framer-motion';
-import { useRef, ReactNode, ElementType } from 'react';
+import { m, useInView, type MotionProps } from 'framer-motion';
+import { useMemo, useRef, ReactNode, ElementType } from 'react';
 
 import { useIsSlideActive } from '../SnapLayout/SlideActiveContext';
 import './Animations.css';
@@ -18,7 +18,15 @@ export const RevealButton = ({ children, delay = 0, className = '', as = 'div' }
 
   const shouldAnimate = isInView && isSlideActive;
 
-  const MotionTag = motion.create(as as Parameters<typeof motion.create>[0]) as React.ComponentType<MotionProps & { className?: string; ref?: React.Ref<HTMLElement> }>;
+  // Create the motion component once per `as` value. Calling m.create on every
+  // render would produce a new component type each time, remounting the subtree.
+  const MotionTag = useMemo(
+    () =>
+      m.create(as as Parameters<typeof m.create>[0]) as React.ComponentType<
+        MotionProps & { className?: string; ref?: React.Ref<HTMLElement> }
+      >,
+    [as],
+  );
 
   return (
     <MotionTag
@@ -26,13 +34,12 @@ export const RevealButton = ({ children, delay = 0, className = '', as = 'div' }
       className={`reveal-btn-wrapper ${className}`}
       initial={{ opacity: 0, scale: 0.8, y: 10 }}
       animate={shouldAnimate ? { opacity: 1, scale: 1, y: 0 } : {}}
-      transition={{ 
-        duration: 0.5, 
-        delay, 
-        type: 'spring', 
-        stiffness: 400, 
-        damping: 15 
-      }} // Highly elastic pop
+      transition={{
+        delay,
+        type: 'spring',
+        stiffness: 400,
+        damping: 15,
+      }} // Highly elastic pop (physics spring: stiffness/damping, no duration)
     >
       {children}
     </MotionTag>

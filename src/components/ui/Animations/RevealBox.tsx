@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion';
+import { m, useInView } from 'framer-motion';
 import { useRef, ReactNode } from 'react';
 
 import { useIsSlideActive } from '../SnapLayout/SlideActiveContext';
@@ -18,7 +18,7 @@ export const RevealBox = ({ children, delay = 0, className = '' }: Props) => {
   const shouldAnimate = isInView && isSlideActive;
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       className={`reveal-box-wrapper ${className}`}
       initial={{ opacity: 0, scale: 0.95, rotateX: 10, y: 20 }}
@@ -27,6 +27,6 @@ export const RevealBox = ({ children, delay = 0, className = '' }: Props) => {
       style={{ transformStyle: 'preserve-3d', perspective: 1000 }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 };

@@ -1,6 +1,6 @@
 import { geoMercator, geoPath } from 'd3-geo';
 import type { GeoPermissibleObjects } from 'd3-geo';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useMemo } from 'react';
 
 import worldData from './world.json';
@@ -73,8 +73,8 @@ export const WorldMap = () => {
                 if (feature.properties.name === 'Antarctica') return null;
 
                 return (
-                  <motion.path
-                    key={`path-${i}`}
+                  <m.path
+                    key={feature.properties.name}
                     d={
                       pathGenerator(
                         feature as unknown as GeoPermissibleObjects,
@@ -97,8 +97,8 @@ export const WorldMap = () => {
               0, 0,
             ];
             return (
-              <motion.circle
-                key={`city-${i}`}
+              <m.circle
+                key={city.name}
                 cx={x}
                 cy={y}
                 r="3"
@@ -125,7 +125,7 @@ export const WorldMap = () => {
         </div>
 
         {/* Location Card */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.5 }}
@@ -140,7 +140,7 @@ export const WorldMap = () => {
             <span className="location-card-city">Bengaluru, India</span>
           </div>
           <div className="location-card-timezone">GMT +5:30</div>
-        </motion.div>
+        </m.div>
       </div>
     </div>
   );

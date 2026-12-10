@@ -1,4 +1,4 @@
-import React, { useRef, useCallback } from 'react';
+import React, { useRef, useCallback, useMemo } from 'react';
 
 import { SnapScrollContext } from './SnapScrollContext';
 import { SnapSlide } from './SnapSlide';
@@ -18,8 +18,11 @@ export const SnapLayout: React.FC<{ children: React.ReactNode[] }> = ({
   children,
 }) => {
   const { isDarkTheme } = useSharedState();
+  // Children.toArray gives every slide a stable React key (keeping any key the
+  // parent set) and drops null/false children, so count and keys stay in sync.
+  const slides = React.Children.toArray(children) as React.ReactElement[];
   const { activeIndex, containerRef, goToSlide } = useReelsScroll(
-    children.length,
+    slides.length,
   );
   const transitionRef = useRef<SlideTransitionHandle | null>(null);
 
@@ -35,6 +38,16 @@ export const SnapLayout: React.FC<{ children: React.ReactNode[] }> = ({
     [goToSlide],
   );
 
+  // Stable context value: consumers only re-render when these actually change.
+  const snapScrollValue = useMemo(
+    () => ({
+      activeIndex,
+      goToSlide: handleGoToSlide,
+      totalSlides: slides.length,
+    }),
+    [activeIndex, handleGoToSlide, slides.length],
+  );
+
   // Expose for testing/automation
   React.useEffect(() => {
     (
@@ -48,13 +61,7 @@ export const SnapLayout: React.FC<{ children: React.ReactNode[] }> = ({
   }, [handleGoToSlide]);
 
   return (
-    <SnapScrollContext.Provider
-      value={{
-        activeIndex,
-        goToSlide: handleGoToSlide,
-        totalSlides: children.length,
-      }}
-    >
+    <SnapScrollContext.Provider value={snapScrollValue}>
       {/* Custom grid-based architectural cursor */}
       <GridCursor />
 
@@ -62,7 +69,7 @@ export const SnapLayout: React.FC<{ children: React.ReactNode[] }> = ({
       <SlideTransition handleRef={transitionRef} isDark={isDarkTheme} />
 
       {/* Top scroll progress bar */}
-      <ScrollProgress activeIndex={activeIndex} totalSlides={children.length} />
+      <ScrollProgress activeIndex={activeIndex} totalSlides={slides.length} />
 
       <div style={{ width: '100%', height: '100dvh', overflow: 'hidden' }}>
         {/* Fixed Header overlay */}
@@ -72,11 +79,12 @@ export const SnapLayout: React.FC<{ children: React.ReactNode[] }> = ({
           style={{
             width: '100%',
             height: '100%',
-            willChange: 'transform',
+            // No permanent will-change: the browser promotes this layer on its own
+            // while the CSS transform transition (useReelsScroll) is running.
           }}
         >
-          {children.map((child, idx) => (
-            <SnapSlide key={idx} slideIndex={idx}>
+          {slides.map((child, idx) => (
+            <SnapSlide key={child.key} slideIndex={idx}>
               {child}
             </SnapSlide>
           ))}
@@ -88,9 +96,9 @@ export const SnapLayout: React.FC<{ children: React.ReactNode[] }> = ({
         aria-label="Section navigation"
         className={`snap-dot-nav ${isDarkTheme ? 'dark' : ''}`}
       >
-        {children.map((_, i) => (
+        {slides.map((slide, i) => (
           <button
-            key={i}
+            key={slide.key}
             onClick={() => handleGoToSlide(i)}
             aria-label={`Navigate to slide ${i + 1}`}
             className={`snap-dot-btn ${activeIndex === i ? 'active' : ''}`}

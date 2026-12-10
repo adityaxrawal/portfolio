@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -73,7 +73,7 @@ const Subtitle = () => (
 
 const CTARow = ({ onOpenContact }: { onOpenContact: () => void }) => (
   <div className="footer-cta-row">
-    <motion.button
+    <m.button
       className="cta-button"
       onClick={onOpenContact}
       {...hoverSpring}
@@ -82,7 +82,7 @@ const CTARow = ({ onOpenContact }: { onOpenContact: () => void }) => (
       <div className="cta-button-icon">
         <ArrowRight size={16} strokeWidth={2} color="currentColor" />
       </div>
-    </motion.button>
+    </m.button>
     <div className="cta-arrow-desktop">&rarr;</div>
     <div className="cta-availability">
       Available for select opportunities
@@ -112,7 +112,7 @@ const ServiceCard = ({
   titleMobile,
   description,
 }: ServiceCardProps) => (
-  <motion.div className="service-card" variants={footerBox} {...hoverLift}>
+  <m.div className="service-card" variants={footerBox} {...hoverLift}>
     <div className="service-card-header">
       <div
         className="service-card-icon-wrapper"
@@ -133,11 +133,11 @@ const ServiceCard = ({
       )}
       <p className="service-card-desc">{description}</p>
     </div>
-  </motion.div>
+  </m.div>
 );
 
 const SystemStatusCard = () => (
-  <motion.div
+  <m.div
     className="system-status-card"
     variants={footerBox}
     {...hoverLift}
@@ -159,7 +159,7 @@ const SystemStatusCard = () => (
       <div className="radar-circle radar-circle-inner" />
       <div className="radar-center-dot" />
     </div>
-  </motion.div>
+  </m.div>
 );
 
 const CopyrightBlock = () => (
@@ -207,7 +207,7 @@ const NetworkBlock = () => (
       NETWORK <ArrowUpRight size={12} color="#9A9A9A" />
     </div>
     <div className="social-links-row">
-      <motion.a
+      <m.a
         {...hoverSpring}
         href="https://github.com/adityaxrawal"
         target="_blank"
@@ -215,8 +215,8 @@ const NetworkBlock = () => (
         className="social-link-btn"
       >
         <FaGithub size={16} />
-      </motion.a>
-      <motion.a
+      </m.a>
+      <m.a
         {...hoverSpring}
         href="https://linkedin.com/in/adityaxrawal"
         target="_blank"
@@ -224,14 +224,14 @@ const NetworkBlock = () => (
         className="social-link-btn"
       >
         <FaLinkedinIn size={16} />
-      </motion.a>
-      <motion.a
+      </m.a>
+      <m.a
         {...hoverSpring}
         href="mailto:contact@adityarawal.dev"
         className="social-link-btn"
       >
         <Mail size={16} />
-      </motion.a>
+      </m.a>
     </div>
   </div>
 );
@@ -263,7 +263,7 @@ export const Footer = () => {
       <footer className="footer-v3-root">
         {/* Section A — Hero Contact & World Map */}
         <div className="footer-hero-container">
-          <motion.div
+          <m.div
             className="footer-hero-left"
             initial="hidden"
             whileInView="visible"
@@ -274,7 +274,7 @@ export const Footer = () => {
             <Headline />
             <Subtitle />
             <CTARow onOpenContact={() => setIsModalOpen(true)} />
-          </motion.div>
+          </m.div>
 
           <div className="footer-map-container">
             <WorldMap />
@@ -282,14 +282,14 @@ export const Footer = () => {
         </div>
 
         {/* Section B — Service Capability Cards */}
-        <motion.div
+        <m.div
           className="footer-services-grid"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '50px' }}
           variants={staggerContainer}
         >
-          <motion.div variants={staggerChild}>
+          <m.div variants={staggerChild}>
             <ServiceCard
               icon={User2}
               iconBg="#F0EDE8"
@@ -298,8 +298,8 @@ export const Footer = () => {
               titleMobile="Product Eng."
               description="Building for impact"
             />
-          </motion.div>
-          <motion.div variants={staggerChild}>
+          </m.div>
+          <m.div variants={staggerChild}>
             <ServiceCard
               icon={Code2}
               iconBg="#E8FFD6"
@@ -308,8 +308,8 @@ export const Footer = () => {
               titleMobile="Frontend Sys."
               description="Scalable interfaces"
             />
-          </motion.div>
-          <motion.div variants={staggerChild}>
+          </m.div>
+          <m.div variants={staggerChild}>
             <ServiceCard
               icon={Cloud}
               iconBg="#F0EEFF"
@@ -318,8 +318,8 @@ export const Footer = () => {
               titleMobile="Scalable Backends"
               description="Reliable & secure"
             />
-          </motion.div>
-          <motion.div variants={staggerChild}>
+          </m.div>
+          <m.div variants={staggerChild}>
             <ServiceCard
               icon={Database}
               iconBg="#F0EEFF"
@@ -328,14 +328,14 @@ export const Footer = () => {
               titleMobile="Data Products"
               description="Insights that matter"
             />
-          </motion.div>
-          <motion.div variants={staggerChild} className="system-status-wrapper">
+          </m.div>
+          <m.div variants={staggerChild} className="system-status-wrapper">
             <SystemStatusCard />
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
 
         {/* Section C — Bottom Bar */}
-        <motion.div
+        <m.div
           className="footer-bottom-bar"
           initial="hidden"
           whileInView="visible"
@@ -361,7 +361,7 @@ export const Footer = () => {
             <NetworkBlock />
             <DeploymentBlock />
           </div>
-        </motion.div>
+        </m.div>
       </footer>
       {typeof document !== 'undefined' &&
         createPortal(

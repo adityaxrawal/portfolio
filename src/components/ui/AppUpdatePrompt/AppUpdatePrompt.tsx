@@ -1,41 +1,26 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState, useSyncExternalStore } from 'react';
 import { FiRefreshCw, FiX } from 'react-icons/fi';
 
 import './AppUpdatePrompt.css';
 import { useSharedState } from '@/app';
 import {
-  APP_UPDATE_AVAILABLE_EVENT,
   clearPendingAppUpdate,
   getPendingAppUpdate,
+  subscribeToAppUpdates,
 } from '@/lib/appUpdateEvents';
 
+const getServerSnapshot = () => null;
+
 const AppUpdatePrompt = () => {
-  const [registration, setRegistration] =
-    useState<ServiceWorkerRegistration | null>(null);
+  // Reads the pending update straight from its window-level store, so an
+  // update announced before this component mounted is still picked up.
+  const registration = useSyncExternalStore(
+    subscribeToAppUpdates,
+    getPendingAppUpdate,
+    getServerSnapshot,
+  );
   const [isRefreshing, setIsRefreshing] = useState(false);
   const { isDarkTheme } = useSharedState();
-
-  useEffect(() => {
-    const pendingUpdate = getPendingAppUpdate();
-
-    if (pendingUpdate) {
-      setRegistration(pendingUpdate);
-    }
-
-    const handleUpdateAvailable = (event: Event) => {
-      const customEvent = event as CustomEvent;
-      setRegistration(customEvent.detail?.registration ?? null);
-    };
-
-    window.addEventListener(APP_UPDATE_AVAILABLE_EVENT, handleUpdateAvailable);
-
-    return () => {
-      window.removeEventListener(
-        APP_UPDATE_AVAILABLE_EVENT,
-        handleUpdateAvailable,
-      );
-    };
-  }, []);
 
   const refreshToLatest = useCallback(() => {
     setIsRefreshing(true);
@@ -65,7 +50,6 @@ const AppUpdatePrompt = () => {
 
   const dismissUpdate = useCallback(() => {
     clearPendingAppUpdate();
-    setRegistration(null);
   }, []);
 
   if (!registration) return null;

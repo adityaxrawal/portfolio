@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion';
+import { m, useInView } from 'framer-motion';
 import { ElementType, useRef } from 'react';
 
 import { ease } from '@/lib/animations';
@@ -27,7 +27,7 @@ export const RevealBlock = ({
 
   return (
     <span ref={ref} className={className} style={{ overflow: 'hidden', display }}>
-      <motion.span
+      <m.span
         style={{ display }}
         initial={{ y: '100%', rotateZ: 2 }}
         animate={isInView ? { y: 0, rotateZ: 0 } : { y: '100%', rotateZ: 2 }}
@@ -38,7 +38,7 @@ export const RevealBlock = ({
         }}
       >
         {children}
-      </motion.span>
+      </m.span>
     </span>
   );
 };
@@ -53,11 +53,17 @@ export const RevealText = ({
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-20px 0px' });
 
-  // Split by words
-  const words = text.split(' ');
+  // Split by words. Repeated words (e.g. "the") get an occurrence suffix so each
+  // key is stable and unique without relying on the array index.
+  const seen = new Map<string, number>();
+  const words = text.split(' ').map((word) => {
+    const count = (seen.get(word) ?? 0) + 1;
+    seen.set(word, count);
+    return { word, key: `${word}-${count}` };
+  });
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- framer-motion dynamic tag
-  const MotionTag = (motion as any)[tag as any] || motion.div;
+  const MotionTag = (m as any)[tag as any] || m.div;
 
   return (
     <MotionTag 
@@ -69,9 +75,9 @@ export const RevealText = ({
         gap: '0.25em' 
       }}
     >
-      {words.map((word, i) => (
-        <span key={i} style={{ overflow: 'hidden', display: 'inline-block' }}>
-          <motion.span
+      {words.map(({ word, key }, i) => (
+        <span key={key} style={{ overflow: 'hidden', display: 'inline-block' }}>
+          <m.span
             style={{ display: 'inline-block' }}
             initial={{ y: '100%', rotateZ: 2 }}
             animate={isInView ? { y: 0, rotateZ: 0 } : { y: '100%', rotateZ: 2 }}
@@ -82,7 +88,7 @@ export const RevealText = ({
             }}
           >
             {word}
-          </motion.span>
+          </m.span>
         </span>
       ))}
     </MotionTag>

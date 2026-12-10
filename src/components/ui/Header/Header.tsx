@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import { Mail, FileText } from 'lucide-react';
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa6';
@@ -74,7 +74,7 @@ const Header = () => {
           theme={isDarkTheme ? 'dark' : 'light'}
         />
       )}
-      <motion.nav
+      <m.nav
         ref={navRef}
         className={`nav-bar ${isDarkTheme ? 'theme-dark' : 'theme-light'}`}
         initial={{ opacity: 0, y: -8 }}
@@ -135,7 +135,7 @@ const Header = () => {
         {/* Right Section: Socials + Theme Switch (desktop) */}
         <div className="nav-right-group nav-desktop-only">
           <div className="nav-social-links">
-            <motion.a
+            <m.a
               {...hoverSpring}
               href={links.githubLink}
               target="_blank"
@@ -144,8 +144,8 @@ const Header = () => {
             >
               <FaGithub size={18} />
               <span>GitHub</span>
-            </motion.a>
-            <motion.a
+            </m.a>
+            <m.a
               {...hoverSpring}
               href={links.linkedInLink}
               target="_blank"
@@ -154,17 +154,17 @@ const Header = () => {
             >
               <FaLinkedin size={18} />
               <span>LinkedIn</span>
-            </motion.a>
-            <motion.a
+            </m.a>
+            <m.a
               {...hoverSpring}
-              href="#resume"
+              href={links.resumeLink}
               target="_blank"
               rel="noopener noreferrer"
               className="nav-social-link"
             >
               <FileText size={18} />
               <span>Resume</span>
-            </motion.a>
+            </m.a>
           </div>
 
           <div className="nav-switch-wrapper">
@@ -223,7 +223,7 @@ const Header = () => {
               <span>LinkedIn</span>
             </a>
             <a
-              href="#resume"
+              href={links.resumeLink}
               target="_blank"
               rel="noopener noreferrer"
               className="nav-mobile-link"
@@ -254,7 +254,7 @@ const Header = () => {
             </div>
           </div>
         )}
-      </motion.nav>
+      </m.nav>
     </>
   );
 };

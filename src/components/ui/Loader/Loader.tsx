@@ -1,4 +1,4 @@
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { m, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { memo, useEffect, useState } from 'react';
 import tinycolor from 'tinycolor2';
 
@@ -25,13 +25,9 @@ const Loader = ({
   },
   isAppReady = false,
 }: LoaderProps) => {
-  const [isVisible, setIsVisible] = useState(true);
-
-  useEffect(() => {
-    if (isAppReady) {
-      setIsVisible(false);
-    }
-  }, [isAppReady]);
+  // Derived during render: isAppReady only ever goes false -> true, so the loader
+  // hides (and plays its exit animation) as soon as the app is ready.
+  const isVisible = !isAppReady;
   const [activeLogIndex, setActiveLogIndex] = useState(0);
   const shouldReduceMotion = useReducedMotion();
   const { backgroundColor } = useSharedState();
@@ -64,7 +60,7 @@ const Loader = ({
   return (
     <AnimatePresence>
       {isVisible && (
-        <motion.div
+        <m.div
           key="loader"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -88,7 +84,7 @@ const Loader = ({
                   const shouldShow = true; // Show all lines, but highlight active one
 
                   return (
-                    <motion.div
+                    <m.div
                       key={line}
                       initial={{ opacity: 0, y: 10 }}
                       animate={{
@@ -104,13 +100,13 @@ const Loader = ({
                     >
                       <span>{`// ${line}`}</span>
                       {isActive && !shouldReduceMotion && (
-                        <motion.span
+                        <m.span
                           animate={{ opacity: [1, 0, 1] }}
                           transition={{ duration: 0.8, repeat: Infinity }}
                           className="inline-block w-2.5 h-4 bg-zinc-800 dark:bg-zinc-200"
                         />
                       )}
-                    </motion.div>
+                    </m.div>
                   );
                 })}
               </div>
@@ -121,7 +117,7 @@ const Loader = ({
 
             {/* Right Side: Message */}
             <div className="flex-1 flex flex-col justify-center md:items-end w-full md:w-auto mb-8 md:mb-0 text-left md:text-right">
-              <motion.div
+              <m.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 0.6 }}
                 transition={{ duration: 1 }}
@@ -132,20 +128,20 @@ const Loader = ({
                     <p key={msg}>{msg}</p>
                   ))}
                 </>
-              </motion.div>
+              </m.div>
             </div>
           </div>
 
           {/* Bottom Area: Metadata */}
           {isFullScreen && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.5 }}
               transition={{ delay: 0.5, duration: 1 }}
               className="w-full max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-end text-[10px] sm:text-xs pt-6 border-t border-zinc-200 dark:border-zinc-800"
             >
               <div className="flex items-center space-x-4 mb-4 sm:mb-0">
-                <motion.div
+                <m.div
                   animate={{ rotate: 360 }}
                   transition={{
                     duration: 10,
@@ -156,7 +152,7 @@ const Loader = ({
                 >
                   <div className="absolute top-1/2 left-0 w-full h-[0.5px] bg-zinc-800 dark:bg-zinc-400" />
                   <div className="absolute top-0 left-1/2 w-[0.5px] h-full bg-zinc-800 dark:bg-zinc-400" />
-                </motion.div>
+                </m.div>
                 <div>
                   <p>BOOT SEQUENCE</p>
                   <p>v1.0.0 • AB❤️.</p>
@@ -169,9 +165,9 @@ const Loader = ({
                   RESERVED
                 </p>
               </div>
-            </motion.div>
+            </m.div>
           )}
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

@@ -1,4 +1,4 @@
-import { motion, useInView, Variants } from 'framer-motion';
+import { m, useInView, Variants } from 'framer-motion';
 import { useRef, ReactNode } from 'react';
 
 import { ease } from '@/lib/animations';
@@ -60,7 +60,7 @@ export const ScrollReveal = ({
   };
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- framer-motion dynamic tag
-  const MotionTag = motion[tag as keyof typeof motion] as any;
+  const MotionTag = m[tag as keyof typeof m] as any;
 
   return (
     <MotionTag

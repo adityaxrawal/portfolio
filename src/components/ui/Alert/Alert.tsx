@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from 'react';
+import { memo, useEffect, useEffectEvent, useState } from 'react';
 import {
   FaCheckCircle,
   FaExclamationTriangle,
@@ -40,14 +40,24 @@ const Alert = ({
   onClose,
   duration = 3000,
 }: AlertProps) => {
-  const [closing, setClosing] = useState(false);
+  // Which alert (message/type/duration) the auto-dismiss timer has expired
+  // for. A new alert has a different key, so it starts un-closed without an
+  // extra reset render.
+  const alertKey = `${type}|${duration}|${message}`;
+  const [closedKey, setClosedKey] = useState<string | null>(null);
+  const closing = closedKey === alertKey;
   const Icon = ICON_MAP[type] || ICON_MAP.info;
 
   useEffect(() => {
-    setClosing(false);
-    const timer = setTimeout(() => setClosing(true), duration);
+    const timer = setTimeout(() => setClosedKey(alertKey), duration);
     return () => clearTimeout(timer);
-  }, [duration, message, type]);
+  }, [alertKey, duration]);
+
+  // Always calls the latest onClose without restarting the fade-out timer
+  // when the parent passes a new callback identity.
+  const onFadeOutDone = useEffectEvent(() => {
+    onClose();
+  });
 
   useEffect(() => {
     if (!closing) {
@@ -55,11 +65,11 @@ const Alert = ({
     }
 
     const fadeOutTimer = setTimeout(() => {
-      onClose();
+      onFadeOutDone();
     }, 260);
 
     return () => clearTimeout(fadeOutTimer);
-  }, [closing, onClose]);
+  }, [closing]);
 
   if (!message) return null;
 
@@ -80,7 +90,7 @@ const Alert = ({
       </span>
       <button
         className="alert__close"
-        onClick={() => setClosing(true)}
+        onClick={() => setClosedKey(alertKey)}
         aria-label="Close notification"
         type="button"
       >

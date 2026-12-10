@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion';
+import { m, useInView } from 'framer-motion';
 import { useRef, ElementType, ReactNode } from 'react';
 
 import { useIsSlideActive } from '../SnapLayout/SlideActiveContext';
@@ -22,7 +22,7 @@ export const RevealHeading = ({ children, delay = 0, className = '', as: Tag = '
 
   // Fallback to div if Tag can't be wrapped by motion directly cleanly, but standard HTML tags work fine
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- framer-motion dynamic tag
-  const MotionTag: any = (motion as any)[Tag as any] || motion.h2;
+  const MotionTag: any = (m as any)[Tag as any] || m.h2;
 
   return (
     <div ref={ref} className={`reveal-heading-wrapper ${className}`}>

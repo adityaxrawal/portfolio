@@ -8,14 +8,14 @@ interface EasterEggProps {
 }
 
 const EasterEgg = ({ onComplete }: EasterEggProps) => {
-  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
+  // Confetti canvas size: the viewport when the easter egg is triggered.
+  const [dimensions] = useState(() => ({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  }));
   const [showConfetti, setShowConfetti] = useState(true);
 
   useEffect(() => {
-    // Get window dimensions for confetti
-    const { innerWidth: width, innerHeight: height } = window;
-    setDimensions({ width, height });
-
     // Set a timer to stop confetti and call onComplete
     const timer = setTimeout(() => {
       setShowConfetti(false);

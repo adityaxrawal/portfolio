@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion';
+import { m, useInView } from 'framer-motion';
 import { useRef, ReactNode } from 'react';
 
 import { useIsSlideActive } from '../SnapLayout/SlideActiveContext';
@@ -22,7 +22,7 @@ export const RevealTextBody = ({ children, delay = 0, className = '', as = 'p' }
   const shouldAnimate = isInView && isSlideActive;
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- framer-motion dynamic tag
-  const MotionTag: any = (motion as any)[as as any] || motion.p;
+  const MotionTag: any = (m as any)[as as any] || m.p;
 
   return (
     <MotionTag
