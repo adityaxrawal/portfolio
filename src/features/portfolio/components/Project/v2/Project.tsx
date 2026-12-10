@@ -7,7 +7,7 @@
  *   Right (26%)  — RightPanel (Impact + TechCloud + FocusAreas + Commits)
  */
 
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useState, useMemo } from 'react';
 
 import {
@@ -44,16 +44,16 @@ const Project = ({
   }, [activeFilter]);
 
   return (
-    <motion.div
+    <m.div
       className={`proj-v2-section ${isDarkTheme ? 'dark' : 'light'}`}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: '-60px' }}
       variants={fadeUp}
     >
-      <motion.div className="proj-v2-container" variants={staggerContainer}>
+      <m.div className="proj-v2-container" variants={staggerContainer}>
         {/* ── LEFT SIDEBAR ──────────────────────────────── */}
-        <motion.aside
+        <m.aside
           className="proj-v2-sidebar"
           aria-label="Projects navigation"
           variants={staggerChild}
@@ -63,10 +63,10 @@ const Project = ({
             activeFilter={activeFilter}
             onFilterChange={setActiveFilter}
           />
-        </motion.aside>
+        </m.aside>
 
         {/* ── CENTER PANEL ──────────────────────────────── */}
-        <motion.main
+        <m.main
           className="proj-v2-center"
           aria-label="Projects content"
           variants={staggerChild}
@@ -74,18 +74,18 @@ const Project = ({
           <FeaturedSystems projects={filteredProjects} />
           <AllSystemsTable projects={filteredProjects} />
           <GitHubCTA />
-        </motion.main>
+        </m.main>
 
         {/* ── RIGHT SIDEBAR ─────────────────────────────── */}
-        <motion.aside
+        <m.aside
           className="proj-v2-right"
           aria-label="Project metrics"
           variants={staggerChild}
         >
           <RightPanel />
-        </motion.aside>
-      </motion.div>
-    </motion.div>
+        </m.aside>
+      </m.div>
+    </m.div>
   );
 };
 

@@ -4,7 +4,7 @@
 
 import { TECH_CLOUD } from '../../../constants/projects.constants';
 
-import { TECH_ICONS } from './TechBadge';
+import { TECH_ICONS } from './techBrand';
 
 export function TechnologyCloud() {
   return (

@@ -6,7 +6,7 @@
  *   Right (28%)     — CoreStrengths panel
  */
 
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 import { CoreStrengths } from './CoreStrengths';
 import { TechHeader } from './TechHeader';
@@ -25,7 +25,7 @@ const Technology = ({
   const { isDarkTheme } = useSharedState();
 
   return (
-    <motion.div
+    <m.div
       className={`tech-v2-section ${isDarkTheme ? 'dark' : 'light'}`}
       aria-label="My Skills and Expertise section"
       initial="hidden"
@@ -33,27 +33,27 @@ const Technology = ({
       viewport={{ once: true, margin: '-60px' }}
       variants={fadeUp}
     >
-      <motion.div className="tech-v2-container" variants={staggerContainer}>
+      <m.div className="tech-v2-container" variants={staggerContainer}>
         {/* ── MAIN LEFT PANEL ──────────────────────────────── */}
-        <motion.main
+        <m.main
           className="tech-v2-main"
           aria-label="Technical skills"
           variants={staggerChild}
         >
           <TechHeader />
           <TechnicalSkillsGrid />
-        </motion.main>
+        </m.main>
 
         {/* ── RIGHT SIDEBAR ────────────────────────────────── */}
-        <motion.aside
+        <m.aside
           className="tech-v2-right"
           aria-label="Core strengths"
           variants={staggerChild}
         >
           <CoreStrengths />
-        </motion.aside>
-      </motion.div>
-    </motion.div>
+        </m.aside>
+      </m.div>
+    </m.div>
   );
 };
 

@@ -65,83 +65,80 @@ export function AllSystemsTable({ projects }: AllSystemsTableProps) {
         </a>
       </div>
 
-      {/* Table */}
-      <div className="proj-table" role="table" aria-label="All systems">
-        {/* Table header */}
-        <div className="proj-table-head" role="row">
-          <span className="proj-th proj-th-system" role="columnheader">
-            SYSTEM
-          </span>
-          <span className="proj-th proj-th-type" role="columnheader">
-            TYPE
-          </span>
-          <span className="proj-th proj-th-stack" role="columnheader">
-            STACK
-          </span>
-          <span className="proj-th proj-th-status" role="columnheader">
-            STATUS
-          </span>
-          <span className="proj-th proj-th-activity" role="columnheader">
-            LAST ACTIVITY
-          </span>
+      {/* Table-styled list: each row is one link, so it's a list of links for
+          assistive tech; the column header row is visual only. */}
+      <div className="proj-table">
+        {/* Column headers (visual only) */}
+        <div className="proj-table-head" aria-hidden="true">
+          <span className="proj-th proj-th-system">SYSTEM</span>
+          <span className="proj-th proj-th-type">TYPE</span>
+          <span className="proj-th proj-th-stack">STACK</span>
+          <span className="proj-th proj-th-status">STATUS</span>
+          <span className="proj-th proj-th-activity">LAST ACTIVITY</span>
         </div>
 
         {/* Rows */}
-        {nonFeatured.map((project) => {
-          const IconComponent = TABLE_ICONS[project.id] ?? Rocket;
-          const sparkColor = SPARKLINE_COLOR[project.status] ?? '#27AE60';
+        <ul className="proj-table-body" aria-label="All systems">
+          {nonFeatured.map((project) => {
+            const IconComponent = TABLE_ICONS[project.id] ?? Rocket;
+            const sparkColor = SPARKLINE_COLOR[project.status] ?? '#27AE60';
 
-          return (
-            <a
-              key={project.id}
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="proj-table-row"
-              role="row"
-              aria-label={`${project.name} — ${project.status}`}
-            >
-              {/* System: icon + name + desc */}
-              <div className="proj-td proj-td-system" role="cell">
-                <span className="proj-row-icon" aria-hidden="true">
-                  <IconComponent size={20} strokeWidth={1.5} />
-                </span>
-                <div className="proj-row-info">
-                  <span className="proj-row-name">{project.name}</span>
-                  <span className="proj-row-desc">{project.description}</span>
-                </div>
-              </div>
+            return (
+              <li key={project.id}>
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="proj-table-row"
+                  aria-label={`${project.name} — ${project.status}`}
+                >
+                  {/* System: icon + name + desc */}
+                  <div className="proj-td proj-td-system">
+                    <span className="proj-row-icon" aria-hidden="true">
+                      <IconComponent size={20} strokeWidth={1.5} />
+                    </span>
+                    <div className="proj-row-info">
+                      <span className="proj-row-name">{project.name}</span>
+                      <span className="proj-row-desc">
+                        {project.description}
+                      </span>
+                    </div>
+                  </div>
 
-              {/* Type */}
-              <div className="proj-td proj-td-type" role="cell">
-                <span className="proj-type-label">{project.type ?? '—'}</span>
-              </div>
+                  {/* Type */}
+                  <div className="proj-td proj-td-type">
+                    <span className="proj-type-label">
+                      {project.type ?? '—'}
+                    </span>
+                  </div>
 
-              {/* Stack — icon dots only, no labels, max 3 */}
-              <div className="proj-td proj-td-stack" role="cell">
-                <TechDotRow stack={project.stack} max={3} />
-              </div>
+                  {/* Stack — icon dots only, no labels, max 3 */}
+                  <div className="proj-td proj-td-stack">
+                    <TechDotRow stack={project.stack} max={3} />
+                  </div>
 
-              {/* Status */}
-              <div className="proj-td proj-td-status" role="cell">
-                <ProjectStatusBadge status={project.status} />
-              </div>
+                  {/* Status */}
+                  <div className="proj-td proj-td-status">
+                    <ProjectStatusBadge status={project.status} />
+                  </div>
 
-              {/* Last Activity */}
-              <div className="proj-td proj-td-activity" role="cell">
-                <ProjectSparkline
-                  data={project.sparklineData}
-                  color={sparkColor}
-                  width={48}
-                  height={18}
-                />
-                <span className="proj-activity-time">
-                  {project.lastActivity}
-                </span>
-              </div>
-            </a>
-          );
-        })}
+                  {/* Last Activity */}
+                  <div className="proj-td proj-td-activity">
+                    <ProjectSparkline
+                      data={project.sparklineData}
+                      color={sparkColor}
+                      width={48}
+                      height={18}
+                    />
+                    <span className="proj-activity-time">
+                      {project.lastActivity}
+                    </span>
+                  </div>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </div>
   );

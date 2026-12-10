@@ -68,17 +68,16 @@ export function TechnicalSkillsGrid() {
       </div>
 
       {/* 4-column grid */}
-      <div
+      <ul
         className="tech-v2-category-grid"
-        role="list"
         aria-label="Technical skills by category"
       >
         {SKILL_CATEGORIES.map((category) => (
-          <div key={category.id} role="listitem">
+          <li key={category.id}>
             <SkillCategory category={category} />
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
 
       {/* Horizontal divider */}
       <div className="tech-v2-skills-divider-h" aria-hidden="true" />

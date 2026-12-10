@@ -624,7 +624,7 @@
 }
 
 /* Ensure the wrapper divs distribute space evenly */
-.proj-featured-row > div {
+.proj-featured-row > li {
   flex: 1;
   min-width: 0;
 }
@@ -816,7 +816,13 @@
   transition: background-color 0.15s ease;
 }
 
-.proj-table-row:last-child {
+/* Rows list: keeps the old column flow of .proj-table */
+.proj-table-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.proj-table-body > li:last-child > .proj-table-row {
   border-bottom: none;
 }
 

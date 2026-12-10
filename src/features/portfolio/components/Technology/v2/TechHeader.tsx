@@ -7,6 +7,8 @@
  *   Right half: MY APPROACH label + 4-step horizontal process flow with arrows
  */
 
+import { Fragment } from 'react';
+
 import { APPROACH_STEPS } from '../../../constants/technologyV2.constants';
 
 export function TechHeader() {
@@ -65,24 +67,23 @@ export function TechHeader() {
         </div>
 
         {/* 4-step flow */}
-        <div
+        <ol
           className="tech-v2-approach-steps"
-          role="list"
           aria-label="My engineering approach"
         >
           {APPROACH_STEPS.map(({ icon: Icon, label, badgeColor }, idx) => (
-            <div key={label} style={{ display: 'contents' }}>
-              {/* Arrow between steps */}
+            <Fragment key={label}>
+              {/* Arrow between steps (decorative, hidden from screen readers so
+                  the list still announces exactly one item per step) */}
               {idx > 0 && (
-                <span className="tech-v2-step-arrow" aria-hidden="true">
+                <li className="tech-v2-step-arrow" aria-hidden="true">
                   →
-                </span>
+                </li>
               )}
 
               {/* Step */}
-              <div
+              <li
                 className="tech-v2-step"
-                role="listitem"
                 aria-label={label.replace('\n', ' ')}
               >
                 {/* Icon box with optional badge */}
@@ -99,10 +100,10 @@ export function TechHeader() {
 
                 {/* Step label */}
                 <span className="tech-v2-step-label">{label}</span>
-              </div>
-            </div>
+              </li>
+            </Fragment>
           ))}
-        </div>
+        </ol>
       </div>
     </div>
   );

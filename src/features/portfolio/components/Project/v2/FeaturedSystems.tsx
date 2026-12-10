@@ -36,13 +36,13 @@ export function FeaturedSystems({ projects }: FeaturedSystemsProps) {
       </div>
 
       {/* Horizontal card row */}
-      <div className="proj-featured-row" role="list">
+      <ul className="proj-featured-row">
         {featured.map((project) => (
-          <div key={project.id} role="listitem">
+          <li key={project.id}>
             <FeaturedCard project={project} />
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
