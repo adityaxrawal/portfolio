@@ -71,9 +71,9 @@ async function fetchRepoData(repoName) {
   try {
     const rawActivity = await fetchWithRetry(`https://api.github.com/repos/${GITHUB_USERNAME}/${repoName}/stats/commit_activity`);
     commitActivity = z.array(
-      z.object({
+      z.looseObject({
         total: z.number().default(0)
-      }).passthrough()
+      })
     ).parse(rawActivity);
   } catch (error) {
     console.warn(`[Warning] Could not fetch or validate commit activity for ${repoName}:`, error.message);
@@ -97,14 +97,14 @@ async function fetchRecentCommits() {
   try {
     const rawEvents = await fetchWithRetry(`https://api.github.com/users/${GITHUB_USERNAME}/events/public`);
     const eventsSchema = z.array(
-      z.object({
+      z.looseObject({
         type: z.string(),
         created_at: z.string(),
         repo: z.object({ name: z.string() }),
         payload: z.object({
           commits: z.array(z.object({ message: z.string() })).optional()
         }).optional()
-      }).passthrough()
+      })
     );
     const events = eventsSchema.parse(rawEvents);
     

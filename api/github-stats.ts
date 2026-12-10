@@ -134,6 +134,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }),
     });
 
+    if (!response.ok) {
+      // GitHub returns 401 (bad/expired token), 403 (rate limit) or 5xx here; the body
+      // may be an error object or an HTML page, so don't parse it as stats.
+      const detail = await response.text().catch(() => '');
+      console.error(`GitHub API request failed: ${response.status} ${response.statusText}`, detail.slice(0, 500));
+      return res.status(200).json(fallbackData);
+    }
+
     const json = (await response.json()) as GitHubGraphQLResponse;
 
     if (!json.data || !json.data.user) {

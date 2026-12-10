@@ -1,4 +1,4 @@
-import { motion, Variants } from 'framer-motion';
+import { m, Variants } from 'framer-motion';
 import {
   ExternalLink,
   Calendar,
@@ -51,7 +51,7 @@ const GithubMetricsSection = () => {
   }
 
   return (
-    <motion.section
+    <m.section
       className={`github-metrics-container ${isDarkTheme ? 'theme-dark' : 'theme-light'}`}
       initial="hidden"
       whileInView="visible"
@@ -129,7 +129,7 @@ const GithubMetricsSection = () => {
           </span>
         )}
       </div>
-    </motion.section>
+    </m.section>
   );
 };
 
@@ -151,7 +151,7 @@ const MetricBlock = ({
   variants,
 }: MetricBlockProps) => {
   return (
-    <motion.div className="metric-block" variants={variants}>
+    <m.div className="metric-block" variants={variants}>
       <div className="metric-icon-wrapper">{icon}</div>
       <div className="metric-value">
         {loading ? (
@@ -162,7 +162,7 @@ const MetricBlock = ({
       </div>
       <div className="metric-label">{label}</div>
       <div className="metric-desc">{subtitle}</div>
-    </motion.div>
+    </m.div>
   );
 };
 

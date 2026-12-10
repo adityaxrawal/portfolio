@@ -18,29 +18,44 @@ export function useGitHubStats(options: UseGitHubStatsOptions = {}) {
   
   const { resolveTask } = useLoading();
 
-  const load = useCallback(async () => {
+  // Stores a finished fetch. Only ever called once the response has arrived.
+  const applyResult = useCallback(
+    ({ data, error: fetchError }: Awaited<ReturnType<typeof fetchGitHubStats>>) => {
+      if (fetchError) {
+        console.error('GitHub Metrics Error:', fetchError);
+        setError(reportError ? 'Metrics temporarily unavailable' : null);
+        setStats(null);
+      } else {
+        setError(null);
+        setStats(data);
+      }
+      setLoading(false);
+    },
+    [reportError],
+  );
+
+  // Initial load: `loading` already starts true, so nothing is set
+  // synchronously here; state only changes once the response arrives, and a
+  // response that lands after unmount is dropped.
+  useEffect(() => {
+    let current = true;
+    void fetchGitHubStats().then((result) => {
+      // The app-wide loader waits on this task, so always release it.
+      resolveTask('github-stats');
+      if (current) applyResult(result);
+    });
+    return () => {
+      current = false;
+    };
+  }, [applyResult, resolveTask]);
+
+  // Manual retry (from a click), so showing the spinner straight away is fine.
+  const refetch = useCallback(async () => {
     setLoading(true);
     setError(null);
-
-    const { data, error: fetchError } = await fetchGitHubStats();
-
-    if (fetchError) {
-      console.error('GitHub Metrics Error:', fetchError);
-      if (reportError) {
-        setError('Metrics temporarily unavailable');
-      }
-      setStats(null);
-    } else {
-      setStats(data);
-    }
-
-    setLoading(false);
+    applyResult(await fetchGitHubStats());
     resolveTask('github-stats');
-  }, [reportError, resolveTask]);
+  }, [applyResult, resolveTask]);
 
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  return { stats, loading, error, refetch: load };
+  return { stats, loading, error, refetch };
 }
