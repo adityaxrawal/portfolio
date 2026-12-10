@@ -43,21 +43,39 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules')) {
-            if (id.includes('three') || id.includes('@react-three') || id.includes('@dimforge/rapier')) {
-              return '3d-engine';
-            }
-            if (id.includes('react')) return 'react-core';
-            if (id.includes('framer-motion')) return 'motion';
-            if (
-              id.includes('gsap') ||
-              id.includes('lenis') ||
-              id.includes('tinycolor2')
-            ) {
-              return 'libs';
-            }
-            return 'vendor';
+          if (!id.includes('node_modules')) return undefined;
+          // Use the real package name (after the LAST node_modules/), not the
+          // whole path: pnpm folders such as
+          // .pnpm/framer-motion@12_react-dom@19_react@19/ contain "react".
+          const pkgPath = id.slice(id.lastIndexOf('node_modules/') + 13);
+          const pkg = pkgPath.startsWith('@')
+            ? pkgPath.split('/').slice(0, 2).join('/')
+            : pkgPath.split('/')[0];
+
+          if (
+            pkg.includes('three') || // three, three-stdlib, troika-three-*
+            pkg.startsWith('@react-three/') ||
+            pkg === 'meshline' ||
+            pkg.startsWith('@dimforge/')
+          ) {
+            return '3d-engine';
           }
+          if (
+            pkg === 'framer-motion' ||
+            pkg === 'motion-dom' ||
+            pkg === 'motion-utils'
+          ) {
+            return 'motion';
+          }
+          if (
+            ['react', 'react-dom', 'scheduler', 'react-router', 'react-router-dom'].includes(pkg)
+          ) {
+            return 'react-core';
+          }
+          if (pkg === 'gsap' || pkg === 'lenis' || pkg === 'tinycolor2') {
+            return 'libs';
+          }
+          return 'vendor';
         },
       },
     },
