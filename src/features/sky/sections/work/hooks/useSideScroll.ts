@@ -1,28 +1,35 @@
 /**
  * @file useSideScroll.ts
  * @description Makes a sideways scroller usable with every input: touch and
- * trackpads scroll it natively, a mouse can drag it, a mouse wheel turns into
- * sideways movement until the track reaches an end, and `step` moves it one
- * panel left or right for the arrow buttons.
+ * trackpads scroll it natively, a mouse can drag it, a mouse wheel glides it
+ * sideways until the track reaches an end and then hands back to the page,
+ * and `step` centres the next or previous ticket for the arrow buttons.
+ * Snapping is switched off while the code moves the track and back on after,
+ * so the browser settles the nearest ticket in the middle.
  */
 import { useCallback, useEffect, type RefObject } from 'react';
 
 /** Pixels the pointer must move before a press counts as a drag. */
 const DRAG_START = 6;
+/** Share of the remaining wheel distance covered each frame. */
+const EASE = 0.2;
 
 export function useSideScroll(
   ref: RefObject<HTMLElement | null>,
   enabled: boolean,
+  smooth: boolean,
 ) {
-  // Mouse drag. Touch and pen already scroll natively, so only mice drag.
   useEffect(() => {
     const el = ref.current;
     if (!el || !enabled) return;
+    const free = () => el.classList.add('dragging');
+    const settle = () => el.classList.remove('dragging');
+
+    // Mouse drag. Touch and pen already scroll natively, so only mice drag.
     let startX = 0;
     let startLeft = 0;
     let down = false;
     let dragging = false;
-
     const onDown = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
       down = true;
@@ -36,7 +43,7 @@ export function useSideScroll(
       if (!dragging && Math.abs(dx) < DRAG_START) return;
       if (!dragging) {
         dragging = true;
-        el.classList.add('dragging');
+        free();
         el.setPointerCapture(e.pointerId);
       }
       el.scrollLeft = startLeft - dx;
@@ -45,7 +52,7 @@ export function useSideScroll(
       if (!down) return;
       down = false;
       if (!dragging) return;
-      el.classList.remove('dragging');
+      settle();
       if (el.hasPointerCapture(e.pointerId)) {
         el.releasePointerCapture(e.pointerId);
       }
@@ -58,24 +65,35 @@ export function useSideScroll(
       setTimeout(() => el.removeEventListener('click', stop, true), 0);
     };
 
-    // A vertical wheel moves the track sideways while it still has room,
+    // A vertical wheel glides the track sideways while it still has room,
     // then lets the page scroll on. Trackpad side swipes stay native.
+    let goal = -1;
+    let frame = 0;
     let idle = 0;
+    const glide = () => {
+      const gap = goal - el.scrollLeft;
+      if (Math.abs(gap) < 1) {
+        el.scrollLeft = goal;
+        frame = 0;
+        return;
+      }
+      el.scrollLeft += gap * EASE;
+      frame = requestAnimationFrame(glide);
+    };
     const onWheel = (e: WheelEvent) => {
       if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
       const max = el.scrollWidth - el.clientWidth;
-      const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
       if (max <= 0) return;
-      if (
-        (dy < 0 && el.scrollLeft <= 0) ||
-        (dy > 0 && el.scrollLeft >= max - 1)
-      )
-        return;
+      const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+      const from = frame ? goal : el.scrollLeft;
+      if ((dy < 0 && from <= 0) || (dy > 0 && from >= max - 1)) return;
       e.preventDefault();
-      el.classList.add('dragging');
-      el.scrollLeft += dy;
+      free();
+      goal = Math.min(max, Math.max(0, from + dy));
+      if (!smooth) el.scrollLeft = goal;
+      else if (!frame) frame = requestAnimationFrame(glide);
       window.clearTimeout(idle);
-      idle = window.setTimeout(() => el.classList.remove('dragging'), 160);
+      idle = window.setTimeout(settle, 220);
     };
 
     el.addEventListener('wheel', onWheel, { passive: false });
@@ -85,25 +103,37 @@ export function useSideScroll(
     el.addEventListener('pointercancel', onUp);
     return () => {
       window.clearTimeout(idle);
+      cancelAnimationFrame(frame);
       el.removeEventListener('wheel', onWheel);
       el.removeEventListener('pointerdown', onDown);
       el.removeEventListener('pointermove', onMove);
       el.removeEventListener('pointerup', onUp);
       el.removeEventListener('pointercancel', onUp);
-      el.classList.remove('dragging');
+      settle();
     };
-  }, [ref, enabled]);
+  }, [ref, enabled, smooth]);
 
-  /** Scroll one panel's width left (-1) or right (1). */
+  /** Centre the next (1) or previous (-1) ticket. */
   const step = useCallback(
     (dir: 1 | -1) => {
       const el = ref.current;
       if (!el) return;
-      const panel = el.querySelector<HTMLElement>('.panel:not(.intro)');
-      const by = (panel?.offsetWidth ?? el.clientWidth * 0.8) + 26;
-      el.scrollBy({ left: dir * by, behavior: 'smooth' });
+      const box = el.getBoundingClientRect();
+      const mid = box.left + box.width / 2;
+      const offsets = Array.from(
+        el.querySelectorAll<HTMLElement>('.panel'),
+      ).map((p) => {
+        const r = p.getBoundingClientRect();
+        return r.left + r.width / 2 - mid;
+      });
+      const by =
+        dir > 0
+          ? offsets.find((o) => o > 4)
+          : [...offsets].reverse().find((o) => o < -4);
+      if (by === undefined) return;
+      el.scrollBy({ left: by, behavior: smooth ? 'smooth' : 'auto' });
     },
-    [ref],
+    [ref, smooth],
   );
 
   return { step };

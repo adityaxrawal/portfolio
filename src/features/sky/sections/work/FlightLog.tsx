@@ -21,6 +21,8 @@ import { useMotion } from '@/features/sky/shared/lib/motion';
 /** Where each stop sits on the flight bar, in percent. */
 const stopAt = (i: number) => 12 + i * (66 / Math.max(1, JOBS.length - 1));
 const FINAL_STOP = 96;
+/** Intro, one ticket per job, and the closing card. */
+const TICKETS = JOBS.length + 2;
 /** Screens big enough to hold the flight log in place while it slides. */
 const PIN_QUERY = '(min-width: 901px) and (min-height: 700px)';
 
@@ -30,6 +32,7 @@ export default function FlightLog() {
   const barRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const hwrapRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [onPanels, setOnPanels] = useState<boolean[]>(() =>
     JOBS.map(() => !animate),
@@ -45,6 +48,16 @@ export default function FlightLog() {
     bar.querySelectorAll<HTMLElement>('.ap').forEach((ap) => {
       ap.classList.toggle('on', fp >= parseFloat(ap.style.left) - 2);
     });
+    // Ticket count and arrow states follow the same progress.
+    const nav = navRef.current;
+    if (!nav) return;
+    const count = nav.querySelector('.count');
+    if (count) {
+      count.textContent = `${Math.round(p * (TICKETS - 1)) + 1} / ${TICKETS}`;
+    }
+    const [prev, next] = nav.querySelectorAll('button');
+    if (prev) prev.disabled = p <= 0.005;
+    if (next) next.disabled = p >= 0.995;
   };
 
   // Light each ticket the first time most of it is on screen.
@@ -85,9 +98,10 @@ export default function FlightLog() {
   const { stepPage } = useStickyTrack(
     { section: sectionRef, sticky: pinRef, track: trackRef },
     pinned,
+    animate,
     paint,
   );
-  const { step } = useSideScroll(hwrapRef, !pinned);
+  const { step } = useSideScroll(hwrapRef, !pinned, animate);
 
   const { next, intro } = WORK_SECTION;
   return (
@@ -124,7 +138,7 @@ export default function FlightLog() {
             </div>
             <Plane className="jet" />
           </div>
-          <div className="lognav">
+          <div className="lognav" ref={navRef}>
             <p className="swipe">
               {pinned
                 ? 'Scroll down to fly through, or use the arrows →'
@@ -144,6 +158,9 @@ export default function FlightLog() {
             >
               →
             </button>
+            <span className="count" aria-hidden="true">
+              1 / {TICKETS}
+            </span>
           </div>
         </div>
         <div className="hwrap" ref={hwrapRef}>

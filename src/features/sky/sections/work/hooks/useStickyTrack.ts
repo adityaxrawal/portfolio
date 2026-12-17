@@ -4,7 +4,8 @@
  * inner block sticks to the top with CSS `position: sticky`, and the page's
  * own vertical scroll slides the track sideways. Wheel, trackpad, touch,
  * keyboard and the scrollbar all work, because nothing listens for a
- * horizontal gesture.
+ * horizontal gesture. The track eases toward the scroll position, except
+ * when the visitor asks for reduced motion.
  */
 import { useEffect, type RefObject } from 'react';
 
@@ -16,9 +17,13 @@ interface Refs {
   track: RefObject<HTMLElement | null>;
 }
 
+/** Share of the remaining distance the track covers each frame. */
+const EASE = 0.16;
+
 export function useStickyTrack(
   { section, sticky, track }: Refs,
   enabled: boolean,
+  smooth: boolean,
   onProgress: (p: number) => void,
 ) {
   useEffect(() => {
@@ -28,17 +33,27 @@ export function useStickyTrack(
     if (!enabled || !sec || !box || !tr) return;
 
     let run = 0;
+    let x = 0;
     let frame = 0;
 
-    const place = () => {
-      frame = 0;
+    const target = () => {
       const top = -sec.getBoundingClientRect().top;
-      const p = run > 0 ? Math.min(1, Math.max(0, top / run)) : 0;
-      tr.style.transform = `translate3d(${-p * run}px, 0, 0)`;
-      onProgress(p);
+      return run > 0 ? Math.min(1, Math.max(0, top / run)) * run : 0;
+    };
+    const draw = () => {
+      tr.style.transform = `translate3d(${-x}px, 0, 0)`;
+      onProgress(run > 0 ? x / run : 0);
+    };
+    const tick = () => {
+      frame = 0;
+      const tx = target();
+      const gap = tx - x;
+      x = !smooth || Math.abs(gap) < 0.5 ? tx : x + gap * EASE;
+      draw();
+      if (x !== tx) frame = requestAnimationFrame(tick);
     };
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(place);
+      if (!frame) frame = requestAnimationFrame(tick);
     };
     // How far the track overflows decides how much extra page to scroll.
     const measure = () => {
@@ -49,7 +64,9 @@ export function useStickyTrack(
         // Sections below moved, so their reveal triggers need new positions.
         ScrollTrigger.refresh();
       }
-      place();
+      // Jump straight to place after a resize; easing would look like a slide.
+      x = target();
+      draw();
     };
 
     measure();
@@ -69,14 +86,33 @@ export function useStickyTrack(
     };
     // onProgress only paints; a new function each render needs no re-run.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, section, sticky, track]);
+  }, [enabled, smooth, section, sticky, track]);
 
-  /** Scroll the page one panel's width forward (1) or back (-1). */
+  /** Scroll the page so the next (1) or previous (-1) ticket is centred. */
   const stepPage = (dir: 1 | -1) => {
-    const panel =
-      track.current?.querySelector<HTMLElement>('.panel:not(.intro)');
-    const by = (panel?.offsetWidth ?? window.innerWidth * 0.8) + 26;
-    window.scrollBy({ top: dir * by, behavior: 'smooth' });
+    const sec = section.current;
+    const box = sticky.current;
+    const tr = track.current;
+    if (!sec || !box || !tr) return;
+    const run = Math.max(0, tr.scrollWidth - box.clientWidth);
+    const left = tr.getBoundingClientRect().left;
+    const half = box.clientWidth / 2;
+    const centres = Array.from(tr.querySelectorAll<HTMLElement>('.panel')).map(
+      (p) => {
+        const r = p.getBoundingClientRect();
+        return Math.min(run, Math.max(0, r.left - left + r.width / 2 - half));
+      },
+    );
+    const now = Math.min(run, Math.max(0, -sec.getBoundingClientRect().top));
+    const goal =
+      dir > 0
+        ? centres.find((c) => c > now + 4)
+        : [...centres].reverse().find((c) => c < now - 4);
+    if (goal === undefined) return;
+    window.scrollBy({
+      top: goal - now,
+      behavior: smooth ? 'smooth' : 'auto',
+    });
   };
 
   return { stepPage };

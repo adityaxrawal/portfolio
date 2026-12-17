@@ -142,7 +142,17 @@
     font-size: 18px;
     cursor: pointer;
   }
-  .lognav button:hover {
+  .lognav button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .lognav .count {
+    min-width: 48px;
+    text-align: right;
+    font: 500 12px var(--mono);
+    color: var(--mute);
+  }
+  .lognav button:hover:not(:disabled) {
     background: var(--ink);
     color: #fff;
   }
