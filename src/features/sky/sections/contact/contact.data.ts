@@ -16,7 +16,7 @@ export const CONTACT: ContactContent = {
   roles:
     'Open to quant developer and quant research roles, and to product engineering roles in trading or fintech.',
   // PLACEHOLDER: the repo has no public/resume.pdf yet. Add your résumé
-  // there (the same file the classic page's header links to).
+  // there; `links.resumeLink` in src/config points to it.
   resumeHref: links.resumeLink,
   resumeFileName: 'Aditya-Rawal-resume.pdf',
   formNote:

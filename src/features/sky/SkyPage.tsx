@@ -5,9 +5,8 @@
  * its own components, data file and types, so editing content never means
  * touching layout code. Page-wide behaviour lives in `hooks/`.
  */
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 
-import { useLoading } from '@/app/providers/LoadingContext';
 import {
   useAnchorScroll,
   useMagneticButtons,
@@ -31,19 +30,10 @@ import './styles/index.css';
 function SkyContent() {
   const { still } = useMotion();
   const rootRef = useRef<HTMLDivElement>(null);
-  const { resolveTask } = useLoading();
   const onClick = useAnchorScroll();
   useRevealOnScroll(rootRef);
   usePauseOffscreen(rootRef);
   useMagneticButtons(rootRef);
-
-  // Release the global loader's waits that belong to the classic page: this
-  // page has no lanyard scene, and its GitHub card shows its own loading
-  // state, so the page need not wait for GitHub before it appears.
-  useEffect(() => {
-    resolveTask('lanyard');
-    resolveTask('github-stats');
-  }, [resolveTask]);
 
   return (
     // The click handler only routes clicks on real links, which are

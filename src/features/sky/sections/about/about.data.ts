@@ -1,8 +1,7 @@
 /**
  * @file about.data.ts
  * @description The "two desks" section: engineering and trading, plus the
- * headline numbers. The numbers match the work history in the classic
- * page's `features/work/constants/workExperience.ts`.
+ * headline numbers. Keep the numbers in step with `work/work.data.ts`.
  */
 import type { AboutContent } from './about.types';
 

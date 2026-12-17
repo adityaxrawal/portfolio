@@ -6,8 +6,8 @@
  * contribution grid, the totals, the "recently pushed" list and each project
  * card's "updated" date from this response, so nothing on it is hard-coded.
  *
- * Uses the same GITHUB_TOKEN and GITHUB_USERNAME variables as
- * `api/github-stats.ts`. Responses are cached at the edge for an hour.
+ * Needs GITHUB_TOKEN and GITHUB_USERNAME in the environment. Responses are
+ * cached at the edge for an hour.
  */
 import { VercelRequest, VercelResponse } from '@vercel/node';
 

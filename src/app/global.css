@@ -1,0 +1,16 @@
+/* Page-wide basics. The sky page carries its own styles. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: #eaf6ff;
+}
+
+#root {
+  min-height: 100vh;
+}

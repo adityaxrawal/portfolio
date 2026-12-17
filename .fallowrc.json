@@ -8,12 +8,7 @@
     "scripts/**/*.mjs"
   ],
   "ignorePatterns": [
-    "src/features/companies/constants/hrList.ts",
-    "src/features/work/constants/*.architecture.ts",
-    "src/features/work/constants/architecture.icons.ts",
-    "api/github-stats.ts",
-    "scripts/dev-github-api.mjs",
-    "src/features/hero/components/Lanyard/lanyardCardDrawing.ts"
+    "scripts/dev-github-api.mjs"
   ],
   "ignoreDependencies": [
     "@vercel/node"

@@ -18,15 +18,12 @@ interface LoadingState {
 const LoadingContext = createContext<LoadingState | undefined>(undefined);
 
 export const LoadingProvider = ({ children }: { children: ReactNode }) => {
-  // Define initial critical tasks that the app *must* wait for
-  // 'portfolio-chunk' is the initial route chunk
+  // Tasks the loader waits for: web fonts and the page's own chunk.
   const [pendingTasks, setPendingTasks] = useState<string[]>([
     'fonts',
-    'github-stats',
-    'lanyard',
-    'portfolio-chunk',
+    'page-chunk',
   ]);
-  
+
   // We only show the global loader once on initial load.
   // Once the app is ready, it stays ready.
   const [isAppReady, setIsAppReady] = useState(false);
@@ -53,12 +50,15 @@ export const LoadingProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [pendingTasks.length, isAppReady]);
 
-  // Failsafe: if the app takes longer than 15 seconds to load (e.g. 3D fails, API hangs)
+  // Failsafe: if the app takes longer than 15 seconds to load (e.g. a font or chunk hangs)
   // forcefully resolve all tasks to unblock the user.
   useEffect(() => {
     if (!isAppReady) {
       const failsafeTimer = setTimeout(() => {
-        console.warn('Loading failsafe triggered. Some tasks took too long:', pendingTasks);
+        console.warn(
+          'Loading failsafe triggered. Some tasks took too long:',
+          pendingTasks,
+        );
         setIsAppReady(true);
       }, 15000);
       return () => clearTimeout(failsafeTimer);
@@ -67,13 +67,11 @@ export const LoadingProvider = ({ children }: { children: ReactNode }) => {
 
   const value = useMemo(
     () => ({ isAppReady, pendingTasks, registerTask, resolveTask }),
-    [isAppReady, pendingTasks, registerTask, resolveTask]
+    [isAppReady, pendingTasks, registerTask, resolveTask],
   );
 
   return (
-    <LoadingContext.Provider value={value}>
-      {children}
-    </LoadingContext.Provider>
+    <LoadingContext.Provider value={value}>{children}</LoadingContext.Provider>
   );
 };
 

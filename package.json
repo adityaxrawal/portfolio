@@ -91,7 +91,6 @@
   "scripts": {
     "start": "vite",
     "dev": "vite",
-    "prebuild": "node scripts/fetch-portfolio-v2-github-data.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest",
@@ -202,15 +201,6 @@
               "ts-nocheck": "allow-with-description"
             }
           ]
-        }
-      },
-      {
-        "files": [
-          "src/features/companies/data/*.ts",
-          "src/features/companies/constants/*.ts"
-        ],
-        "rules": {
-          "no-secrets/no-secrets": "off"
         }
       },
       {

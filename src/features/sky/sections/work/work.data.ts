@@ -3,8 +3,7 @@
  * @description The work history shown in the sideways "flight log".
  * Add a job by adding an object to `JOBS`; order is oldest first.
  * Each job picks one `visual` kind (see `JobVisual` in work.types.ts).
- * Dates and figures match the classic page's
- * `src/features/work/constants/workExperience.ts`; keep the two in step.
+ * This file is the single source for the dates and figures shown.
  */
 import type { Job, WorkSection } from './work.types';
 

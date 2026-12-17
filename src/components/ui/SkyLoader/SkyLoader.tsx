@@ -1,7 +1,7 @@
 /**
  * @file SkyLoader.tsx
  * @description Loading screen for the sky page: a morning sky with drifting
- * clouds and a paper plane, in place of the classic terminal-style loader.
+ * clouds and a paper plane.
  * It is used by the app shell and the route fallback, so it loads with the
  * main bundle and keeps its styles in its own small stylesheet.
  */

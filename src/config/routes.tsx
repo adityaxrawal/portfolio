@@ -1,63 +1,25 @@
-import { lazy, Suspense, useState, useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
 import { Route, Routes } from 'react-router-dom';
 
 import { useLoading } from '@/app/providers/LoadingContext';
-import ErrorBoundary from '@/components/ui/ErrorBoundary';
-import Loader from '@/components/ui/Loader';
+import SkyErrorFallback from '@/components/ui/SkyErrorFallback';
 import SkyLoader from '@/components/ui/SkyLoader';
-import { LOADER_LOGS } from '@/config';
 
-const PortfolioPage = lazy(
-  () => import('@/features/portfolio/components/PortfolioPage/PortfolioPage'),
-);
 const SkyPage = lazy(() => import('@/features/sky'));
-const Companies = lazy(() => import('@/features/companies'));
 
-let isFirstRoute = true;
-
-function LazyRoute({
-  children,
-  sky = false,
-}: {
-  children: React.ReactNode;
-  /** Show the sky loader instead of the classic one while the chunk loads. */
-  sky?: boolean;
-}) {
-  const [isFirst] = useState(isFirstRoute);
+/** Wraps a lazy page with its loader and error fallback. */
+function LazyRoute({ children }: { children: React.ReactNode }) {
   const { resolveTask } = useLoading();
 
   useEffect(() => {
-    if (isFirst) {
-      isFirstRoute = false;
-    }
-  }, [isFirst]);
-
-  useEffect(() => {
-    // Once this wrapper mounts (meaning Suspense is resolved or resolving),
-    // we can signal that the initial component chunk has loaded.
-    resolveTask('portfolio-chunk');
+    // Once this wrapper mounts, the page chunk has started loading.
+    resolveTask('page-chunk');
   }, [resolveTask]);
 
   return (
-    <ErrorBoundary>
-      <Suspense
-        fallback={
-          sky ? (
-            <SkyLoader />
-          ) : (
-            <Loader
-              isFullScreen={true}
-              logLines={
-                (isFirst
-                  ? LOADER_LOGS.GLOBAL_BOOT
-                  : LOADER_LOGS.ROUTES) as unknown as string[]
-              }
-            />
-          )
-        }
-      >
-        {children}
-      </Suspense>
+    <ErrorBoundary FallbackComponent={SkyErrorFallback}>
+      <Suspense fallback={<SkyLoader />}>{children}</Suspense>
     </ErrorBoundary>
   );
 }
@@ -68,25 +30,8 @@ export function AppRoutes() {
       <Route
         path="*"
         element={
-          <LazyRoute sky>
+          <LazyRoute>
             <SkyPage />
-          </LazyRoute>
-        }
-      />
-      {/* The previous portfolio, kept while the sky page settles in. */}
-      <Route
-        path="/classic"
-        element={
-          <LazyRoute>
-            <PortfolioPage />
-          </LazyRoute>
-        }
-      />
-      <Route
-        path="/companies"
-        element={
-          <LazyRoute>
-            <Companies />
           </LazyRoute>
         }
       />

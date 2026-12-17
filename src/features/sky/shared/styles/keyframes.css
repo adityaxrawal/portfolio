@@ -1,4 +1,4 @@
-/* Keyframes and @property rules. Prefixed with `sky-` so they never clash with the classic page. */
+/* Keyframes and @property rules. Prefixed with `sky-` so they never clash with other styles. */
 @keyframes sky-blink {
   50% {
     box-shadow: 0 0 0 8px rgba(18, 185, 129, 0);
