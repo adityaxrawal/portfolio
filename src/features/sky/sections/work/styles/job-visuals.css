@@ -121,11 +121,30 @@
   .panel.next h3 {
     color: #fff;
   }
+  .lognav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
   .swipe {
-    display: block;
+    margin: 0 auto 0 0;
     font: 500 12px var(--mono);
     color: var(--mute);
-    margin-top: 8px;
+  }
+  .lognav button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .lognav button:hover {
+    background: var(--ink);
+    color: #fff;
   }
   @media (max-width: 900px) {
     .panel.intro,

@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import JobPanel from './components/JobPanel';
+import { useSideScroll } from './hooks/useSideScroll';
 import { JOBS, WORK_SECTION } from './work.data';
 
 import { Eyebrow, Heading } from '@/features/sky/shared/components/SectionHead';
@@ -19,7 +20,7 @@ import { gsap, ScrollTrigger } from '@/features/sky/shared/lib/scroll';
 const stopAt = (i: number) => 12 + i * (66 / Math.max(1, JOBS.length - 1));
 const FINAL_STOP = 96;
 /** Screens big enough to pin the flight log. */
-const PIN_QUERY = '(min-width: 1101px) and (min-height: 760px)';
+const PIN_QUERY = '(min-width: 901px) and (min-height: 560px)';
 
 export default function FlightLog() {
   const { animate } = useMotion();
@@ -65,9 +66,8 @@ export default function FlightLog() {
     return () => io.disconnect();
   }, [animate]);
 
-  // Wide, tall screens: pin the section and drive the track with vertical
-  // scroll. Tablets, landscape phones and short laptops keep the sideways
-  // scroll, because a pinned panel there is too short for its text.
+  // Wide screens: pin the section and drive the track with vertical scroll.
+  // Phones, tablets in portrait and very short windows scroll sideways.
   useEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
@@ -112,6 +112,13 @@ export default function FlightLog() {
     return () => wrap.removeEventListener('scroll', onScroll);
   }, [pinned]);
 
+  // The pinned class changes panel sizes, so measure the pin again after it.
+  useEffect(() => {
+    if (pinned) ScrollTrigger.refresh();
+  }, [pinned]);
+
+  const { step } = useSideScroll(hwrapRef, !pinned);
+
   const { next, intro } = WORK_SECTION;
   return (
     <section
@@ -147,7 +154,19 @@ export default function FlightLog() {
             </div>
             <Plane className="jet" />
           </div>
-          <p className="swipe">Scroll or swipe sideways through the log →</p>
+          <div className="lognav">
+            <p className="swipe">Swipe, drag or use the arrows →</p>
+            <button
+              type="button"
+              aria-label="Previous job"
+              onClick={() => step(-1)}
+            >
+              ←
+            </button>
+            <button type="button" aria-label="Next job" onClick={() => step(1)}>
+              →
+            </button>
+          </div>
         </div>
         <div className="hwrap" ref={hwrapRef}>
           <div className="track" ref={trackRef}>
