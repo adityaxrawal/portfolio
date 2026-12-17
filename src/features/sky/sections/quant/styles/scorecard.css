@@ -1,0 +1,89 @@
+/* Strategy scorecard. */
+.sky {
+  /* scorecard */
+  .score .sc-list {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    display: grid;
+    gap: 7px;
+  }
+  .score .sc-list li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 10px;
+    align-items: baseline;
+    font-size: 13px;
+    color: #cfe3fa;
+  }
+  .score .sc-list b {
+    font: 700 13px var(--mono);
+    color: #fff;
+  }
+  .score .sc-list i {
+    grid-column: 1/-1;
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .score .sc-list i::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: var(--v);
+    border-radius: inherit;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .score.on .sc-list i::after {
+    transform: scaleX(1);
+  }
+  .score .ok i::after {
+    background: #12b981;
+  }
+  .score .bad i::after {
+    background: #ef5b5b;
+  }
+  .score .ok b {
+    color: #6ef0be;
+  }
+  .score .bad b {
+    color: #ff9e9e;
+  }
+  .score .sc-list small {
+    grid-column: 1/-1;
+    font: 500 10px var(--mono);
+    color: #7fa6cf;
+    margin-top: -2px;
+  }
+  .score .sc-list small:empty {
+    display: none;
+  }
+  .verdict {
+    margin: 0;
+    font-size: 13px;
+    color: #a8c6e6;
+  }
+  .verdict b {
+    font: 700 11px var(--mono);
+    letter-spacing: 0.1em;
+    background: #ef5b5b;
+    color: #fff;
+    padding: 3px 7px;
+    border-radius: 6px;
+    margin-right: 6px;
+  }
+  .lnk {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--skyl);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

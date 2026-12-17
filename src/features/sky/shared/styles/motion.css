@@ -1,0 +1,51 @@
+/* Pausing off-screen animation, the still mode and reduced motion. */
+.sky {
+  /* pause what is off screen; motion switch; reduced motion */
+  .off *,
+  .off *::before,
+  .off *::after {
+    animation-play-state: paused !important;
+  }
+  &.still *,
+  &.still *::before,
+  &.still *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  &.still .ggrid i,
+  &.still .ledg .lb {
+    transform: none;
+  }
+  &.still .score .sc-list i::after {
+    transform: none;
+  }
+  &.still .wd {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  &.still .plane {
+    display: none;
+  }
+  &.still .cloud {
+    animation: none;
+    transform: translateX(calc(var(--p) * 100vw - 20vw));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .cloud {
+      animation: none;
+      transform: translateX(calc(var(--p) * 100vw - 20vw));
+    }
+    .plane {
+      display: none;
+    }
+  }
+}

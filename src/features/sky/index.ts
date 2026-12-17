@@ -1,1 +1,1 @@
-export { default } from './components/SkyPage';
+export { default } from './SkyPage';

@@ -1,0 +1,190 @@
+/* Research gates pipeline. */
+.sky {
+  .pipe-h {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+    align-items: end;
+  }
+  .pipe-h .sub {
+    margin: 0;
+  }
+  .gates {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+    margin-top: 22px;
+    padding-top: 22px;
+  }
+  .gates::before {
+    content: '';
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    top: 6px;
+    height: 2px;
+    background: rgba(160, 205, 255, 0.2);
+    border-radius: 2px;
+  }
+  .gates .pulse {
+    position: absolute;
+    top: 1px;
+    left: var(--px, 4%);
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    border-radius: 50%;
+    background: #8fd0ff;
+    box-shadow:
+      0 0 0 6px rgba(143, 208, 255, 0.18),
+      0 0 18px #8fd0ff;
+    transition: left 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .gates button {
+    position: relative;
+    text-align: left;
+    border: 1px solid rgba(160, 205, 255, 0.18);
+    background: rgba(255, 255, 255, 0.03);
+    color: #cfe3fa;
+    border-radius: 14px;
+    padding: 12px 12px 14px;
+    min-height: 76px;
+    font: 600 13px var(--disp);
+    cursor: pointer;
+    transition:
+      background 0.3s,
+      border-color 0.3s,
+      transform 0.3s;
+  }
+  .gates button b {
+    display: block;
+    font: 500 10px var(--mono);
+    color: #7fa6cf;
+    margin-bottom: 6px;
+    letter-spacing: 0.08em;
+  }
+  .gates button:hover {
+    transform: translateY(-3px);
+    border-color: rgba(160, 205, 255, 0.45);
+  }
+  .gates button[aria-selected='true'] {
+    background: linear-gradient(160deg, #2f9be8, #1670c2);
+    border-color: #8fd0ff;
+    color: #fff;
+  }
+  .gates button[aria-selected='true'] b {
+    color: #dff1ff;
+  }
+  .gates button.passed {
+    border-color: rgba(110, 240, 190, 0.35);
+  }
+  .gate-d {
+    margin: 16px 0 0;
+    min-height: 48px;
+    font-size: 16px;
+    color: #dcecff;
+    max-width: 70ch;
+    transition: opacity 0.25s;
+  }
+  .gate-d.out {
+    opacity: 0;
+  }
+  .rk {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+  .rkin {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .rkin label {
+    display: grid;
+    grid-template-columns: 1fr 58px;
+    align-items: center;
+    gap: 4px 8px;
+    font: 500 12px var(--mono);
+    color: #9dbbdb;
+  }
+  .rkin label input {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .rkin output {
+    text-align: right;
+    color: #fff;
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .rerun {
+    min-height: 40px;
+    border-radius: 999px;
+    border: 1px solid rgba(160, 205, 255, 0.35);
+    background: transparent;
+    color: #dcecff;
+    font: 600 13px var(--mono);
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .rerun:hover {
+    background: var(--sky);
+    border-color: var(--sky);
+    color: #fff;
+  }
+  .pstats.k4 {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 14px;
+  }
+  .dr {
+    list-style: none;
+    counter-reset: dr;
+    margin: 8px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .dr li {
+    counter-increment: dr;
+    position: relative;
+    padding-left: 40px;
+    font-size: 14px;
+    color: #9dbbdb;
+  }
+  .dr li::before {
+    content: counter(dr, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    font: 500 11px var(--mono);
+    color: var(--skyl);
+    border: 1px solid rgba(160, 205, 255, 0.3);
+    border-radius: 8px;
+    padding: 3px 6px;
+  }
+  .dr b {
+    display: block;
+    color: #fff;
+    font: 600 15px var(--disp);
+  }
+  @media (max-width: 980px) {
+    .pipe-h {
+      grid-template-columns: 1fr;
+    }
+    .gates {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .gates::before,
+    .gates .pulse {
+      display: none;
+    }
+    .rk {
+      grid-template-columns: 1fr;
+    }
+    .pstats.k4 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}

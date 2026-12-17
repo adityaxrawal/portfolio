@@ -1,0 +1,132 @@
+/* Keyframes and @property rules. Prefixed with `sky-` so they never clash with the classic page. */
+@keyframes sky-blink {
+  50% {
+    box-shadow: 0 0 0 8px rgba(18, 185, 129, 0);
+  }
+}
+@keyframes sky-spinC {
+  to {
+    transform: translate(-50%, -50%) rotate(1turn);
+  }
+}
+@keyframes sky-spinCC {
+  to {
+    transform: translate(-50%, -50%) rotate(-1turn);
+  }
+}
+@keyframes sky-breathe {
+  50% {
+    opacity: 0.82;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+@keyframes sky-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes sky-drift {
+  from {
+    transform: translateX(-45vw);
+  }
+  to {
+    transform: translateX(115vw);
+  }
+}
+@keyframes sky-bank {
+  to {
+    transform: translateX(6%);
+  }
+}
+@keyframes sky-trail {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+@keyframes sky-fly {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+@keyframes sky-bob {
+  50% {
+    translate: 0 -10px;
+  }
+}
+@keyframes sky-shine {
+  0%,
+  60% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -60% 0;
+  }
+}
+@keyframes sky-wheel {
+  to {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+@keyframes sky-tape {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes sky-blinkc {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes sky-mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes sky-dash {
+  to {
+    background-position: 8px 0;
+  }
+}
+
+@property --ang {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes sky-beam {
+  to {
+    --ang: 360deg;
+  }
+}
+@keyframes sky-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+@keyframes sky-feedIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes sky-float {
+  50% {
+    translate: 0 -12px;
+  }
+}
+@keyframes sky-lights {
+  to {
+    background-position: 40px 0;
+  }
+}
+@keyframes sky-dlIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+}

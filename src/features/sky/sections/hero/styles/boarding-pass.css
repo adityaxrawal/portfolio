@@ -1,0 +1,266 @@
+/* Boarding pass card and scroll cue. */
+.sky {
+  /* boarding pass photo card */
+  .pass-wrap {
+    perspective: 1100px;
+    justify-self: center;
+    width: min(390px, 100%);
+  }
+  .pass {
+    position: relative;
+    border-radius: 26px;
+    background: #fff;
+    box-shadow:
+      0 40px 80px -30px rgba(11, 37, 64, 0.55),
+      0 0 0 1px rgba(255, 255, 255, 0.8);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform-style: preserve-3d;
+    animation: sky-bob 6s ease-in-out infinite;
+  }
+  .pass .photo {
+    position: relative;
+    margin: 12px 12px 0;
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 4/4.6;
+    background: #cfe7fb;
+  }
+  .pass .photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 18%;
+  }
+  .pass .ph-sky {
+    filter: grayscale(1) sepia(0.35) hue-rotate(170deg) saturate(2.4)
+      brightness(1.05) contrast(1.05);
+  }
+  .pass .ph-mono {
+    filter: grayscale(1) contrast(1.25) brightness(1.05);
+  }
+  .pass .ph-top {
+    -webkit-mask-image: radial-gradient(
+      circle 0px at var(--mx, 50%) var(--my, 50%),
+      transparent 98%,
+      #000 100%
+    );
+    mask-image: radial-gradient(
+      circle 0px at var(--mx, 50%) var(--my, 50%),
+      transparent 98%,
+      #000 100%
+    );
+  }
+  .pass.hov .ph-top {
+    -webkit-mask-image: radial-gradient(
+      circle 86px at var(--mx) var(--my),
+      transparent 97%,
+      #000 100%
+    );
+    mask-image: radial-gradient(
+      circle 86px at var(--mx) var(--my),
+      transparent 97%,
+      #000 100%
+    );
+  }
+  .pass .dots {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle,
+        rgba(6, 24, 47, 0.32) 1.1px,
+        transparent 1.7px
+      )
+      0 0/6px 6px;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  .pass .shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.5) 46%,
+      transparent 60%
+    );
+    background-size: 250% 100%;
+    animation: sky-shine 5s ease-in-out infinite;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+  }
+  .pass .stamp {
+    position: absolute;
+    right: 14px;
+    top: 14px;
+    font: 700 11px var(--mono);
+    letter-spacing: 0.12em;
+    color: #fff;
+    background: rgba(6, 24, 47, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 6px 10px;
+    border-radius: 999px;
+  }
+  .pass .hint {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    font: 500 10px var(--mono);
+    letter-spacing: 0.08em;
+    color: #fff;
+    background: rgba(6, 24, 47, 0.45);
+    padding: 5px 9px;
+    border-radius: 999px;
+    transition: opacity 0.3s;
+  }
+  .pass.hov .hint {
+    opacity: 0;
+  }
+  .pass .route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px 6px;
+  }
+  .pass .route b {
+    font: 800 34px/1 var(--disp);
+    letter-spacing: -0.03em;
+  }
+  .pass .route small {
+    display: block;
+    font: 500 10px var(--mono);
+    color: var(--mute);
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+  .pass .route .mid {
+    flex: 1;
+    margin: 0 12px;
+    height: 2px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--skyl) 0 6px,
+      transparent 6px 11px
+    );
+    position: relative;
+  }
+  .pass .route .mid svg {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 22px;
+    transform: translate(-50%, -50%);
+    color: var(--sky);
+  }
+  .pass .perf {
+    position: relative;
+    height: 22px;
+    margin: 6px 0;
+  }
+  .pass .perf::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    top: 50%;
+    border-top: 2px dashed var(--line);
+  }
+  .pass .perf::after,
+  .pass .perf i {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--mist);
+  }
+  .pass .perf::after {
+    left: -11px;
+  }
+  .pass .perf i {
+    right: -11px;
+  }
+  .pass .meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 0 22px 6px;
+  }
+  .pass .meta div {
+    font: 700 13px var(--mono);
+  }
+  .pass .meta small {
+    display: block;
+    font: 500 9px var(--mono);
+    color: var(--mute);
+    letter-spacing: 0.12em;
+  }
+  .pass .bar {
+    display: flex;
+    gap: 2px;
+    height: 34px;
+    margin: 12px 22px 20px;
+    opacity: 0.85;
+  }
+  .pass .bar i {
+    flex: var(--f);
+    background: var(--ink);
+    border-radius: 1px;
+  }
+  .scue {
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 5;
+    font: 500 11px var(--mono);
+    letter-spacing: 0.2em;
+    color: var(--ink2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .scue span {
+    width: 22px;
+    height: 34px;
+    border: 2px solid var(--ink2);
+    border-radius: 12px;
+    position: relative;
+  }
+  .scue span::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 6px;
+    width: 4px;
+    height: 7px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: var(--ink2);
+    animation: sky-wheel 1.6s infinite;
+  }
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      padding-top: 110px;
+    }
+    .pass-wrap {
+      width: min(340px, 92%);
+    }
+    .sun {
+      right: -10px;
+      top: 40px;
+      transform: scale(0.7);
+    }
+    .sun .bloom {
+      width: 520px;
+      height: 520px;
+    }
+  }
+}

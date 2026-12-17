@@ -1,0 +1,258 @@
+/* Hero sky, clouds, sun, flare and headline. */
+.sky {
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    overflow: hidden;
+    background: linear-gradient(
+      180deg,
+      #2c93e2 0%,
+      #5db4f0 32%,
+      #a9dcfb 62%,
+      #e4f4ff 84%,
+      var(--mist) 100%
+    );
+    isolation: isolate;
+  }
+  .sun {
+    position: absolute;
+    right: 2.5%;
+    top: 2%;
+    width: 150px;
+    height: 150px;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .sun > i {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .sun .bloom {
+    width: 900px;
+    height: 900px;
+    background: radial-gradient(
+      circle,
+      rgba(255, 250, 228, 0.55) 0,
+      rgba(255, 238, 190, 0.28) 12%,
+      rgba(255, 226, 160, 0.1) 28%,
+      rgba(255, 226, 160, 0) 52%
+    );
+    mix-blend-mode: screen;
+    animation: sky-breathe 7s ease-in-out infinite;
+  }
+  .sun .rays {
+    width: 620px;
+    height: 620px;
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 248, 222, 0.38) 0deg 1.6deg,
+      rgba(255, 248, 222, 0) 1.6deg 7deg,
+      rgba(255, 244, 210, 0.22) 7deg 9deg,
+      rgba(255, 248, 222, 0) 9deg 15deg
+    );
+    -webkit-mask: radial-gradient(
+      circle,
+      #000 8%,
+      rgba(0, 0, 0, 0.5) 26%,
+      transparent 60%
+    );
+    mask: radial-gradient(
+      circle,
+      #000 8%,
+      rgba(0, 0, 0, 0.5) 26%,
+      transparent 60%
+    );
+    filter: blur(3px);
+    mix-blend-mode: screen;
+    animation: sky-spinC 140s linear infinite;
+  }
+  .sun .rays.r2 {
+    width: 520px;
+    height: 520px;
+    opacity: 0.7;
+    animation: sky-spinCC 95s linear infinite;
+    background: repeating-conic-gradient(
+      from 4deg,
+      rgba(255, 255, 255, 0.3) 0deg 1deg,
+      rgba(255, 255, 255, 0) 1deg 11deg
+    );
+  }
+  .sun .corona {
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(
+      circle,
+      #fffef8 0 26%,
+      #fff6d6 34%,
+      rgba(255, 232, 170, 0.75) 44%,
+      rgba(255, 214, 130, 0.32) 56%,
+      rgba(255, 206, 120, 0) 72%
+    );
+    filter: blur(2px);
+    animation: sky-breathe 4.5s ease-in-out infinite;
+  }
+  .sun .core {
+    width: 96px;
+    height: 96px;
+    background: radial-gradient(
+      circle at 46% 44%,
+      #ffffff 0 52%,
+      #fffbe9 70%,
+      #fff1c4 100%
+    );
+    box-shadow:
+      0 0 30px 12px rgba(255, 251, 235, 0.95),
+      0 0 80px 34px rgba(255, 236, 180, 0.55),
+      0 0 160px 70px rgba(255, 220, 150, 0.25);
+  }
+  .flare {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+  .flare i {
+    position: absolute;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .flare i.hx {
+    border-radius: 0;
+    clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0 50%);
+  }
+  .cl-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .cl-mouse {
+    position: absolute;
+    inset: -40px;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .cloud {
+    position: absolute;
+    left: 0;
+    top: var(--y);
+    width: var(--w);
+    height: calc(var(--w) * 0.3);
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at 50% 35%,
+      #fff 45%,
+      #e3f2fe 80%,
+      #cfe7fb 100%
+    );
+    filter: url(#fxCloud);
+    opacity: var(--o, 1);
+    animation: sky-drift var(--d) linear infinite;
+    animation-delay: calc(var(--d) * var(--p) * -1);
+    will-change: transform;
+  }
+  .l3 .cloud {
+    filter: url(#fxCloudSoft);
+  }
+  .bank {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: -6%;
+    height: 34%;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .bank span {
+    position: absolute;
+    bottom: 0;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 30%, #fff 55%, #eef8ff 100%);
+    filter: url(#fxCloud);
+  }
+  .bank .mv {
+    animation: sky-bank 40s ease-in-out infinite alternate;
+  }
+  .plane {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    top: 0;
+    width: 64px;
+    offset-path: path(
+      'M -120 420 C 260 260, 620 380, 980 220 S 1600 140, 2100 260'
+    );
+    offset-rotate: auto;
+    animation: sky-fly 22s linear infinite;
+    animation-delay: -4s;
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(24px, 4vw, 64px);
+    align-items: center;
+    min-height: 100svh;
+    padding: 120px 0 120px;
+  }
+  .hero h1 {
+    font: 800 clamp(44px, 6.6vw, 104px)/0.92 var(--disp);
+    letter-spacing: -0.045em;
+    margin: 18px 0 22px;
+    color: var(--ink);
+  }
+  .hero h1 .ln {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+  }
+  .hero h1 .ln > span {
+    display: inline-block;
+  }
+  .hero h1 .serif {
+    color: #fff;
+    text-shadow: 0 2px 30px rgba(22, 112, 194, 0.45);
+    font-size: 1.05em;
+    letter-spacing: -0.02em;
+  }
+  .hero .sub {
+    font-size: clamp(17px, 1.5vw, 20px);
+    color: #14385c;
+    max-width: 56ch;
+    margin: 0 0 14px;
+  }
+  .rotl {
+    font: 500 15px var(--mono);
+    color: #0f3a63;
+    margin: 0 0 26px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .rotl b {
+    display: inline-block;
+    background: #fff;
+    color: var(--skyd);
+    padding: 4px 10px;
+    border-radius: 8px;
+    transition:
+      opacity 0.35s,
+      transform 0.35s;
+    box-shadow: 0 6px 16px -8px rgba(11, 37, 64, 0.4);
+  }
+  .rotl b.out {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  .btns {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}

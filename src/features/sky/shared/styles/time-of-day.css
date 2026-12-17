@@ -1,0 +1,76 @@
+/* Sky colour through the day and the motion switch. */
+.sky {
+  /* time of day + motion switch */
+  .tod {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px;
+    min-height: 36px;
+    border-radius: 999px;
+    background: rgba(11, 37, 64, 0.06);
+    font: 700 12px var(--mono);
+    color: var(--ink2);
+  }
+  .tod svg {
+    width: 16px;
+    height: 16px;
+  }
+  .tod .tod-sun {
+    fill: #ffb547;
+    transition:
+      opacity 0.4s,
+      transform 0.4s;
+    transform-origin: center;
+  }
+  .tod .tod-moon {
+    fill: #3d5f80;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .mot {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 0;
+    background: transparent;
+    font: 500 13px var(--disp);
+    color: var(--ink2);
+    cursor: pointer;
+  }
+  .mot b {
+    font: 700 11px var(--mono);
+    background: var(--mist);
+    padding: 3px 7px;
+    border-radius: 6px;
+    color: var(--skyd);
+  }
+  .mot[aria-pressed='true'] b {
+    background: var(--ink);
+    color: #fff;
+  }
+  @media (max-width: 1060px) {
+    .tod {
+      display: none;
+    }
+  }
+  @media (max-width: 520px) {
+    .mot {
+      padding: 0 6px;
+      font-size: 12px;
+      gap: 3px;
+    }
+  }
+  .todlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    opacity: 0;
+    mix-blend-mode: soft-light;
+    transition: opacity 0.2s linear;
+  }
+}

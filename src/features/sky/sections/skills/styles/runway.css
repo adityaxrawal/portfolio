@@ -1,0 +1,73 @@
+/* Runway of current strengths. */
+.sky {
+  .runway {
+    margin-top: 56px;
+    background: var(--ink);
+    border-radius: var(--r);
+    padding: 26px;
+    color: #dcecff;
+    position: relative;
+    overflow: hidden;
+  }
+  .runway h3 {
+    color: #fff;
+    font: 800 24px var(--disp);
+    margin: 0 0 16px;
+  }
+  .rw {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    position: relative;
+  }
+  .rw div {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 14px;
+  }
+  .rw b {
+    display: block;
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .runway .lights {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--sun) 0 14px,
+      transparent 14px 40px
+    );
+    background-size: 40px 4px;
+    animation: sky-lights 1.2s linear infinite;
+    opacity: 0.8;
+  }
+  .strengths {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .strengths span {
+    font: 700 15px var(--disp);
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+  @media (max-width: 900px) {
+    .sc,
+    .sc:nth-child(4),
+    .sc:nth-child(5) {
+      grid-column: span 6;
+    }
+    .rw {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}

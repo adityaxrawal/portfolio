@@ -1,0 +1,69 @@
+/* Event feed illustration and research bench. */
+.sky {
+  .ob .side {
+    background: var(--mist);
+    border-radius: 12px;
+    padding: 8px;
+  }
+  .ob .r {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    padding: 3px 6px;
+    z-index: 0;
+  }
+  .ob .r i {
+    position: absolute;
+    top: 1px;
+    bottom: 1px;
+    border-radius: 4px;
+    z-index: -1;
+    transition: width 0.6s;
+  }
+  .ob .bid i {
+    right: 0;
+    background: rgba(18, 185, 129, 0.18);
+  }
+  .ob .ask i {
+    left: 0;
+    background: rgba(239, 91, 91, 0.16);
+  }
+  .ob .bid .p {
+    color: #047a50;
+  }
+  .ob .ask .p {
+    color: #c23a3a;
+  }
+  .ob .hd {
+    font-size: 10px;
+    color: var(--mute);
+    padding: 0 6px 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .feed {
+    list-style: none;
+    margin: 4px 0 12px;
+    padding: 0;
+    font: 500 12px var(--mono);
+    display: grid;
+    gap: 6px;
+    height: 112px;
+    overflow: hidden;
+  }
+  .feed li {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: var(--mist);
+    border-radius: 10px;
+    padding: 6px 10px;
+    animation: sky-feedIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .feed li b {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: #fff;
+  }
+}

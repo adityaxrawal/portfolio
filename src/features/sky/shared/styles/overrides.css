@@ -1,0 +1,27 @@
+/* Contrast and small-screen fixes that must come after the sections. */
+.sky {
+  /* round 6: contrast and small screens */
+  :focus-visible {
+    outline-color: var(--skyd);
+  }
+  #quant :focus-visible,
+  .gh :focus-visible {
+    outline-color: var(--skyl);
+  }
+  .hero h1 .serif {
+    text-shadow:
+      0 1px 2px rgba(11, 58, 102, 0.45),
+      0 2px 26px rgba(22, 112, 194, 0.6);
+  }
+  @media (max-width: 600px) {
+    h2.sec {
+      font-size: clamp(32px, 9.6vw, 46px);
+    }
+    .hero h1 {
+      font-size: clamp(38px, 11vw, 58px);
+    }
+    footer .big {
+      font-size: clamp(40px, 12.5vw, 66px);
+    }
+  }
+}

@@ -1,0 +1,49 @@
+/* Buttons shared by the hero and contact sections. */
+.sky {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 24px;
+    border-radius: 999px;
+    text-decoration: none;
+    font: 700 16px var(--disp);
+    border: 0;
+    cursor: pointer;
+    transition:
+      background 0.25s,
+      box-shadow 0.25s;
+    will-change: transform;
+  }
+  .btn.pri {
+    background: var(--ink);
+    color: #fff;
+    box-shadow: 0 14px 30px -14px rgba(11, 37, 64, 0.8);
+  }
+  .btn.pri:hover {
+    background: var(--skyd);
+  }
+  .btn.sec {
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--ink);
+    border: 1px solid #fff;
+  }
+  .btn.sec:hover {
+    background: #fff;
+  }
+  .badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 26px;
+  }
+  .badges span {
+    font: 500 12px var(--mono);
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    color: var(--ink2);
+  }
+}
