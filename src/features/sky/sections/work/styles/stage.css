@@ -15,18 +15,20 @@
     overflow: clip;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     /* Room for the fixed nav. */
     padding-top: 72px;
   }
   .fl-top {
     flex: none;
-    width: 100%;
   }
   .fl-top .flightbar {
     margin-top: 6px;
   }
+  /* At most a ticket's height (600px) plus padding, shrinking on short
+     screens; the pin centres the line and tickets as one block. */
   .hwrap {
-    flex: 1;
+    flex: 0 1 640px;
     min-height: 0;
     overflow: clip;
     padding: 14px 0 22px;
