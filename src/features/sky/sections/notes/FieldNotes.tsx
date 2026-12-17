@@ -12,7 +12,6 @@ import {
   Lede,
 } from '@/features/sky/shared/components/SectionHead';
 
-
 export default function FieldNotes() {
   const openNote = useOpenNote();
   return (

@@ -15,7 +15,6 @@ import { Plane } from '@/features/sky/shared/components/SvgDefs';
 import { useMotion } from '@/features/sky/shared/lib/motion';
 import { gsap, ScrollTrigger } from '@/features/sky/shared/lib/scroll';
 
-
 /** Where each stop sits on the flight bar, in percent. */
 const stopAt = (i: number) => 12 + i * (66 / Math.max(1, JOBS.length - 1));
 const FINAL_STOP = 96;

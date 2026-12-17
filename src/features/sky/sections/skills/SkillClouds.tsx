@@ -15,7 +15,6 @@ import {
   Lede,
 } from '@/features/sky/shared/components/SectionHead';
 
-
 /** Cloud outlines cycle through these shapes. */
 const SHAPES = ['cr2', 'cr3', 'cr4', 'cr5'];
 /** Staggered bob delays so the clouds drift out of step. */

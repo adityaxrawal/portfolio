@@ -19,7 +19,6 @@ import { useMotion } from '@/features/sky/shared/lib/motion';
 import { gsap } from '@/features/sky/shared/lib/scroll';
 import { spotlight } from '@/features/sky/shared/lib/spotlight';
 
-
 export default function QuantDesk() {
   const { animate, fine } = useMotion();
   const ref = useRef<HTMLElement>(null);

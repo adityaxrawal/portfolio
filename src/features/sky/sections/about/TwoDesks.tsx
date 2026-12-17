@@ -18,7 +18,6 @@ import {
 import { useMotion } from '@/features/sky/shared/lib/motion';
 import { gsap } from '@/features/sky/shared/lib/scroll';
 
-
 export default function TwoDesks() {
   const about = ABOUT;
   const { animate } = useMotion();

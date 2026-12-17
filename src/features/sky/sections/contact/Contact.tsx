@@ -6,7 +6,6 @@
  */
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 
-
 import { CONTACT } from './contact.data';
 
 import { Eyebrow } from '@/features/sky/shared/components/SectionHead';

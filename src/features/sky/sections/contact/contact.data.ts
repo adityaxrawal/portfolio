@@ -6,7 +6,6 @@ import type { ContactContent } from './contact.types';
 
 import { links } from '@/config';
 
-
 export const CONTACT: ContactContent = {
   eyebrow: '08 · Contact',
   lineOne: 'Got a problem',
