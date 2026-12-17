@@ -17,7 +17,6 @@ export const CONTACT: ContactContent = {
     'Open to full-stack and product engineering roles, especially in fintech, trading and data-heavy products.',
   // `links.resumeLink` in src/config holds the résumé link (Google Drive).
   resumeHref: links.resumeLink,
-  resumeFileName: 'Aditya-Rawal-resume.pdf',
   formNote:
     'Opens your email app with the message filled in. Nothing is sent from this page.',
 };

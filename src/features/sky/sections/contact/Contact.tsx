@@ -153,9 +153,10 @@ export default function Contact() {
             <a
               className="btn sec"
               href={contact.resumeHref}
-              download={contact.resumeFileName}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              Download résumé
+              View résumé
             </a>
           )}
         </div>

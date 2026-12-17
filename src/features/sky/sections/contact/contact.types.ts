@@ -10,8 +10,7 @@ export interface ContactContent {
   lineTwo: string;
   /** Line about the roles you're open to. */
   roles: string;
-  /** Path to the résumé in `public/`, or leave empty to hide the button. */
+  /** Link to the résumé (Google Drive), or leave empty to hide the button. */
   resumeHref: string;
-  resumeFileName: string;
   formNote: string;
 }

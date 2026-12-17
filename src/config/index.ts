@@ -7,5 +7,6 @@ export const links = {
   email: 'ar.adityarawal@gmail.com',
   twitterLink: 'https://www.twitter.com/adityaxrawal',
   // Google Drive link to the résumé. Empty hides the download button.
-  resumeLink: '',
+  resumeLink:
+    'https://drive.google.com/file/d/1BKaLx-V_5_cuThkhpN0rVvw6AEKo1VdV/view?usp=sharing',
 };
