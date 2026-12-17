@@ -6,7 +6,9 @@ export const links = {
   portfolioRepoLink: 'https://github.com/adityaxrawal/portfolio',
   email: 'ar.adityarawal@gmail.com',
   twitterLink: 'https://www.twitter.com/adityaxrawal',
-  // Google Drive link to the résumé. Empty hides the download button.
+  // Google Drive link to the résumé. Empty hides the button. The Drive file
+  // id trips the entropy check, but it's a public share link, not a secret.
   resumeLink:
+    // eslint-disable-next-line no-secrets/no-secrets
     'https://drive.google.com/file/d/1BKaLx-V_5_cuThkhpN0rVvw6AEKo1VdV/view?usp=sharing',
 };
