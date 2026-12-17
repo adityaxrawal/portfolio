@@ -9,6 +9,7 @@ import { LOADER_LOGS } from '@/config';
 const PortfolioPage = lazy(
   () => import('@/features/portfolio/components/PortfolioPage/PortfolioPage'),
 );
+const SkyPage = lazy(() => import('@/features/sky'));
 const Companies = lazy(() => import('@/features/companies'));
 
 let isFirstRoute = true;
@@ -24,7 +25,7 @@ function LazyRoute({ children }: { children: React.ReactNode }) {
   }, [isFirst]);
 
   useEffect(() => {
-    // Once this wrapper mounts (meaning Suspense is resolved or resolving), 
+    // Once this wrapper mounts (meaning Suspense is resolved or resolving),
     // we can signal that the initial component chunk has loaded.
     resolveTask('portfolio-chunk');
   }, [resolveTask]);
@@ -54,6 +55,15 @@ export function AppRoutes() {
     <Routes>
       <Route
         path="*"
+        element={
+          <LazyRoute>
+            <SkyPage />
+          </LazyRoute>
+        }
+      />
+      {/* The previous portfolio, kept while the sky page settles in. */}
+      <Route
+        path="/classic"
         element={
           <LazyRoute>
             <PortfolioPage />
