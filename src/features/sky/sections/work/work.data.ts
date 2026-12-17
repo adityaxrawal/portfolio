@@ -132,7 +132,7 @@ export const JOBS: Job[] = [
 
 export const WORK_SECTION: WorkSection = {
   eyebrow: '02 · Flight log',
-  title: 'Four stops,',
+  title: 'Five stops,',
   titleAccent: 'one direction.',
   intro: {
     eyebrow: 'Boarding',
