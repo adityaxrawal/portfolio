@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { visualizer } from 'rollup-plugin-visualizer';
 // @ts-expect-error - no types for local script
-import { createGitHubStatsDevMiddleware } from './scripts/dev-github-api.mjs';
+import { createGitHubActivityDevMiddleware, createGitHubStatsDevMiddleware } from './scripts/dev-github-api.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -24,6 +24,9 @@ export default defineConfig({
       configureServer(server) {
         server.middlewares.use(
           createGitHubStatsDevMiddleware(server.config.mode),
+        );
+        server.middlewares.use(
+          createGitHubActivityDevMiddleware(server.config.mode),
         );
       },
     },

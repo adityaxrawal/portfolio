@@ -15,7 +15,11 @@ export async function fetchGitHubActivity(
   try {
     const response = await fetch(GITHUB_ACTIVITY_ENDPOINT, { signal });
     const result = await parseJsonResponse<GitHubActivityData>(response);
-    return result.ok && Array.isArray(result.data.days) ? result.data : null;
+    return result.ok &&
+      Array.isArray(result.data.days) &&
+      Array.isArray(result.data.repos)
+      ? result.data
+      : null;
   } catch {
     return null;
   }
