@@ -1,7 +1,8 @@
 /**
  * @file useSideScroll.ts
  * @description Makes a sideways scroller usable with every input: touch and
- * trackpads scroll it natively, a mouse can drag it, and `step` moves it one
+ * trackpads scroll it natively, a mouse can drag it, a mouse wheel turns into
+ * sideways movement until the track reaches an end, and `step` moves it one
  * panel left or right for the arrow buttons.
  */
 import { useCallback, useEffect, type RefObject } from 'react';
@@ -57,11 +58,34 @@ export function useSideScroll(
       setTimeout(() => el.removeEventListener('click', stop, true), 0);
     };
 
+    // A vertical wheel moves the track sideways while it still has room,
+    // then lets the page scroll on. Trackpad side swipes stay native.
+    let idle = 0;
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+      const max = el.scrollWidth - el.clientWidth;
+      const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+      if (max <= 0) return;
+      if (
+        (dy < 0 && el.scrollLeft <= 0) ||
+        (dy > 0 && el.scrollLeft >= max - 1)
+      )
+        return;
+      e.preventDefault();
+      el.classList.add('dragging');
+      el.scrollLeft += dy;
+      window.clearTimeout(idle);
+      idle = window.setTimeout(() => el.classList.remove('dragging'), 160);
+    };
+
+    el.addEventListener('wheel', onWheel, { passive: false });
     el.addEventListener('pointerdown', onDown);
     el.addEventListener('pointermove', onMove);
     el.addEventListener('pointerup', onUp);
     el.addEventListener('pointercancel', onUp);
     return () => {
+      window.clearTimeout(idle);
+      el.removeEventListener('wheel', onWheel);
       el.removeEventListener('pointerdown', onDown);
       el.removeEventListener('pointermove', onMove);
       el.removeEventListener('pointerup', onUp);

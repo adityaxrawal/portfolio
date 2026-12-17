@@ -1,37 +1,40 @@
 /**
  * @file FlightLog.tsx
  * @description "02 · Flight log": the work history as boarding tickets you
- * fly through sideways. On wide screens the section pins and vertical scroll
- * moves the track; on phones the track scrolls natively.
+ * fly through sideways. On wide screens the section sticks and the page's
+ * vertical scroll moves the track (`useStickyTrack`); on smaller screens the
+ * track is its own sideways scroller (`useSideScroll`).
  * Jobs live in `work.data.ts`.
  */
 import { useEffect, useRef, useState } from 'react';
 
 import JobPanel from './components/JobPanel';
+import { useMediaQuery } from './hooks/useMediaQuery';
 import { useSideScroll } from './hooks/useSideScroll';
+import { useStickyTrack } from './hooks/useStickyTrack';
 import { JOBS, WORK_SECTION } from './work.data';
 
 import { Eyebrow, Heading } from '@/features/sky/shared/components/SectionHead';
 import { Plane } from '@/features/sky/shared/components/SvgDefs';
 import { useMotion } from '@/features/sky/shared/lib/motion';
-import { gsap, ScrollTrigger } from '@/features/sky/shared/lib/scroll';
 
 /** Where each stop sits on the flight bar, in percent. */
 const stopAt = (i: number) => 12 + i * (66 / Math.max(1, JOBS.length - 1));
 const FINAL_STOP = 96;
-/** Screens big enough to pin the flight log. */
-const PIN_QUERY = '(min-width: 901px) and (min-height: 560px)';
+/** Screens big enough to hold the flight log in place while it slides. */
+const PIN_QUERY = '(min-width: 901px) and (min-height: 700px)';
 
 export default function FlightLog() {
   const { animate } = useMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
   const hwrapRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [onPanels, setOnPanels] = useState<boolean[]>(() =>
     JOBS.map(() => !animate),
   );
-  const [pinned, setPinned] = useState(false);
+  const pinned = useMediaQuery(PIN_QUERY);
 
   // Paint flight-bar progress (0..1) without re-rendering.
   const paint = (p: number) => {
@@ -66,40 +69,7 @@ export default function FlightLog() {
     return () => io.disconnect();
   }, [animate]);
 
-  // Wide screens: pin the section and drive the track with vertical scroll.
-  // Phones, tablets in portrait and very short windows scroll sideways.
-  useEffect(() => {
-    const section = sectionRef.current;
-    const track = trackRef.current;
-    if (!section || !track || !animate) return;
-    const mm = gsap.matchMedia();
-    mm.add(PIN_QUERY, () => {
-      setPinned(true);
-      const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
-      const tween = gsap.to(track, {
-        x: () => -dist(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section.querySelector('.pin'),
-          start: 'top top',
-          end: () => `+=${dist()}`,
-          pin: true,
-          scrub: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => paint(self.progress),
-        },
-      });
-      return () => {
-        tween.scrollTrigger?.kill();
-        tween.kill();
-        setPinned(false);
-      };
-    });
-    ScrollTrigger.refresh();
-    return () => mm.revert();
-  }, [animate]);
-
-  // Phones, or motion off: the track scrolls sideways on its own.
+  // Smaller screens: the track scrolls sideways on its own.
   useEffect(() => {
     const wrap = hwrapRef.current;
     if (!wrap || pinned) return;
@@ -112,11 +82,11 @@ export default function FlightLog() {
     return () => wrap.removeEventListener('scroll', onScroll);
   }, [pinned]);
 
-  // The pinned class changes panel sizes, so measure the pin again after it.
-  useEffect(() => {
-    if (pinned) ScrollTrigger.refresh();
-  }, [pinned]);
-
+  const { stepPage } = useStickyTrack(
+    { section: sectionRef, sticky: pinRef, track: trackRef },
+    pinned,
+    paint,
+  );
   const { step } = useSideScroll(hwrapRef, !pinned);
 
   const { next, intro } = WORK_SECTION;
@@ -126,7 +96,7 @@ export default function FlightLog() {
       ref={sectionRef}
       className={pinned ? 'pinned' : undefined}
     >
-      <div className="pin">
+      <div className="pin" ref={pinRef}>
         <div className="wrap w-head">
           <Eyebrow text={WORK_SECTION.eyebrow} />
           <Heading
@@ -155,15 +125,23 @@ export default function FlightLog() {
             <Plane className="jet" />
           </div>
           <div className="lognav">
-            <p className="swipe">Swipe, drag or use the arrows →</p>
+            <p className="swipe">
+              {pinned
+                ? 'Scroll down to fly through, or use the arrows →'
+                : 'Swipe, drag, scroll or use the arrows →'}
+            </p>
             <button
               type="button"
               aria-label="Previous job"
-              onClick={() => step(-1)}
+              onClick={() => (pinned ? stepPage(-1) : step(-1))}
             >
               ←
             </button>
-            <button type="button" aria-label="Next job" onClick={() => step(1)}>
+            <button
+              type="button"
+              aria-label="Next job"
+              onClick={() => (pinned ? stepPage(1) : step(1))}
+            >
               →
             </button>
           </div>
