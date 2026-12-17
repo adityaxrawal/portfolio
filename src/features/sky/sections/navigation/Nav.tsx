@@ -93,7 +93,7 @@ export default function Nav() {
         title={still ? 'Turn animation on' : 'Turn animation off'}
         onClick={() => setStill(!still)}
       >
-        Motion <b>{still ? 'off' : 'on'}</b>
+        <span className="mot-l">Motion</span> <b>{still ? 'off' : 'on'}</b>
       </button>
       <a className="cta" href="#contact">
         Say hi

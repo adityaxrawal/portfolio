@@ -220,6 +220,14 @@
     height: auto;
     display: block;
   }
+  @media (max-width: 620px) {
+    .ich {
+      overflow-x: auto;
+    }
+    .ich svg {
+      min-width: 480px;
+    }
+  }
   .ich figcaption {
     font: 12px var(--mono);
     color: var(--mute);

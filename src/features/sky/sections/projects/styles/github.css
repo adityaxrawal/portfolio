@@ -90,6 +90,7 @@
   }
   .recent a {
     text-decoration: none;
+    overflow-wrap: anywhere;
   }
   .recent a:hover {
     color: var(--skyl);
@@ -168,6 +169,9 @@
     }
     .kv b {
       font-size: 18px;
+    }
+    .ledg text {
+      font-size: 12px;
     }
   }
 }

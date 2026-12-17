@@ -152,4 +152,15 @@
       grid-template-columns: 1fr 1fr;
     }
   }
+  @media (max-width: 420px) {
+    .desk {
+      padding: 22px;
+    }
+    .stat {
+      padding: 16px;
+    }
+    .stat b {
+      font-size: clamp(28px, 9vw, 40px);
+    }
+  }
 }

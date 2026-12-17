@@ -1,9 +1,17 @@
 /**
  * @file ContributionGrid.tsx
  * @description A year of GitHub contributions as a week-by-day grid, with a
- * hover tooltip and a legend. Cells start on the right weekday.
+ * hover tooltip and a legend. Cells start on the right weekday. On narrow
+ * screens the grid scrolls sideways and opens on the latest weeks.
  */
-import { useMemo, useState, type MouseEvent, type RefObject } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent,
+  type RefObject,
+} from 'react';
 import { createPortal } from 'react-dom';
 
 import type { ContributionDay } from './github.types';
@@ -23,6 +31,7 @@ export default function ContributionGrid({ days, summary, cardRef }: Props) {
   const [tip, setTip] = useState<{ text: string; x: number; y: number } | null>(
     null,
   );
+  const wrapRef = useRef<HTMLDivElement>(null);
 
   const cells = useMemo(() => {
     if (!days.length) return [];
@@ -36,17 +45,28 @@ export default function ContributionGrid({ days, summary, cardRef }: Props) {
     ];
   }, [days]);
 
+  // Show the most recent weeks first when the year doesn't fit.
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (wrap) wrap.scrollLeft = wrap.scrollWidth;
+  }, [cells.length]);
+
   const onOver = (e: MouseEvent<HTMLDivElement>) => {
     const t = e.target as HTMLElement;
     const text = t.dataset.t;
     if (!text) return setTip(null);
     const r = t.getBoundingClientRect();
-    setTip({ text, x: r.left + r.width / 2, y: r.top });
+    // Keep the tooltip on screen near the left and right edges.
+    const x = Math.min(
+      Math.max(r.left + r.width / 2, 110),
+      window.innerWidth - 110,
+    );
+    setTip({ text, x, y: r.top });
   };
 
   return (
     <>
-      <div className="gwrap">
+      <div className="gwrap" ref={wrapRef}>
         {/* Hover only adds a tooltip; the totals carry the same data. */}
         <div
           className="ggrid"

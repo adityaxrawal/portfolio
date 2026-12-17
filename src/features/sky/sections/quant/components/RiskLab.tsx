@@ -129,62 +129,57 @@ export default function RiskLab() {
             Run again
           </button>
         </div>
-        <svg
-          viewBox={`0 0 ${W} ${H}`}
-          preserveAspectRatio="none"
-          role="img"
-          aria-label={`Monte Carlo equity paths. Median result ${fmt(medianPct)}%.`}
-        >
-          <line
-            x1="0"
-            x2={W}
-            y1={startY}
-            y2={startY}
-            stroke="rgba(255,255,255,.25)"
-            strokeDasharray="4 6"
-            vectorEffect="non-scaling-stroke"
-          />
-          <text
-            x="6"
-            y={startY - 6}
-            fill="#8fb0d3"
-            fontSize="11"
-            fontFamily="JetBrains Mono"
+        {/* The chart stretches to its box, so its labels are HTML and keep
+            their shape at every width. */}
+        <div className="rkc">
+          <svg
+            viewBox={`0 0 ${W} ${H}`}
+            preserveAspectRatio="none"
+            role="img"
+            aria-label={`Monte Carlo equity paths. Median result ${fmt(medianPct)}%.`}
+          >
+            <line
+              x1="0"
+              x2={W}
+              y1={startY}
+              y2={startY}
+              stroke="rgba(255,255,255,.25)"
+              strokeDasharray="4 6"
+              vectorEffect="non-scaling-stroke"
+            />
+            {lines.map((l, i) =>
+              i === sim.medianIndex ? null : (
+                <path
+                  key={i}
+                  d={l.d}
+                  fill="none"
+                  stroke={l.up ? '#6ef0be' : '#ff9e9e'}
+                  strokeOpacity=".28"
+                  strokeWidth="1.2"
+                  vectorEffect="non-scaling-stroke"
+                />
+              ),
+            )}
+            <path
+              ref={medianRef}
+              d={median.d}
+              fill="none"
+              stroke="#fff"
+              strokeWidth="2.6"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+          <span
+            className="rkl"
+            style={{ top: `${((startY - 6) / H) * 100}%` }}
+            aria-hidden="true"
           >
             start
-          </text>
-          {lines.map((l, i) =>
-            i === sim.medianIndex ? null : (
-              <path
-                key={i}
-                d={l.d}
-                fill="none"
-                stroke={l.up ? '#6ef0be' : '#ff9e9e'}
-                strokeOpacity=".28"
-                strokeWidth="1.2"
-                vectorEffect="non-scaling-stroke"
-              />
-            ),
-          )}
-          <path
-            ref={medianRef}
-            d={median.d}
-            fill="none"
-            stroke="#fff"
-            strokeWidth="2.6"
-            vectorEffect="non-scaling-stroke"
-          />
-          <text
-            x={W - 6}
-            y={18}
-            textAnchor="end"
-            fill="#fff"
-            fontSize="11"
-            fontFamily="JetBrains Mono"
-          >
+          </span>
+          <span className="rkl med" aria-hidden="true">
             median
-          </text>
-        </svg>
+          </span>
+        </div>
       </div>
       <div className="pstats k4">
         <div>

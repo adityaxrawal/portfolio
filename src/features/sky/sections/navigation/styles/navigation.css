@@ -70,6 +70,30 @@
       display: none;
     }
   }
+  /* Phones: logo, Quant, the motion switch and Say hi must fit in 300px. */
+  @media (max-width: 420px) {
+    .nav {
+      padding-left: 12px;
+      gap: 2px;
+    }
+    .nav .logo {
+      margin-right: 2px;
+    }
+    .nav .links a {
+      padding: 10px;
+    }
+    .nav .cta {
+      padding: 0 12px;
+    }
+    .mot-l {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
 
   /* altimeter */
   .altm {

@@ -94,6 +94,9 @@
   #work.pinned .w-head {
     padding-top: 84px;
   }
+  #work.pinned .swipe {
+    display: none;
+  }
   #work.pinned .w-head h2.sec {
     font-size: clamp(34px, 4.4vw, 60px);
   }
@@ -109,13 +112,17 @@
   #work.pinned .panel .body {
     overflow: clip;
   }
-  @media (max-height: 760px) {
+  @media (max-height: 860px) {
     #work.pinned .panel ul {
-      font-size: 14.5px;
+      font-size: 15px;
       gap: 6px;
     }
     #work.pinned .panel .role {
       margin-bottom: 10px;
+    }
+    #work.pinned .panel .body {
+      padding: 24px 28px;
+      gap: 22px;
     }
     #work.pinned .vis {
       min-height: 0;

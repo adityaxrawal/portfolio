@@ -18,6 +18,8 @@ import { gsap, ScrollTrigger } from '@/features/sky/shared/lib/scroll';
 /** Where each stop sits on the flight bar, in percent. */
 const stopAt = (i: number) => 12 + i * (66 / Math.max(1, JOBS.length - 1));
 const FINAL_STOP = 96;
+/** Screens big enough to pin the flight log. */
+const PIN_QUERY = '(min-width: 1101px) and (min-height: 760px)';
 
 export default function FlightLog() {
   const { animate } = useMotion();
@@ -63,13 +65,15 @@ export default function FlightLog() {
     return () => io.disconnect();
   }, [animate]);
 
-  // Wide screens: pin the section and drive the track with vertical scroll.
+  // Wide, tall screens: pin the section and drive the track with vertical
+  // scroll. Tablets, landscape phones and short laptops keep the sideways
+  // scroll, because a pinned panel there is too short for its text.
   useEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
     if (!section || !track || !animate) return;
     const mm = gsap.matchMedia();
-    mm.add('(min-width: 901px)', () => {
+    mm.add(PIN_QUERY, () => {
       setPinned(true);
       const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
       const tween = gsap.to(track, {
@@ -143,7 +147,7 @@ export default function FlightLog() {
             </div>
             <Plane className="jet" />
           </div>
-          <p className="swipe">Swipe sideways through the log →</p>
+          <p className="swipe">Scroll or swipe sideways through the log →</p>
         </div>
         <div className="hwrap" ref={hwrapRef}>
           <div className="track" ref={trackRef}>
