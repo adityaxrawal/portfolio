@@ -4,6 +4,7 @@ import { Route, Routes } from 'react-router-dom';
 import { useLoading } from '@/app/providers/LoadingContext';
 import ErrorBoundary from '@/components/ui/ErrorBoundary';
 import Loader from '@/components/ui/Loader';
+import SkyLoader from '@/components/ui/SkyLoader';
 import { LOADER_LOGS } from '@/config';
 
 const PortfolioPage = lazy(
@@ -14,7 +15,14 @@ const Companies = lazy(() => import('@/features/companies'));
 
 let isFirstRoute = true;
 
-function LazyRoute({ children }: { children: React.ReactNode }) {
+function LazyRoute({
+  children,
+  sky = false,
+}: {
+  children: React.ReactNode;
+  /** Show the sky loader instead of the classic one while the chunk loads. */
+  sky?: boolean;
+}) {
   const [isFirst] = useState(isFirstRoute);
   const { resolveTask } = useLoading();
 
@@ -34,14 +42,18 @@ function LazyRoute({ children }: { children: React.ReactNode }) {
     <ErrorBoundary>
       <Suspense
         fallback={
-          <Loader
-            isFullScreen={true}
-            logLines={
-              (isFirst
-                ? LOADER_LOGS.GLOBAL_BOOT
-                : LOADER_LOGS.ROUTES) as unknown as string[]
-            }
-          />
+          sky ? (
+            <SkyLoader />
+          ) : (
+            <Loader
+              isFullScreen={true}
+              logLines={
+                (isFirst
+                  ? LOADER_LOGS.GLOBAL_BOOT
+                  : LOADER_LOGS.ROUTES) as unknown as string[]
+              }
+            />
+          )
         }
       >
         {children}
@@ -56,7 +68,7 @@ export function AppRoutes() {
       <Route
         path="*"
         element={
-          <LazyRoute>
+          <LazyRoute sky>
             <SkyPage />
           </LazyRoute>
         }

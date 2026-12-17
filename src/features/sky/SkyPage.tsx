@@ -37,10 +37,12 @@ function SkyContent() {
   usePauseOffscreen(rootRef);
   useMagneticButtons(rootRef);
 
-  // This page has no lanyard scene, so release the global loader's wait for
-  // it. (GitHub activity resolves its own wait once it loads or fails.)
+  // Release the global loader's waits that belong to the classic page: this
+  // page has no lanyard scene, and its GitHub card shows its own loading
+  // state, so the page need not wait for GitHub before it appears.
   useEffect(() => {
     resolveTask('lanyard');
+    resolveTask('github-stats');
   }, [resolveTask]);
 
   return (

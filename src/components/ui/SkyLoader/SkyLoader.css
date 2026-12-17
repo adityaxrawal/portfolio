@@ -1,0 +1,130 @@
+/* Loading screen for the sky page. Scoped to .sky-loader. */
+.sky-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: #0b2540;
+  background: linear-gradient(180deg, #2f9be8 0%, #8fd0ff 55%, #eaf6ff 100%);
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+.sky-loader__sun {
+  position: absolute;
+  top: 12%;
+  right: 14%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff4e0 0 35%,
+    #ffb547 60%,
+    transparent 72%
+  );
+  filter: blur(1px);
+  opacity: 0.9;
+}
+
+.sky-loader__cloud {
+  position: absolute;
+  left: -30%;
+  height: 46px;
+  border-radius: 999px;
+  background: #fff;
+  opacity: 0.85;
+  filter: blur(2px);
+  animation: sky-loader-drift linear infinite;
+}
+
+.sky-loader__cloud::before,
+.sky-loader__cloud::after {
+  content: '';
+  position: absolute;
+  bottom: 18px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.sky-loader__cloud::before {
+  left: 18%;
+  width: 34%;
+  height: 54px;
+}
+
+.sky-loader__cloud::after {
+  left: 46%;
+  width: 26%;
+  height: 40px;
+}
+
+.sky-loader__centre {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.sky-loader__plane {
+  width: 56px;
+  height: 56px;
+  color: #fff;
+  filter: drop-shadow(0 8px 14px rgba(11, 37, 64, 0.25));
+  animation: sky-loader-bob 2.4s ease-in-out infinite;
+}
+
+.sky-loader__label {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.sky-loader__bar {
+  width: 160px;
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.sky-loader__bar span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: #0b2540;
+  animation: sky-loader-run 1.4s ease-in-out infinite;
+}
+
+@keyframes sky-loader-drift {
+  to {
+    transform: translateX(170vw);
+  }
+}
+
+@keyframes sky-loader-bob {
+  50% {
+    transform: translateY(-8px) rotate(-4deg);
+  }
+}
+
+@keyframes sky-loader-run {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-loader__cloud,
+  .sky-loader__plane,
+  .sky-loader__bar span {
+    animation: none;
+  }
+}

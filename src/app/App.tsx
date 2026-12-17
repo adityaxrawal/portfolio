@@ -2,7 +2,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { LazyMotion, domAnimation } from 'framer-motion';
 import { useCallback, useEffect, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
-import { BrowserRouter as Router } from 'react-router-dom';
+import { BrowserRouter as Router, useLocation } from 'react-router-dom';
 import tinycolor from 'tinycolor2';
 
 import './App.css';
@@ -14,8 +14,10 @@ import AppUpdatePrompt from '@/components/ui/AppUpdatePrompt';
 import EasterEgg from '@/components/ui/EasterEgg';
 import GlobalErrorFallback from '@/components/ui/GlobalErrorFallback';
 import Loader from '@/components/ui/Loader';
+import SkyLoader from '@/components/ui/SkyLoader';
 import { THEME_COLORS } from '@/config';
 import { AppRoutes } from '@/config/routes';
+import { isSkyPath } from '@/config/routePaths';
 import { useKonamiCode } from '@/hooks';
 import { useFontsReady } from '@/hooks/useFontsReady';
 
@@ -36,7 +38,9 @@ function App() {
         <LoadingProvider>
           <AppProvider>
             <Analytics />
-            {showEasterEgg && <EasterEgg onComplete={handleEasterEggComplete} />}
+            {showEasterEgg && (
+              <EasterEgg onComplete={handleEasterEggComplete} />
+            )}
             <ThemedApp />
           </AppProvider>
         </LoadingProvider>
@@ -86,6 +90,7 @@ function ThemedApp() {
   // Font readiness hook
   useFontsReady();
   const { isAppReady } = useLoading();
+  const { pathname } = useLocation();
 
   return (
     <div className="App" style={appStyles}>
@@ -93,8 +98,12 @@ function ThemedApp() {
       <AppUpdatePrompt />
       <ErrorBoundary FallbackComponent={GlobalErrorFallback}>
         <AppRoutes />
-        {/* Global initial loader */}
-        <Loader isFullScreen={true} isAppReady={isAppReady} />
+        {/* Global initial loader: the sky page has its own look. */}
+        {isSkyPath(pathname) ? (
+          <SkyLoader isAppReady={isAppReady} />
+        ) : (
+          <Loader isFullScreen={true} isAppReady={isAppReady} />
+        )}
       </ErrorBoundary>
     </div>
   );
