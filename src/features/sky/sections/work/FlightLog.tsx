@@ -137,7 +137,7 @@ export default function FlightLog() {
               </span>
             </div>
           </div>
-          <div className="hwrap">
+          <div className="wrap hwrap">
             <div className="track" ref={trackRef}>
               <div className="panel intro">
                 <div>

@@ -30,7 +30,9 @@
   .hwrap {
     flex: 0 1 640px;
     min-height: 0;
-    overflow: clip;
+    /* Clip sideways at the column edges; leave room for the card shadows. */
+    overflow-x: clip;
+    overflow-y: visible;
     padding: 14px 0 22px;
   }
   .track {

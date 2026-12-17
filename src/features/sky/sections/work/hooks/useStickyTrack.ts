@@ -30,7 +30,9 @@ export function useStickyTrack(
     const sec = section.current;
     const box = sticky.current;
     const tr = track.current;
-    if (!enabled || !sec || !box || !tr) return;
+    // The track slides inside its own column, so measure against that.
+    const view = tr?.parentElement;
+    if (!enabled || !sec || !box || !tr || !view) return;
 
     let run = 0;
     let x = 0;
@@ -57,7 +59,7 @@ export function useStickyTrack(
     };
     // How far the track overflows decides how much extra page to scroll.
     const measure = () => {
-      const next = Math.max(0, Math.round(tr.scrollWidth - box.clientWidth));
+      const next = Math.max(0, Math.round(tr.scrollWidth - view.clientWidth));
       if (next !== run) {
         run = next;
         sec.style.setProperty('--run', `${run}px`);
@@ -72,7 +74,7 @@ export function useStickyTrack(
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(tr);
-    ro.observe(box);
+    ro.observe(view);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', measure);
     return () => {
@@ -93,10 +95,11 @@ export function useStickyTrack(
     const sec = section.current;
     const box = sticky.current;
     const tr = track.current;
-    if (!sec || !box || !tr) return;
-    const run = Math.max(0, tr.scrollWidth - box.clientWidth);
+    const view = tr?.parentElement;
+    if (!sec || !box || !tr || !view) return;
+    const run = Math.max(0, tr.scrollWidth - view.clientWidth);
     const left = tr.getBoundingClientRect().left;
-    const half = box.clientWidth / 2;
+    const half = view.clientWidth / 2;
     const centres = Array.from(tr.querySelectorAll<HTMLElement>('.panel')).map(
       (p) => {
         const r = p.getBoundingClientRect();

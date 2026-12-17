@@ -79,7 +79,6 @@
     display: flex;
     gap: 26px;
     width: max-content;
-    padding: 0 max(16px, calc((100vw - 1200px) / 2));
   }
   .panel {
     scroll-snap-align: center;
