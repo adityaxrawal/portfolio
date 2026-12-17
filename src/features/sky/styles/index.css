@@ -15,6 +15,7 @@
 @import '../sections/about/styles/about.css';
 @import '../sections/work/styles/work.css';
 @import '../sections/work/styles/job-visuals.css';
+@import '../sections/work/styles/stage.css';
 @import '../sections/quant/styles/quant.css';
 @import '../sections/quant/styles/gates.css';
 @import '../sections/quant/styles/scorecard.css';

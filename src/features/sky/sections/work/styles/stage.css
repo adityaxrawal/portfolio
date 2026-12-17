@@ -1,0 +1,103 @@
+/* Flight log: the sticky stage that turns page scroll into sideways travel. */
+.sky {
+  /* The stage is taller than the screen by the track's overflow (--run, set
+     by useStickyTrack). Inside it the flight line and tickets stick to the
+     top, and the page's own scroll slides the track sideways. */
+  .stage {
+    height: calc(100vh + var(--run, 0px));
+    height: calc(100svh + var(--run, 0px));
+  }
+  .pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+    /* Room for the fixed nav. */
+    padding-top: 72px;
+  }
+  .fl-top {
+    flex: none;
+    width: 100%;
+  }
+  .fl-top .flightbar {
+    margin-top: 6px;
+  }
+  .hwrap {
+    flex: 1;
+    min-height: 0;
+    overflow: clip;
+    padding: 14px 0 22px;
+  }
+  .track {
+    height: 100%;
+    align-items: center;
+    will-change: transform;
+  }
+  #work .panel {
+    height: 100%;
+    max-height: 600px;
+    min-height: 0;
+  }
+  #work .panel.intro,
+  #work .panel.next {
+    height: auto;
+  }
+  #work .panel .body {
+    overflow: clip;
+  }
+  /* Narrow or short screens: drop the diagram so the text has room. */
+  @media (max-width: 1100px), (max-height: 700px) {
+    #work .panel .body {
+      grid-template-columns: 1fr;
+    }
+    #work .vis {
+      display: none;
+    }
+  }
+  @media (max-height: 860px) {
+    #work .panel ul {
+      font-size: 15px;
+      gap: 6px;
+    }
+    #work .panel .role {
+      margin-bottom: 10px;
+    }
+    #work .panel .body {
+      padding: 22px 26px;
+      gap: 18px;
+    }
+  }
+  /* Phones: tighter type so a whole ticket fits under the flight line. */
+  @media (max-width: 600px) {
+    .pin {
+      padding-top: 64px;
+    }
+    .hwrap {
+      padding: 10px 0 16px;
+    }
+    #work .panel ul {
+      font-size: 14px;
+      line-height: 1.45;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    #work .panel h3 {
+      font-size: 24px;
+    }
+    #work .panel .role {
+      font-size: 12px;
+      margin: 6px 0 8px;
+    }
+    #work .panel .body {
+      padding: 16px 18px;
+    }
+  }
+  @media (max-width: 600px) and (max-height: 700px) {
+    #work .panel .chips {
+      display: none;
+    }
+  }
+}

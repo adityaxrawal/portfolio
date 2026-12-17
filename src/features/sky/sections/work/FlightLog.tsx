@@ -1,16 +1,14 @@
 /**
  * @file FlightLog.tsx
- * @description "02 · Flight log": the work history as boarding tickets you
- * fly through sideways. On wide screens the section sticks and the page's
- * vertical scroll moves the track (`useStickyTrack`); on smaller screens the
- * track is its own sideways scroller (`useSideScroll`).
- * Jobs live in `work.data.ts`.
+ * @description "02 · Flight log": the work history as boarding tickets. At
+ * every screen size the flight line and tickets stick to the top while the
+ * visitor's ordinary scroll slides the tickets sideways, from the intro to
+ * the "Next stop · QNT" card; scrolling back up plays it in reverse
+ * (`useStickyTrack`). Jobs live in `work.data.ts`.
  */
 import { useEffect, useRef, useState } from 'react';
 
 import JobPanel from './components/JobPanel';
-import { useMediaQuery } from './hooks/useMediaQuery';
-import { useSideScroll } from './hooks/useSideScroll';
 import { useStickyTrack } from './hooks/useStickyTrack';
 import { JOBS, WORK_SECTION } from './work.data';
 
@@ -23,21 +21,17 @@ const stopAt = (i: number) => 12 + i * (66 / Math.max(1, JOBS.length - 1));
 const FINAL_STOP = 96;
 /** Intro, one ticket per job, and the closing card. */
 const TICKETS = JOBS.length + 2;
-/** Screens big enough to hold the flight log in place while it slides. */
-const PIN_QUERY = '(min-width: 901px) and (min-height: 700px)';
 
 export default function FlightLog() {
   const { animate } = useMotion();
-  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
-  const hwrapRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [onPanels, setOnPanels] = useState<boolean[]>(() =>
     JOBS.map(() => !animate),
   );
-  const pinned = useMediaQuery(PIN_QUERY);
 
   // Paint flight-bar progress (0..1) without re-rendering.
   const paint = (p: number) => {
@@ -82,114 +76,96 @@ export default function FlightLog() {
     return () => io.disconnect();
   }, [animate]);
 
-  // Smaller screens: the track scrolls sideways on its own.
-  useEffect(() => {
-    const wrap = hwrapRef.current;
-    if (!wrap || pinned) return;
-    const onScroll = () => {
-      const max = wrap.scrollWidth - wrap.clientWidth;
-      paint(max > 0 ? wrap.scrollLeft / max : 0);
-    };
-    onScroll();
-    wrap.addEventListener('scroll', onScroll, { passive: true });
-    return () => wrap.removeEventListener('scroll', onScroll);
-  }, [pinned]);
-
   const { stepPage } = useStickyTrack(
-    { section: sectionRef, sticky: pinRef, track: trackRef },
-    pinned,
+    { section: stageRef, sticky: pinRef, track: trackRef },
+    true,
     animate,
     paint,
   );
-  const { step } = useSideScroll(hwrapRef, !pinned, animate);
 
   const { next, intro } = WORK_SECTION;
   return (
-    <section
-      id="work"
-      ref={sectionRef}
-      className={pinned ? 'pinned' : undefined}
-    >
-      <div className="pin" ref={pinRef}>
-        <div className="wrap w-head">
-          <Eyebrow text={WORK_SECTION.eyebrow} />
-          <Heading
-            title={WORK_SECTION.title}
-            accent={WORK_SECTION.titleAccent}
-          />
-          <div className="flightbar" ref={barRef} aria-hidden="true">
-            <div className="ln" />
-            <div className="fill" />
-            {JOBS.map((j, i) => (
-              <div
-                className="ap"
-                key={j.code}
-                style={{ left: `${stopAt(i)}%` }}
-              >
-                <span>
-                  {j.code} {j.shortYear}
-                </span>
+    <section id="work">
+      <div className="wrap w-head">
+        <Eyebrow text={WORK_SECTION.eyebrow} />
+        <Heading title={WORK_SECTION.title} accent={WORK_SECTION.titleAccent} />
+      </div>
+      {/* The stage is taller than the screen by the track's overflow, so the
+          sticky block holds still while the page scroll slides the tickets. */}
+      <div className="stage" ref={stageRef}>
+        <div className="pin" ref={pinRef}>
+          <div className="wrap fl-top">
+            <div className="flightbar" ref={barRef} aria-hidden="true">
+              <div className="ln" />
+              <div className="fill" />
+              {JOBS.map((j, i) => (
+                <div
+                  className="ap"
+                  key={j.code}
+                  style={{ left: `${stopAt(i)}%` }}
+                >
+                  <span>
+                    {j.code} {j.shortYear}
+                  </span>
+                  <i />
+                </div>
+              ))}
+              <div className="ap" style={{ left: `${FINAL_STOP}%` }}>
+                <span>QNT →</span>
                 <i />
               </div>
-            ))}
-            <div className="ap" style={{ left: `${FINAL_STOP}%` }}>
-              <span>QNT →</span>
-              <i />
+              <Plane className="jet" />
             </div>
-            <Plane className="jet" />
+            <div className="lognav" ref={navRef}>
+              <p className="swipe">Keep scrolling to fly through →</p>
+              <button
+                type="button"
+                aria-label="Previous job"
+                onClick={() => stepPage(-1)}
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                aria-label="Next job"
+                onClick={() => stepPage(1)}
+              >
+                →
+              </button>
+              <span className="count" aria-hidden="true">
+                1 / {TICKETS}
+              </span>
+            </div>
           </div>
-          <div className="lognav" ref={navRef}>
-            <p className="swipe">
-              {pinned
-                ? 'Scroll down to fly through, or use the arrows →'
-                : 'Swipe, drag, scroll or use the arrows →'}
-            </p>
-            <button
-              type="button"
-              aria-label="Previous job"
-              onClick={() => (pinned ? stepPage(-1) : step(-1))}
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              aria-label="Next job"
-              onClick={() => (pinned ? stepPage(1) : step(1))}
-            >
-              →
-            </button>
-            <span className="count" aria-hidden="true">
-              1 / {TICKETS}
-            </span>
-          </div>
-        </div>
-        <div className="hwrap" ref={hwrapRef}>
-          <div className="track" ref={trackRef}>
-            <div className="panel intro">
-              <div>
-                <p className="eyebrow">{intro.eyebrow}</p>
-                <h3>
-                  {intro.title}{' '}
-                  <span className="serif">{intro.titleAccent}</span>
-                </h3>
-                <p className="lede">{intro.lede}</p>
+          <div className="hwrap">
+            <div className="track" ref={trackRef}>
+              <div className="panel intro">
+                <div>
+                  <p className="eyebrow">{intro.eyebrow}</p>
+                  <h3>
+                    {intro.title}{' '}
+                    <span className="serif">{intro.titleAccent}</span>
+                  </h3>
+                  <p className="lede">{intro.lede}</p>
+                </div>
               </div>
-            </div>
-            {JOBS.map((job, i) => (
-              <JobPanel key={job.code} job={job} index={i} on={onPanels[i]} />
-            ))}
-            <div className="panel next">
-              <div className="inner">
-                <p className="eyebrow" style={{ color: 'var(--sun)' }}>
-                  {next.eyebrow}
-                </p>
-                <h3>
-                  {next.title} <span className="serif">{next.titleAccent}</span>
-                </h3>
-                <p style={{ color: '#a8c6e6' }}>{next.note}</p>
-                <a className="btn sec" href="#quant">
-                  {next.cta}
-                </a>
+              {JOBS.map((job, i) => (
+                <JobPanel key={job.code} job={job} index={i} on={onPanels[i]} />
+              ))}
+              <div className="panel next">
+                <div className="inner">
+                  <p className="eyebrow" style={{ color: 'var(--sun)' }}>
+                    {next.eyebrow}
+                  </p>
+                  <h3>
+                    {next.title}{' '}
+                    <span className="serif">{next.titleAccent}</span>
+                  </h3>
+                  <p style={{ color: '#a8c6e6' }}>{next.note}</p>
+                  <a className="btn sec" href="#quant">
+                    {next.cta}
+                  </a>
+                </div>
               </div>
             </div>
           </div>
