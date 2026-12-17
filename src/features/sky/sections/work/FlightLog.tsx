@@ -21,6 +21,8 @@ const stopAt = (i: number) => 12 + i * (66 / Math.max(1, JOBS.length - 1));
 const FINAL_STOP = 96;
 /** Intro, one ticket per job, and the closing card. */
 const TICKETS = JOBS.length + 2;
+/** Where the plane sits for each ticket: start, each job, then QNT. */
+const AIRPORTS = [0, ...JOBS.map((_, i) => stopAt(i)), FINAL_STOP];
 
 export default function FlightLog() {
   const { animate } = useMotion();
@@ -33,25 +35,27 @@ export default function FlightLog() {
     JOBS.map(() => !animate),
   );
 
-  // Paint flight-bar progress (0..1) without re-rendering.
-  const paint = (p: number) => {
+  // Paint the flight line without re-rendering: the plane sits on each
+  // stop's airport while that ticket rests in view.
+  const paint = (at: number, total: number) => {
     const bar = barRef.current;
     if (!bar) return;
-    const fp = p * FINAL_STOP;
+    const i = Math.min(AIRPORTS.length - 2, Math.floor(at));
+    const t = Math.min(1, at - i);
+    const fp = AIRPORTS[i] + (AIRPORTS[i + 1] - AIRPORTS[i]) * t;
     bar.style.setProperty('--fp', `${fp}%`);
     bar.querySelectorAll<HTMLElement>('.ap').forEach((ap) => {
       ap.classList.toggle('on', fp >= parseFloat(ap.style.left) - 2);
     });
-    // Ticket count and arrow states follow the same progress.
+    // Ticket count and arrow states follow the same place.
     const nav = navRef.current;
     if (!nav) return;
+    const stop = Math.round(at);
     const count = nav.querySelector('.count');
-    if (count) {
-      count.textContent = `${Math.round(p * (TICKETS - 1)) + 1} / ${TICKETS}`;
-    }
+    if (count) count.textContent = `${stop + 1} / ${total}`;
     const [prev, next] = nav.querySelectorAll('button');
-    if (prev) prev.disabled = p <= 0.005;
-    if (next) next.disabled = p >= 0.995;
+    if (prev) prev.disabled = at <= 0.01;
+    if (next) next.disabled = at >= total - 1.01;
   };
 
   // Light each ticket the first time most of it is on screen.
@@ -78,7 +82,6 @@ export default function FlightLog() {
 
   const { stepPage } = useStickyTrack(
     { section: stageRef, sticky: pinRef, track: trackRef },
-    true,
     animate,
     paint,
   );
@@ -137,7 +140,7 @@ export default function FlightLog() {
               </span>
             </div>
           </div>
-          <div className="wrap hwrap">
+          <div className="hwrap">
             <div className="track" ref={trackRef}>
               <div className="panel intro">
                 <div>

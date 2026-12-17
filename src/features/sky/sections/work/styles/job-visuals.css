@@ -104,7 +104,6 @@
     background: transparent;
     border: 0;
     box-shadow: none;
-    width: min(560px, 80vw);
     align-content: center;
   }
   .panel.intro h3,
@@ -164,7 +163,6 @@
     }
     .panel {
       grid-template-columns: 1fr;
-      width: 88vw;
     }
     .panel .stub {
       flex-direction: row;

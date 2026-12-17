@@ -26,16 +26,29 @@
     margin-top: 6px;
   }
   /* At most a ticket's height (600px) plus padding, shrinking on short
-     screens; the pin centres the line and tickets as one block. */
+     screens; the pin centres the line and tickets as one block. The row runs
+     the full screen width so tickets flow in and out, fading at the edges,
+     while the line above keeps the page column. */
   .hwrap {
-    flex: 0 1 640px;
+    flex: 0 1 660px;
     min-height: 0;
-    /* Clip sideways at the column edges; leave room for the card shadows. */
+    container-type: inline-size;
     overflow-x: clip;
     overflow-y: visible;
-    padding: 14px 0 22px;
+    padding: 14px 0 40px;
+    --fade: clamp(16px, calc((100vw - 1200px) / 2), 180px);
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 var(--fade),
+      #000 calc(100% - var(--fade)),
+      transparent
+    );
   }
   .track {
+    /* The page column, and the margin that lines tickets up with it. */
+    --col: min(1200px, calc(100cqw - 32px));
+    padding-inline: calc((100cqw - var(--col)) / 2);
     height: 100%;
     align-items: center;
     will-change: transform;
@@ -76,6 +89,9 @@
   }
   /* Phones: tighter type so a whole ticket fits under the flight line. */
   @media (max-width: 600px) {
+    #work .panel {
+      width: var(--col);
+    }
     .pin {
       padding-top: 64px;
     }

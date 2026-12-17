@@ -82,7 +82,8 @@
   }
   .panel {
     scroll-snap-align: center;
-    width: min(1000px, 86vw);
+    /* A whole ticket plus a peek of the next fits in the page column. */
+    width: min(1000px, calc(var(--col) - 64px));
     flex: none;
     display: grid;
     grid-template-columns: 150px 1fr;
