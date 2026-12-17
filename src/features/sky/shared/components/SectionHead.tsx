@@ -7,6 +7,8 @@ import { useRef, useState, type ReactNode } from 'react';
 
 import { useInView, useMotion } from '@/features/sky/shared/lib/motion';
 
+// The characters the eyebrow text cycles through; not a secret.
+// eslint-disable-next-line no-secrets/no-secrets
 const SCRAMBLE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·/<>$%';
 
 export function Eyebrow({ text }: { text: string }) {

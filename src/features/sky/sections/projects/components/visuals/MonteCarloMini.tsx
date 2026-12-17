@@ -3,6 +3,7 @@
  * @description trade-simulator card: a small Monte Carlo of equity paths.
  */
 import { useMemo, useRef } from 'react';
+
 import { kelly, rng } from '@/features/sky/shared/lib/math';
 import { useMotion, useSeenOnce } from '@/features/sky/shared/lib/motion';
 

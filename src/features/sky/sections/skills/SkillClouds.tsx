@@ -5,15 +5,16 @@
  */
 import type { CSSProperties } from 'react';
 
+import { SKILL_ICONS } from './components/skillIcons';
 import { RUNWAY, SKILL_CLOUDS, SKILLS_SECTION, STRENGTHS } from './skills.data';
 import type { SkillCloud } from './skills.types';
+
 import {
   Eyebrow,
   Heading,
   Lede,
 } from '@/features/sky/shared/components/SectionHead';
 
-import { SKILL_ICONS } from './components/skillIcons';
 
 /** Cloud outlines cycle through these shapes. */
 const SHAPES = ['cr2', 'cr3', 'cr4', 'cr5'];

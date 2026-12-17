@@ -3,7 +3,9 @@
  * @description Job diagram: a small dashboard with an area chart.
  */
 import { type CSSProperties } from 'react';
+
 import type { JobVisual as Visual } from '../../work.types';
+
 import { useSvgId } from './svgHelpers';
 
 const AREA =

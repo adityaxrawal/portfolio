@@ -3,6 +3,7 @@
  * @description algos-dashboard card: the research ledger's signals drawn as a chart.
  */
 import { useRef } from 'react';
+
 import { LEDGER_SIGNALS } from '@/features/sky/sections/quant/quant.data';
 import { useSeenOnce } from '@/features/sky/shared/lib/motion';
 

@@ -3,7 +3,9 @@
  * @description realtime-market-events card: a sample event feed (sample data, labelled).
  */
 import { useState } from 'react';
+
 import { SAMPLE_EVENTS } from '../../projects.data';
+
 import { useLiveTick } from './useLiveTick';
 
 // ── Realtime market events: a sample feed ──────────────────────────────────

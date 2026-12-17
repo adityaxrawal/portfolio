@@ -2,9 +2,10 @@
  * @file contact.data.ts
  * @description Copy for the contact footer.
  */
+import type { ContactContent } from './contact.types';
+
 import { links } from '@/config';
 
-import type { ContactContent } from './contact.types';
 
 export const CONTACT: ContactContent = {
   eyebrow: '08 · Contact',

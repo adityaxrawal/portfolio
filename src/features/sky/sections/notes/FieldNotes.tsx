@@ -3,14 +3,15 @@
  * @description "05 · Field notes": case studies and research notes as cards
  * that open in a dialog. Notes live in `notes.data.ts`.
  */
+import { useOpenNote } from './components/NoteDialog';
 import { NOTES, NOTES_SECTION } from './notes.data';
+
 import {
   Eyebrow,
   Heading,
   Lede,
 } from '@/features/sky/shared/components/SectionHead';
 
-import { useOpenNote } from './components/NoteDialog';
 
 export default function FieldNotes() {
   const openNote = useOpenNote();

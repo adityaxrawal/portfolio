@@ -6,17 +6,18 @@
 import { useEffect, useRef } from 'react';
 
 import { ABOUT } from './about.data';
-import { useMotion } from '@/features/sky/shared/lib/motion';
-import { gsap } from '@/features/sky/shared/lib/scroll';
+import CodeTyping from './components/CodeTyping';
+import DeskChart from './components/DeskChart';
+
 import Counter from '@/features/sky/shared/components/Counter';
 import {
   Eyebrow,
   Heading,
   Lede,
 } from '@/features/sky/shared/components/SectionHead';
+import { useMotion } from '@/features/sky/shared/lib/motion';
+import { gsap } from '@/features/sky/shared/lib/scroll';
 
-import CodeTyping from './components/CodeTyping';
-import DeskChart from './components/DeskChart';
 
 export default function TwoDesks() {
   const about = ABOUT;

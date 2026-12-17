@@ -3,6 +3,7 @@
  * @description algos-dashboard card: a strategy moving from backtest to paper to live.
  */
 import { useState, type CSSProperties } from 'react';
+
 import { useLiveTick } from './useLiveTick';
 
 // ── VANTA: backtest → paper → live, plus the ledger chart ─────────────────

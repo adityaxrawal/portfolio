@@ -4,7 +4,6 @@
  * links. Several sections read from here.
  */
 import { links } from '@/config';
-
 import type { Owner } from '@/features/sky/shared/types';
 
 export const OWNER: Owner = {

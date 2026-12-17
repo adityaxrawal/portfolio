@@ -6,9 +6,10 @@
 import { useEffect, useMemo, useRef } from 'react';
 
 import { TICKER } from '../hero.data';
+
+import Sparkline from '@/features/sky/shared/components/Sparkline';
 import { rng } from '@/features/sky/shared/lib/math';
 import { useMotion } from '@/features/sky/shared/lib/motion';
-import Sparkline from '@/features/sky/shared/components/Sparkline';
 
 export default function Ticker() {
   const { animate } = useMotion();

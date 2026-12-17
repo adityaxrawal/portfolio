@@ -3,9 +3,12 @@
  * @description 1lasthour card: rotating formula cards.
  */
 import { useState } from 'react';
+
 import { FORMULAS } from '../../projects.data';
-import { useMotion } from '@/features/sky/shared/lib/motion';
+
 import { useLiveTick } from './useLiveTick';
+
+import { useMotion } from '@/features/sky/shared/lib/motion';
 
 // ── 1lasthour: rotating formulas ───────────────────────────────────────────
 

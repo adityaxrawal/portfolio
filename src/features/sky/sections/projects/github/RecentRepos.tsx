@@ -2,8 +2,8 @@
  * @file RecentRepos.tsx
  * @description The owner's most recently pushed public repositories.
  */
-import { fullDay } from './githubFormat';
 import type { GitHubRepo } from './github.types';
+import { fullDay } from './githubFormat';
 
 export default function RecentRepos({
   repos,

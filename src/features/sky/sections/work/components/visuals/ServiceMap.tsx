@@ -3,6 +3,7 @@
  * @description Job diagram: services connected around a hub.
  */
 import type { JobVisual as Visual } from '../../work.types';
+
 import { tint, useSvgId } from './svgHelpers';
 
 export default function ServiceMap({

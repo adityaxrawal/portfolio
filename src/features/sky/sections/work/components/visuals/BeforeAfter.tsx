@@ -3,7 +3,9 @@
  * @description Job diagram: a before and after bar for a measured improvement.
  */
 import { type CSSProperties } from 'react';
+
 import type { JobVisual as Visual } from '../../work.types';
+
 import Counter from '@/features/sky/shared/components/Counter';
 
 export default function BeforeAfter({

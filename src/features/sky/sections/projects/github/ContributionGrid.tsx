@@ -6,8 +6,8 @@
 import { useMemo, useState, type MouseEvent, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 
-import { contributionLevel, fullDay } from './githubFormat';
 import type { ContributionDay } from './github.types';
+import { contributionLevel, fullDay } from './githubFormat';
 
 const LEGEND = ['#173a60', '#1e6aa8', '#2f9be8', '#7cc8ff', '#e6f5ff'];
 
@@ -48,11 +48,11 @@ export default function ContributionGrid({ days, summary, cardRef }: Props) {
     <>
       <div className="gwrap">
         {/* Hover only adds a tooltip; the totals carry the same data. */}
-        {/* eslint-disable-next-line jsx-a11y/mouse-events-have-key-events */}
         <div
           className="ggrid"
           role="img"
           aria-label={summary}
+          // eslint-disable-next-line jsx-a11y/mouse-events-have-key-events
           onMouseOver={onOver}
           onMouseLeave={() => setTip(null)}
         >

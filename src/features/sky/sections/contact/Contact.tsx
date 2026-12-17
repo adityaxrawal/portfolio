@@ -6,11 +6,12 @@
  */
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 
-import { OWNER } from '@/features/sky/shared/owner.data';
 
 import { CONTACT } from './contact.data';
-import { useMotion } from '@/features/sky/shared/lib/motion';
+
 import { Eyebrow } from '@/features/sky/shared/components/SectionHead';
+import { useMotion } from '@/features/sky/shared/lib/motion';
+import { OWNER } from '@/features/sky/shared/owner.data';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

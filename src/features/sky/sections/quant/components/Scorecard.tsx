@@ -6,8 +6,9 @@
 import { useRef, type CSSProperties } from 'react';
 
 import { SCORECARD } from '../quant.data';
-import { useSeenOnce } from '@/features/sky/shared/lib/motion';
+
 import { useOpenNote } from '@/features/sky/sections/notes';
+import { useSeenOnce } from '@/features/sky/shared/lib/motion';
 
 export default function Scorecard() {
   const ref = useRef<HTMLElement>(null);

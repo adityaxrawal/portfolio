@@ -5,19 +5,20 @@
  */
 import { useEffect, useRef } from 'react';
 
+import ResearchGates from './components/ResearchGates';
+import RiskLab from './components/RiskLab';
+import Scorecard from './components/Scorecard';
 import { QUANT_SECTION } from './quant.data';
-import { useMotion } from '@/features/sky/shared/lib/motion';
-import { gsap } from '@/features/sky/shared/lib/scroll';
-import { spotlight } from '@/features/sky/shared/lib/spotlight';
+
 import {
   Eyebrow,
   Heading,
   Lede,
 } from '@/features/sky/shared/components/SectionHead';
+import { useMotion } from '@/features/sky/shared/lib/motion';
+import { gsap } from '@/features/sky/shared/lib/scroll';
+import { spotlight } from '@/features/sky/shared/lib/spotlight';
 
-import ResearchGates from './components/ResearchGates';
-import RiskLab from './components/RiskLab';
-import Scorecard from './components/Scorecard';
 
 export default function QuantDesk() {
   const { animate, fine } = useMotion();

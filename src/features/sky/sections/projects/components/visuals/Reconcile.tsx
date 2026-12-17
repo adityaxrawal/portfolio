@@ -3,8 +3,10 @@
  * @description dinero card: alerts matched to statement lines.
  */
 import { useEffect, useState, type CSSProperties } from 'react';
-import { useMotion, useSeenOnce } from '@/features/sky/shared/lib/motion';
+
 import { useLiveTick } from './useLiveTick';
+
+import { useMotion, useSeenOnce } from '@/features/sky/shared/lib/motion';
 
 // ── Dinero: alerts matched to statement lines ──────────────────────────────
 

@@ -12,6 +12,7 @@ import {
 } from 'react';
 
 import { QUANT_SECTION, RESEARCH_GATES } from '../quant.data';
+
 import {
   useInView,
   useInterval,
@@ -79,7 +80,6 @@ export default function ResearchGates() {
         className="gates"
         role="tablist"
         aria-label="Research gates"
-        onKeyDown={onKey}
         style={{ '--px': `${px}%` } as CSSProperties}
       >
         {RESEARCH_GATES.map((g, i) => (
@@ -96,6 +96,7 @@ export default function ResearchGates() {
             tabIndex={i === active ? 0 : -1}
             className={i < active ? 'passed' : undefined}
             onClick={() => pick(i)}
+            onKeyDown={onKey}
           >
             <b>{pad2(i + 1)}</b>
             {g.title}

@@ -7,10 +7,11 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { FLIGHT_PLAN_SECTION, WAYPOINTS } from './flightPlan.data';
-import { useMotion } from '@/features/sky/shared/lib/motion';
-import { ScrollTrigger } from '@/features/sky/shared/lib/scroll';
+
 import { Eyebrow, Heading } from '@/features/sky/shared/components/SectionHead';
 import { PLANE_ID } from '@/features/sky/shared/components/SvgDefs';
+import { useMotion } from '@/features/sky/shared/lib/motion';
+import { ScrollTrigger } from '@/features/sky/shared/lib/scroll';
 
 const ROUTE =
   'M20 260 C 180 250, 220 200, 320 190 S 520 160, 600 130 S 820 60, 980 30';

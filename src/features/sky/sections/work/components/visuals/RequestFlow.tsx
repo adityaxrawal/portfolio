@@ -3,6 +3,7 @@
  * @description Job diagram: requests flowing through a pipeline.
  */
 import type { JobVisual as Visual } from '../../work.types';
+
 import { tint, useSvgId } from './svgHelpers';
 
 export default function RequestFlow({

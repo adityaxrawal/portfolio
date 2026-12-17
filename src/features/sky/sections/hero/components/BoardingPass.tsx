@@ -10,12 +10,12 @@ import photoMonoAvif from '../assets/photo-mono.avif';
 import photoMonoJpg from '../assets/photo-mono.jpg';
 import photoSkyAvif from '../assets/photo-sky.avif';
 import photoSkyJpg from '../assets/photo-sky.jpg';
-import { OWNER } from '@/features/sky/shared/owner.data';
-
 import { BOARDING_PASS } from '../hero.data';
+
+import { Plane } from '@/features/sky/shared/components/SvgDefs';
 import { rng } from '@/features/sky/shared/lib/math';
 import { useMotion } from '@/features/sky/shared/lib/motion';
-import { Plane } from '@/features/sky/shared/components/SvgDefs';
+import { OWNER } from '@/features/sky/shared/owner.data';
 
 export default function BoardingPass() {
   const pass = BOARDING_PASS;
@@ -30,7 +30,7 @@ export default function BoardingPass() {
     return Array.from({ length: 46 }, () => 1 + Math.floor(r() * 4));
   }, []);
 
-  const move = (e: React.PointerEvent) => {
+  const move = (e: React.MouseEvent) => {
     const c = cardRef.current;
     const ph = photoRef.current;
     if (!c || !ph) return;
@@ -54,6 +54,8 @@ export default function BoardingPass() {
 
   return (
     <div className="pass-wrap">
+      {/* The tap only tilts the card on touch screens; it is decorative. */}
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events */}
       <article
         ref={cardRef}
         className={hover ? 'pass hov' : 'pass'}

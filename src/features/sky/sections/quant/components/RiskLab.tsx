@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { QUANT_SECTION, RISK_LAB_DEFAULTS } from '../quant.data';
+
 import { fmt, simulateRiskLab } from '@/features/sky/shared/lib/math';
 import { useMotion } from '@/features/sky/shared/lib/motion';
 

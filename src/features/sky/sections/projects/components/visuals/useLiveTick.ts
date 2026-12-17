@@ -3,6 +3,7 @@
  * @description Shared timer for card illustrations: ticks only while on screen and motion is on.
  */
 import { useRef, useState } from 'react';
+
 import {
   useInView,
   useInterval,

@@ -53,14 +53,6 @@ export default defineConfig({
             : pkgPath.split('/')[0];
 
           if (
-            pkg.includes('three') || // three, three-stdlib, troika-three-*
-            pkg.startsWith('@react-three/') ||
-            pkg === 'meshline' ||
-            pkg.startsWith('@dimforge/')
-          ) {
-            return '3d-engine';
-          }
-          if (
             pkg === 'framer-motion' ||
             pkg === 'motion-dom' ||
             pkg === 'motion-utils'
@@ -72,7 +64,7 @@ export default defineConfig({
           ) {
             return 'react-core';
           }
-          if (pkg === 'gsap' || pkg === 'lenis' || pkg === 'tinycolor2') {
+          if (pkg === 'gsap') {
             return 'libs';
           }
           return 'vendor';

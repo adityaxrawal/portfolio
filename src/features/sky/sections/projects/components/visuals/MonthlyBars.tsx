@@ -3,7 +3,9 @@
  * @description delta-exchange-dashboard card: sample monthly P&L bars (sample data, labelled).
  */
 import { useRef } from 'react';
+
 import { SAMPLE_MONTHS } from '../../projects.data';
+
 import { useSeenOnce } from '@/features/sky/shared/lib/motion';
 
 // ── Delta Exchange journal: sample monthly bars ────────────────────────────

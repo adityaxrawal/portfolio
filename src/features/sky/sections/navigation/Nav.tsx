@@ -7,8 +7,9 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { NAV_LINKS } from './navigation.data';
-import { OWNER } from '@/features/sky/shared/owner.data';
+
 import { useMotion, useScrollProgress } from '@/features/sky/shared/lib/motion';
+import { OWNER } from '@/features/sky/shared/owner.data';
 
 export default function Nav() {
   const { still, setStill } = useMotion();
