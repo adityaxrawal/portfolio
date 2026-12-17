@@ -13,9 +13,9 @@ export const JOBS: Job[] = [
     company: 'Wipro',
     companyUrl: 'https://www.wipro.com/',
     role: 'Software Engineer · e-commerce',
-    start: 'Feb 2020',
-    end: 'May 2021',
-    shortYear: "'20",
+    start: 'Feb 2022',
+    end: 'Aug 2022',
+    shortYear: "'22",
     color: '#7c5cff',
     points: [
       'Built an e-commerce platform on the MEAN stack, from database schemas to the Angular front end.',

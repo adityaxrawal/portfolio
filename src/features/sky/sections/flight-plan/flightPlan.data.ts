@@ -13,7 +13,7 @@ export const FLIGHT_PLAN_SECTION = {
 
 export const WAYPOINTS: Waypoint[] = [
   {
-    when: '2020 · TAKE-OFF',
+    when: '2022 · TAKE-OFF',
     title: 'Software Engineer',
     note: 'Wipro. Microservices and my first production APIs.',
     at: 0,

@@ -14,7 +14,7 @@ export const HERO: HeroContent = {
   lineOne: 'Engineer by trade,',
   accent: 'curious',
   lineTwo: 'about markets.',
-  sub: "I've been shipping products since 2020: analytics dashboards, serverless APIs and data pipelines. Outside work I study markets as a CFA candidate and build my own research tools.",
+  sub: "I've been shipping products since 2022: analytics dashboards, serverless APIs and data pipelines. Outside work I study markets as a CFA candidate and build my own research tools.",
   rotatingPrefix: 'currently building',
   rotatingWords: [
     'analytics dashboards',
@@ -37,7 +37,7 @@ export const HERO: HeroContent = {
 
 export const BOARDING_PASS: BoardingPassContent = {
   from: 'SWE',
-  fromNote: 'FROM · 2020',
+  fromNote: 'FROM · 2022',
   to: 'NXT',
   toNote: 'TO · NEXT',
   passenger: 'A. RAWAL',
@@ -48,7 +48,7 @@ export const BOARDING_PASS: BoardingPassContent = {
 
 /** The rotated ticker tape under the hero. */
 export const TICKER: TickerItem[] = [
-  { symbol: 'ADTY.ENG', mark: '▲', note: 'since 2020' },
+  { symbol: 'ADTY.ENG', mark: '▲', note: 'since 2022' },
   { symbol: 'REACT', mark: '▲', note: 'core' },
   { symbol: 'TYPESCRIPT', mark: '▲', note: 'daily' },
   { symbol: 'PYTHON', mark: '▲', note: 'FastAPI' },
