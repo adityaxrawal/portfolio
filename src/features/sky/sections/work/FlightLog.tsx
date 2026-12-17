@@ -3,7 +3,7 @@
  * @description "02 · Flight log": the work history as boarding tickets. At
  * every screen size the flight line and tickets stick to the top while the
  * visitor's ordinary scroll slides the tickets sideways, from the intro to
- * the "Next stop · QNT" card; scrolling back up plays it in reverse
+ * the "Next stop" card; scrolling back up plays it in reverse
  * (`useStickyTrack`). Jobs live in `work.data.ts`.
  */
 import { useEffect, useRef, useState } from 'react';
@@ -21,7 +21,7 @@ const stopAt = (i: number) => 12 + i * (66 / Math.max(1, JOBS.length - 1));
 const FINAL_STOP = 96;
 /** Intro, one ticket per job, and the closing card. */
 const TICKETS = JOBS.length + 2;
-/** Where the plane sits for each ticket: start, each job, then QNT. */
+/** Where the plane sits for each ticket: start, each job, then the next stop. */
 const AIRPORTS = [0, ...JOBS.map((_, i) => stopAt(i)), FINAL_STOP];
 
 export default function FlightLog() {
@@ -114,7 +114,7 @@ export default function FlightLog() {
                 </div>
               ))}
               <div className="ap" style={{ left: `${FINAL_STOP}%` }}>
-                <span>QNT →</span>
+                <span>NXT →</span>
                 <i />
               </div>
               <Plane className="jet" />
@@ -165,7 +165,7 @@ export default function FlightLog() {
                     <span className="serif">{next.titleAccent}</span>
                   </h3>
                   <p style={{ color: '#a8c6e6' }}>{next.note}</p>
-                  <a className="btn sec" href="#quant">
+                  <a className="btn sec" href="#lab">
                     {next.cta}
                   </a>
                 </div>

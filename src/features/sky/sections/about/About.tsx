@@ -1,6 +1,6 @@
 /**
- * @file TwoDesks.tsx
- * @description "01 · Two desks": the engineering desk, the trading desk and
+ * @file About.tsx
+ * @description "01 · About": the engineering side, the markets side and
  * the headline numbers. Copy lives in `about.data.ts`.
  */
 import { useEffect, useRef } from 'react';
@@ -18,7 +18,7 @@ import {
 import { useMotion } from '@/features/sky/shared/lib/motion';
 import { gsap } from '@/features/sky/shared/lib/scroll';
 
-export default function TwoDesks() {
+export default function About() {
   const about = ABOUT;
   const { animate } = useMotion();
   const ref = useRef<HTMLElement>(null);
@@ -60,15 +60,9 @@ export default function TwoDesks() {
       <div className="wrap pad">
         <Eyebrow text={about.eyebrow} />
         <Heading
-          title={
-            <>
-              {about.title.replace(/ and$/, '')}
-              <br />
-              and
-            </>
-          }
+          title={about.title}
           accent={about.titleAccent}
-          after=" by night."
+          after={about.titleAfter}
         />
         <Lede text={about.lede} />
         <div className="desks">

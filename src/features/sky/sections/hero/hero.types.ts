@@ -14,6 +14,8 @@ export interface HeroContent {
   rotatingPrefix: string;
   rotatingWords: string[];
   badges: string[];
+  /** The two buttons under the headline: main first. */
+  buttons: { label: string; href: string }[];
 }
 
 export interface BoardingPassContent {

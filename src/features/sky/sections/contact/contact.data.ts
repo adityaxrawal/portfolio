@@ -14,9 +14,8 @@ export const CONTACT: ContactContent = {
   // PLACEHOLDER: this wording came from the mockup, not from Aditya.
   // Replace it with the roles you want to be contacted about.
   roles:
-    'Open to quant developer and quant research roles, and to product engineering roles in trading or fintech.',
-  // PLACEHOLDER: the repo has no public/resume.pdf yet. Add your résumé
-  // there; `links.resumeLink` in src/config points to it.
+    'Open to full-stack and product engineering roles, especially in fintech, trading and data-heavy products.',
+  // `links.resumeLink` in src/config holds the résumé link (Google Drive).
   resumeHref: links.resumeLink,
   resumeFileName: 'Aditya-Rawal-resume.pdf',
   formNote:

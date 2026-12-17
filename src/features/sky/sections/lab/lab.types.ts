@@ -1,14 +1,9 @@
 /**
- * @file quant.types.ts
- * @description Content types for the quant desk.
+ * @file lab.types.ts
+ * @description Content types for the research lab.
  */
 
 /** One step a strategy must pass before it reaches live money. */
-export interface ResearchGate {
-  title: string;
-  detail: string;
-}
-
 /** One row of the research scorecard. */
 export interface ScoreRow {
   label: string;

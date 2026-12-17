@@ -133,22 +133,34 @@ export const PROJECTS: Project[] = [
 /** Repos you plan to build. Shown as dashed "planned" cards. */
 export const PLANNED_PROJECTS: PlannedProject[] = [
   {
-    name: 'nifty-vol-surface',
+    name: 'lob-engine',
     description:
-      'Fit SVI smiles to daily NSE option chains and track skew and term structure over time.',
+      'A limit order book and matching engine in C++, with latency benchmarks for every order type.',
+    stack: ['C++', 'CMake'],
+  },
+  {
+    name: 'options-vol-lab',
+    description:
+      'Black-Scholes pricing, Greeks, implied volatility and SVI surface fits on daily NSE option chains.',
     stack: ['Python', 'SciPy'],
   },
   {
-    name: 'pairs-lab',
+    name: 'honest-backtester',
     description:
-      'Cointegrated NSE stock pairs with a Kalman-filter hedge ratio and walk-forward tests.',
-    stack: ['Python', 'statsmodels'],
+      'An event-driven backtester with real costs, walk-forward tests and a deflated Sharpe check for overfitting.',
+    stack: ['Python', 'Polars'],
   },
   {
-    name: 'lob-signals',
+    name: 'tick-replay',
     description:
-      'Order-flow imbalance features to predict the next move in index futures, with a C++ feed handler.',
+      'Capture a live market data feed into Parquet and replay it tick for tick, exactly as it arrived.',
     stack: ['C++', 'Python'],
+  },
+  {
+    name: 'pairs-study',
+    description:
+      'Cointegrated NSE stock pairs with a Kalman-filter hedge ratio, tested out of sample and written up.',
+    stack: ['Python', 'statsmodels'],
   },
 ];
 
@@ -156,9 +168,9 @@ export const PROJECTS_SECTION = {
   eyebrow: '04 · Projects',
   title: 'Things I built',
   titleAccent: 'for fun & edge.',
-  lede: 'Six real repos from my GitHub, ordered by how close they sit to a trading desk. The moving parts in each card are illustrations, not live data.',
+  lede: 'Six real repos from my GitHub, from product work to market research. The moving parts in each card are illustrations, not live data.',
   benchNote:
-    "Three quant research repos I plan to build next. They aren't on GitHub yet.",
+    "Five research projects I plan to build next. They aren't on GitHub yet.",
 };
 
 /** Formulas that rotate on the 1lasthour card. */

@@ -1,7 +1,6 @@
 /**
  * @file quant.data.ts
- * @description The quant desk: research gates, risk lab defaults, the
- * scorecard and the signals from the VANTA research ledger. The ledger and
+ * @description The research lab: risk lab defaults, the scorecard and the signals from the VANTA research ledger. The ledger and
  * scorecard numbers are real results from the algos-dashboard repo, checked
  * on Dec 17 2026 against:
  *   docs/research/ledger.md and docs/project/history.md (signal t-stats),
@@ -11,72 +10,19 @@
  *   docs/project/status.md (twelve strategy plugins, none promoted to live).
  * Update these by hand when the repo's results change.
  */
-import type {
-  LedgerSignal,
-  ResearchGate,
-  RiskLabDefaults,
-  Scorecard,
-} from './quant.types';
+import type { LedgerSignal, RiskLabDefaults, Scorecard } from './lab.types';
 
-export const QUANT_SECTION = {
-  eyebrow: '03 · The quant desk · 41,000 ft',
-  title: 'Where the',
-  titleAccent: 'air gets thin.',
-  lede: "This is the part of me the résumé doesn't show: how a strategy has to earn its way to real money, how I size risk, and one honest result from my own research ledger. The risk lab runs live in your browser. The scorecard is a real test.",
-  pipeline: {
-    label: 'Research process · from VANTA, my NSE algo platform',
-    title: 'How a strategy earns its way to live money',
-    sub: 'Every idea walks the same eight gates. Twelve strategies are in the library today and none has been promoted to live yet. The gate is strict on purpose.',
-  },
+export const LAB_SECTION = {
+  eyebrow: '03 · Research lab',
+  title: 'Where I test',
+  titleAccent: 'ideas on markets.',
+  lede: 'A side project I run like engineering. The risk lab runs live in your browser, and the scorecard is one honest result from my own research ledger.',
   risk: {
     label: 'Risk lab · Monte Carlo + Kelly',
     title: 'Same edge, a hundred different years',
     sub: 'Set an edge and a risk per trade. Sixty simulated runs of 100 trades show how wide the luck band is, and Kelly says how much a perfect bettor would stake.',
   },
 };
-
-export const RESEARCH_GATES: ResearchGate[] = [
-  {
-    title: 'Hypothesis',
-    detail:
-      'Write the edge down as a testable claim, with the reason it should exist and who is on the other side of the trade.',
-  },
-  {
-    title: 'Data',
-    detail:
-      'Pull bars into a local Parquet store and check gaps, splits, holidays and expiries before a single test runs.',
-  },
-  {
-    title: 'Backtest',
-    detail:
-      'The backtest runs the same code as live, with brokerage, taxes, slippage and lot sizes included from day one.',
-  },
-  {
-    title: 'Walk-forward',
-    detail:
-      'Fit on a rolling window, then test on the next unseen slice. Only the out-of-sample slices count toward the verdict.',
-  },
-  {
-    title: 'Holdout',
-    detail:
-      'A final untouched period, plus a penalty for every parameter combination that was tried along the way.',
-  },
-  {
-    title: 'Stress',
-    detail:
-      'Reshuffle and resample the trades thousands of times to see the drawdowns the backtest got lucky enough to dodge.',
-  },
-  {
-    title: 'Paper',
-    detail:
-      'Live data, simulated fills. Paper results are compared with the backtest before either one is trusted.',
-  },
-  {
-    title: 'Live',
-    detail:
-      'Small size first, a hard daily loss limit, and a kill switch that is one click away.',
-  },
-];
 
 export const RISK_LAB_DEFAULTS: RiskLabDefaults = {
   winRate: 52,

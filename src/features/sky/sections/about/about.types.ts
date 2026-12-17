@@ -1,6 +1,6 @@
 /**
  * @file about.types.ts
- * @description Content types for the "two desks" section.
+ * @description Content types for the about section.
  */
 
 export interface AboutStat {
@@ -22,6 +22,8 @@ export interface AboutContent {
   eyebrow: string;
   title: string;
   titleAccent: string;
+  /** Text after the accent, on the same line. */
+  titleAfter: string;
   lede: string;
   engineering: Desk;
   trading: Desk;

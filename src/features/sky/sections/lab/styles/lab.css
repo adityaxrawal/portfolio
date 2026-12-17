@@ -1,7 +1,7 @@
-/* Quant desk layout and risk lab. */
+/* Research lab layout and risk lab. */
 .sky {
-  /* ===== QUANT DESK ===== */
-  #quant {
+  /* ===== RESEARCH LAB ===== */
+  #lab {
     background:
       radial-gradient(80% 50% at 80% 0%, #174f8a 0%, transparent 60%),
       linear-gradient(
@@ -15,7 +15,7 @@
     color: #dcecff;
     overflow: hidden;
   }
-  #quant .stars {
+  #lab .stars {
     position: absolute;
     inset: 0;
     background-image:
@@ -31,13 +31,13 @@
     mask: linear-gradient(transparent 14%, #000 30%);
     pointer-events: none;
   }
-  #quant h2.sec {
+  #lab h2.sec {
     color: #fff;
   }
-  #quant .lede {
+  #lab .lede {
     color: #a8c6e6;
   }
-  #quant .eyebrow {
+  #lab .eyebrow {
     color: var(--skyl);
   }
   .qgrid {

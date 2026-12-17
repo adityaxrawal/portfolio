@@ -13,14 +13,14 @@ import {
   usePauseOffscreen,
   useRevealOnScroll,
 } from '@/features/sky/hooks';
-import { TwoDesks } from '@/features/sky/sections/about';
+import { About } from '@/features/sky/sections/about';
 import { Contact } from '@/features/sky/sections/contact';
 import { FlightPlan } from '@/features/sky/sections/flight-plan';
 import { Hero, Ticker } from '@/features/sky/sections/hero';
+import { ResearchLab } from '@/features/sky/sections/lab';
 import { Cursor, Nav, ScrollChrome } from '@/features/sky/sections/navigation';
 import { FieldNotes, NoteDialogProvider } from '@/features/sky/sections/notes';
 import { Projects } from '@/features/sky/sections/projects';
-import { QuantDesk } from '@/features/sky/sections/quant';
 import { SkillClouds } from '@/features/sky/sections/skills';
 import { FlightLog } from '@/features/sky/sections/work';
 import SvgDefs from '@/features/sky/shared/components/SvgDefs';
@@ -52,9 +52,9 @@ function SkyContent() {
         <main>
           <Hero />
           <Ticker />
-          <TwoDesks />
+          <About />
           <FlightLog />
-          <QuantDesk />
+          <ResearchLab />
           <Projects />
           <FieldNotes />
           <SkillClouds />

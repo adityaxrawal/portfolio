@@ -53,12 +53,16 @@ export default function HeroCopy() {
       <p className="sub">{hero.sub}</p>
       <RotatingWords prefix={hero.rotatingPrefix} words={hero.rotatingWords} />
       <div className="btns">
-        <a className="btn pri mag" href="#quant">
-          Enter the quant desk <span aria-hidden="true">↘</span>
-        </a>
-        <a className="btn sec mag" href="#work">
-          See the flight log
-        </a>
+        {hero.buttons.map((b, i) => (
+          <a
+            key={b.href}
+            className={i === 0 ? 'btn pri mag' : 'btn sec mag'}
+            href={b.href}
+          >
+            {b.label}
+            {i === 0 && <span aria-hidden="true"> ↘</span>}
+          </a>
+        ))}
       </div>
       <div className="badges">
         {hero.badges.map((b) => (

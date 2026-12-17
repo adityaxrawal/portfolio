@@ -7,8 +7,8 @@ import type { Waypoint } from './flightPlan.types';
 
 export const FLIGHT_PLAN_SECTION = {
   eyebrow: '07 · Flight plan',
-  title: 'Engineer →',
-  titleAccent: 'quant researcher.',
+  title: 'Where I’m',
+  titleAccent: 'heading.',
 };
 
 export const WAYPOINTS: Waypoint[] = [
@@ -19,7 +19,7 @@ export const WAYPOINTS: Waypoint[] = [
     at: 0,
   },
   {
-    when: '2021–24 · CLIMB',
+    when: '2023–25 · CLIMB',
     title: 'Products at scale',
     note: 'DevelUp and LeadSquared. Performance, serverless, real traffic.',
     at: 0.3,
@@ -27,19 +27,19 @@ export const WAYPOINTS: Waypoint[] = [
   {
     when: 'NOW · CRUISE',
     title: 'Product Engineer II',
-    note: 'MathCo analytics by day, options, CFA and C++ by night.',
+    note: 'MathCo analytics by day, CFA and markets on the side.',
     at: 0.58,
   },
   {
     when: 'NEXT',
-    title: 'Quant Developer',
-    note: 'Trading systems, backtesters and research tooling.',
+    title: 'Fintech & trading systems',
+    note: 'Engineering where software meets money: platforms, data and research tools.',
     at: 0.8,
   },
   {
     when: 'DESTINATION',
-    title: 'Quant Trader & Researcher',
-    note: 'Finding edge, sizing it, and trading it.',
+    title: 'Engineer with an edge',
+    note: 'Building products and research tools for how money moves.',
     at: 0.97,
     destination: true,
   },

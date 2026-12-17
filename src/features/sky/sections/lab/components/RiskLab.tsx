@@ -5,7 +5,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import { QUANT_SECTION, RISK_LAB_DEFAULTS } from '../quant.data';
+import { LAB_SECTION, RISK_LAB_DEFAULTS } from '../lab.data';
 
 import { fmt, simulateRiskLab } from '@/features/sky/shared/lib/math';
 import { useMotion } from '@/features/sky/shared/lib/motion';
@@ -16,7 +16,7 @@ const PAD = 12;
 
 export default function RiskLab() {
   const { animate } = useMotion();
-  const { risk } = QUANT_SECTION;
+  const { risk } = LAB_SECTION;
   const [win, setWin] = useState(RISK_LAB_DEFAULTS.winRate);
   const [rr, setRr] = useState(RISK_LAB_DEFAULTS.rewardRisk);
   const [f, setF] = useState(RISK_LAB_DEFAULTS.riskPerTrade);

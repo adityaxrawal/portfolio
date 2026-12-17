@@ -5,7 +5,7 @@
  */
 import { useRef, type CSSProperties } from 'react';
 
-import { SCORECARD } from '../quant.data';
+import { SCORECARD } from '../lab.data';
 
 import { useOpenNote } from '@/features/sky/sections/notes';
 import { useSeenOnce } from '@/features/sky/shared/lib/motion';

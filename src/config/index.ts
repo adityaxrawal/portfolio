@@ -6,6 +6,6 @@ export const links = {
   portfolioRepoLink: 'https://github.com/adityaxrawal/portfolio',
   email: 'ar.adityarawal@gmail.com',
   twitterLink: 'https://www.twitter.com/adityaxrawal',
-  // Served from public/resume.pdf
-  resumeLink: '/resume.pdf',
+  // Google Drive link to the résumé. Empty hides the download button.
+  resumeLink: '',
 };

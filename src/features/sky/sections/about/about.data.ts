@@ -1,17 +1,18 @@
 /**
  * @file about.data.ts
- * @description The "two desks" section: engineering and trading, plus the
- * headline numbers. Keep the numbers in step with `work/work.data.ts`.
+ * @description The about section: the engineering side, the markets side
+ * and the headline numbers. Keep the numbers in step with `work/work.data.ts`.
  */
 import type { AboutContent } from './about.types';
 
 export const ABOUT: AboutContent = {
-  eyebrow: '01 · Two desks',
-  title: 'I ship software by day and',
-  titleAccent: 'read the tape',
-  lede: "Years of shipping products taught me how data moves. Markets taught me what it's worth. I'm putting the two together: engineering rigour on one side, options, volatility and systematic strategies on the other.",
+  eyebrow: '01 · About',
+  title: 'I build products',
+  titleAccent: 'people use,',
+  titleAfter: ' and study markets on the side.',
+  lede: "Years of shipping products taught me how data moves. Markets taught me to ask what it's worth. Most days I'm a full-stack engineer; in my own time I read, test ideas and work through the CFA.",
   engineering: {
-    tag: 'The engineering desk',
+    tag: 'The engineering side',
     title: 'Products people use every day',
     points: [
       'Front-end architecture for an analytics dashboard used by executives at Mars Inc.',
@@ -20,12 +21,12 @@ export const ABOUT: AboutContent = {
     ],
   },
   trading: {
-    tag: 'The trading desk',
-    title: 'Markets, models and edge',
+    tag: 'The markets side',
+    title: 'Markets, models and the CFA',
     points: [
-      'Trades Nifty and BankNifty options: debit spreads, multi-leg structures and strangles.',
+      'Trade Nifty and BankNifty options on the side, mostly spreads and multi-leg structures.',
       'Built a BTCUSD price-action strategy in Node.js, backtested and run live.',
-      'Reading Black–Scholes, Markowitz, Sharpe, Fama and Ross. Learning C++.',
+      'CFA candidate, reading portfolio theory and learning C++.',
     ],
   },
   stats: [

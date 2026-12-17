@@ -5,7 +5,7 @@
  */
 import { useEffect, useState } from 'react';
 
-import { LEDGER_SIGNALS } from '@/features/sky/sections/quant/quant.data';
+import { LEDGER_SIGNALS } from '@/features/sky/sections/lab/lab.data';
 import { useMotion } from '@/features/sky/shared/lib/motion';
 
 const W = 560;

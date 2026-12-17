@@ -4,7 +4,7 @@
  */
 import { useRef } from 'react';
 
-import { LEDGER_SIGNALS } from '@/features/sky/sections/quant/quant.data';
+import { LEDGER_SIGNALS } from '@/features/sky/sections/lab/lab.data';
 import { useSeenOnce } from '@/features/sky/shared/lib/motion';
 
 export default function LedgerChart() {

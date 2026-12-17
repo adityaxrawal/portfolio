@@ -5,8 +5,8 @@
  */
 /** Section links in the floating nav. `keep` stays visible on small screens. */
 export const NAV_LINKS: { id: string; label: string; keep?: boolean }[] = [
-  { id: 'work', label: 'Work' },
-  { id: 'quant', label: 'Quant', keep: true },
+  { id: 'work', label: 'Work', keep: true },
+  { id: 'lab', label: 'Lab' },
   { id: 'projects', label: 'Projects' },
   { id: 'notes', label: 'Notes' },
   { id: 'skills', label: 'Skills' },
