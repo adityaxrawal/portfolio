@@ -1,50 +1,25 @@
-import { lazy, Suspense, useState, useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
 import { Route, Routes } from 'react-router-dom';
 
 import { useLoading } from '@/app/providers/LoadingContext';
-import ErrorBoundary from '@/components/ui/ErrorBoundary';
-import Loader from '@/components/ui/Loader';
-import { LOADER_LOGS } from '@/config';
+import SkyErrorFallback from '@/components/ui/SkyErrorFallback';
+import SkyLoader from '@/components/ui/SkyLoader';
 
-const PortfolioPage = lazy(
-  () => import('@/features/portfolio/components/PortfolioPage/PortfolioPage'),
-);
-const Companies = lazy(() => import('@/features/companies'));
+const SkyPage = lazy(() => import('@/features/sky'));
 
-let isFirstRoute = true;
-
+/** Wraps a lazy page with its loader and error fallback. */
 function LazyRoute({ children }: { children: React.ReactNode }) {
-  const [isFirst] = useState(isFirstRoute);
   const { resolveTask } = useLoading();
 
   useEffect(() => {
-    if (isFirst) {
-      isFirstRoute = false;
-    }
-  }, [isFirst]);
-
-  useEffect(() => {
-    // Once this wrapper mounts (meaning Suspense is resolved or resolving), 
-    // we can signal that the initial component chunk has loaded.
-    resolveTask('portfolio-chunk');
+    // Once this wrapper mounts, the page chunk has started loading.
+    resolveTask('page-chunk');
   }, [resolveTask]);
 
   return (
-    <ErrorBoundary>
-      <Suspense
-        fallback={
-          <Loader
-            isFullScreen={true}
-            logLines={
-              (isFirst
-                ? LOADER_LOGS.GLOBAL_BOOT
-                : LOADER_LOGS.ROUTES) as unknown as string[]
-            }
-          />
-        }
-      >
-        {children}
-      </Suspense>
+    <ErrorBoundary FallbackComponent={SkyErrorFallback}>
+      <Suspense fallback={<SkyLoader />}>{children}</Suspense>
     </ErrorBoundary>
   );
 }
@@ -56,15 +31,7 @@ export function AppRoutes() {
         path="*"
         element={
           <LazyRoute>
-            <PortfolioPage />
-          </LazyRoute>
-        }
-      />
-      <Route
-        path="/companies"
-        element={
-          <LazyRoute>
-            <Companies />
+            <SkyPage />
           </LazyRoute>
         }
       />

@@ -1,0 +1,44 @@
+.sky-error {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  background: linear-gradient(180deg, #8fd0ff 0%, #eaf6ff 70%);
+  color: #0b2540;
+  font-family: system-ui, sans-serif;
+}
+
+.sky-error__label {
+  margin: 0;
+  font:
+    600 12px/1 ui-monospace,
+    monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #1670c2;
+}
+
+.sky-error__title {
+  margin: 0;
+  font-size: clamp(22px, 4vw, 34px);
+  line-height: 1.2;
+}
+
+.sky-error__button {
+  justify-self: center;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #0b2540;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sky-error__button:focus-visible {
+  outline: 3px solid #2f9be8;
+  outline-offset: 3px;
+}

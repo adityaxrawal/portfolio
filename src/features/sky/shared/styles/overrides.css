@@ -1,0 +1,42 @@
+/* Contrast and small-screen fixes that must come after the sections. */
+.sky {
+  /* round 6: contrast and small screens */
+  :focus-visible {
+    outline-color: var(--skyd);
+  }
+  #lab :focus-visible,
+  .gh :focus-visible {
+    outline-color: var(--skyl);
+  }
+  .hero h1 .serif {
+    text-shadow:
+      0 1px 2px rgba(11, 58, 102, 0.45),
+      0 2px 26px rgba(22, 112, 194, 0.6);
+  }
+  /* Touch screens: a bigger slider thumb and a 44px tall hit area. */
+  @media (pointer: coarse) {
+    input[type='range'] {
+      height: 44px;
+    }
+    input[type='range']::-webkit-slider-thumb {
+      width: 26px;
+      height: 26px;
+      margin-top: -11px;
+    }
+    input[type='range']::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+    }
+  }
+  @media (max-width: 600px) {
+    h2.sec {
+      font-size: clamp(32px, 9.6vw, 46px);
+    }
+    .hero h1 {
+      font-size: clamp(38px, 11vw, 58px);
+    }
+    footer .big {
+      font-size: clamp(40px, 12.5vw, 66px);
+    }
+  }
+}

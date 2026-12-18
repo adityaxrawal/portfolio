@@ -1,0 +1,51 @@
+/* Ticker tape under the hero. */
+.sky {
+  /* ticker tape */
+  .tapewrap {
+    position: relative;
+    z-index: 6;
+    overflow: hidden;
+    padding: 24px 0;
+    margin: -34px 0 -24px;
+  }
+  .tape {
+    position: relative;
+    background: var(--ink);
+    color: #e8f4ff;
+    overflow: hidden;
+    border-block: 1px solid #1b3c60;
+    transform: rotate(-1.2deg) skewX(var(--sk, 0deg));
+    margin: -10px -20px 0;
+    box-shadow: 0 16px 40px -20px rgba(11, 37, 64, 0.6);
+  }
+  .tape .row {
+    display: flex;
+    width: max-content;
+    animation: sky-tape 46s linear infinite;
+  }
+  .tape:hover .row {
+    animation-play-state: paused;
+  }
+  .tape .it {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 26px;
+    font: 500 14px var(--mono);
+    white-space: nowrap;
+    border-right: 1px solid #1b3c60;
+  }
+  .tape .it b {
+    color: #fff;
+  }
+  .tape .it .u {
+    color: #46e0a8;
+  }
+  .tape .it .d {
+    color: #ff8a8a;
+  }
+  .tape .it svg {
+    width: 54px;
+    height: 18px;
+  }
+}

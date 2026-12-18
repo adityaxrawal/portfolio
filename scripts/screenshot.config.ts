@@ -25,18 +25,21 @@ export const config = {
   // Explicit selectors for sections. 
   // If empty, the script will attempt automatic section discovery.
   sectionSelectors: [
-    '.hero-section-wrapper',
-    '.work-v2-section',
-    '.proj-v2-section',
-    '.tech-v2-section',
-    '.footer-v3-root',
+    '#home',
+    '#about',
+    '#work',
+    '#quant',
+    '#projects',
+    '#notes',
+    '#skills',
+    '#flight',
+    '#contact',
   ],
 
   // Elements to hide to prevent them from overlapping sections in screenshots (sticky headers, etc.)
   hideSelectors: [
-    '.nav-bar',
-    '.snap-dot-nav',
-    '.easter-egg-container',
-    '.app-update-prompt'
+    '.nav',
+    '.cur',
+    '.rail'
   ],
 };

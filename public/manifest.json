@@ -27,8 +27,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "theme_color": "#667eea",
-  "background_color": "#ffffff",
+  "theme_color": "#2f9be8",
+  "background_color": "#eaf6ff",
   "categories": ["portfolio", "developer", "technology"],
   "screenshots": [
     {

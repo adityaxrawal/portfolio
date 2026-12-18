@@ -1,0 +1,72 @@
+/* Flight plan timeline. */
+.sky {
+  /* ===== FLIGHT PLAN ===== */
+  #flight {
+    background: linear-gradient(#d9efff 0%, #9fd3fb 40%, #ffd9a8 100%);
+    overflow: hidden;
+  }
+  .fp {
+    position: relative;
+    margin-top: 30px;
+  }
+  .fp svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+  .wps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .wp {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid #fff;
+    border-radius: 18px;
+    padding: 16px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition:
+      transform 0.4s,
+      background 0.4s,
+      box-shadow 0.4s;
+  }
+  .wp small {
+    font: 600 11px var(--mono);
+    letter-spacing: 0.1em;
+    color: var(--skyd);
+  }
+  .wp b {
+    display: block;
+    font: 800 18px/1.15 var(--disp);
+    margin: 6px 0 4px;
+  }
+  .wp p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink2);
+  }
+  .wp.on {
+    background: #fff;
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px -24px rgba(11, 37, 64, 0.5);
+  }
+  .wp.dest {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .wp.dest p {
+    color: #a8c6e6;
+  }
+  .wp.dest small {
+    color: var(--sun);
+  }
+  @media (max-width: 900px) {
+    .wps {
+      grid-template-columns: 1fr;
+    }
+  }
+}

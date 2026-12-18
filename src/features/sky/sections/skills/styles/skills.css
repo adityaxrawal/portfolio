@@ -1,0 +1,236 @@
+/* Skill clouds. */
+.sky {
+  /* ===== SKILLS ===== */
+  #skills {
+    background: linear-gradient(#f4faff, #d9efff);
+    overflow: hidden;
+  }
+  .sky2 {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.8;
+  }
+  .sclouds {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 22px;
+    row-gap: 96px;
+    margin-top: 96px;
+  }
+  .sc {
+    grid-column: span 2;
+    position: relative;
+    padding: 30px 26px 28px;
+    border-radius: 30px 30px 56px 56px/26px 26px 60px 60px;
+    container-type: inline-size;
+    --c1: #ffffff;
+    --c2: #eef7ff;
+    --c3: #cfe6fb;
+    background: linear-gradient(
+      180deg,
+      var(--c1) 0,
+      var(--c1) 30%,
+      var(--c2) 72%,
+      var(--c3) 100%
+    );
+    filter: drop-shadow(0 0 1px rgba(22, 112, 194, 0.45))
+      drop-shadow(0 10px 10px rgba(11, 58, 102, 0.1))
+      drop-shadow(0 34px 34px rgba(22, 112, 194, 0.3));
+    animation: sky-float 7s ease-in-out infinite;
+    animation-delay: var(--dl, 0s);
+    transition: opacity 0.3s;
+  }
+  .sc:nth-child(4),
+  .sc:nth-child(5) {
+    grid-column: span 3;
+  }
+  .sc::before {
+    content: '';
+    position: absolute;
+    left: 3%;
+    right: 3%;
+    top: -71px;
+    height: 72px;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        circle at 13% 100%,
+        var(--c1) 0 min(var(--ra, 40px), 12cqw),
+        transparent calc(min(var(--ra, 40px), 12cqw) + 1px)
+      ),
+      radial-gradient(
+        circle at var(--b, 30%) calc(100% + 26px),
+        var(--c1) 0 calc(var(--rb, 58px) + 26px),
+        transparent calc(var(--rb, 58px) + 27px)
+      ),
+      radial-gradient(
+        circle at var(--c, 52%) calc(100% + 26px),
+        var(--c1) 0 calc(var(--rc, 70px) + 26px),
+        transparent calc(var(--rc, 70px) + 27px)
+      ),
+      radial-gradient(
+        circle at var(--d, 73%) calc(100% + 26px),
+        var(--c1) 0 calc(var(--rd, 52px) + 26px),
+        transparent calc(var(--rd, 52px) + 27px)
+      ),
+      radial-gradient(
+        circle at 87% 100%,
+        var(--c1) 0 min(var(--re, 36px), 12cqw),
+        transparent calc(min(var(--re, 36px), 12cqw) + 1px)
+      ),
+      linear-gradient(var(--c1), var(--c1)) 50% 100%/80% 12px no-repeat;
+  }
+  .sc::after {
+    content: '';
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: 6px;
+    height: 38%;
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at 50% 100%,
+      rgba(143, 208, 255, 0.22),
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+  .sc > * {
+    position: relative;
+    z-index: 1;
+  }
+  .sc.cr2 {
+    --a: 9%;
+    --ra: 38px;
+    --b: 28%;
+    --rb: 56px;
+    --c: 50%;
+    --rc: 68px;
+    --d: 72%;
+    --rd: 50px;
+    --e: 90%;
+    --re: 34px;
+    --c3: #cbe5fb;
+  }
+  .sc.cr3 {
+    --a: 11%;
+    --ra: 44px;
+    --b: 33%;
+    --rb: 66px;
+    --c: 56%;
+    --rc: 54px;
+    --d: 76%;
+    --rd: 46px;
+    --e: 92%;
+    --re: 30px;
+    --c3: #d3e3fb;
+  }
+  .sc.cr4 {
+    --a: 8%;
+    --ra: 32px;
+    --b: 26%;
+    --rb: 48px;
+    --c: 47%;
+    --rc: 62px;
+    --d: 70%;
+    --rd: 66px;
+    --e: 90%;
+    --re: 40px;
+    --c3: #c9e8f6;
+  }
+  .sc.cr5 {
+    --a: 10%;
+    --ra: 42px;
+    --b: 31%;
+    --rb: 62px;
+    --c: 54%;
+    --rc: 58px;
+    --d: 75%;
+    --rd: 50px;
+    --e: 91%;
+    --re: 36px;
+    --c3: #d0e2f8;
+  }
+  .sc .chips span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #fff;
+    border: 1px solid var(--line);
+    transition: 0.2s;
+    cursor: default;
+  }
+  .sc .ic {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    color: var(--skyd);
+    transition: color 0.2s;
+  }
+  .sc .chips span:hover {
+    background: var(--sky);
+    color: #fff;
+    border-color: var(--sky);
+    transform: translateY(-2px);
+  }
+  .sc .chips span:hover .ic {
+    color: #fff;
+  }
+  .sclouds:hover .sc {
+    opacity: 0.55;
+  }
+  .sclouds .sc:hover {
+    opacity: 1;
+  }
+  .sc h3 {
+    font: 800 22px var(--disp);
+    margin: 0 0 4px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sc h3 i {
+    font: 500 11px var(--mono);
+    font-style: normal;
+    color: var(--mute);
+  }
+  .sc p {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: var(--ink2);
+  }
+  .sc.q {
+    --c1: #1f63a6;
+    --c2: #123f70;
+    --c3: #0a2747;
+    color: #dcecff;
+    filter: drop-shadow(0 30px 34px rgba(6, 24, 47, 0.45));
+  }
+  .sc.q::after {
+    background: radial-gradient(
+      ellipse at 50% 100%,
+      rgba(0, 0, 0, 0.25),
+      transparent 70%
+    );
+  }
+  .sc.q .ic {
+    color: var(--skyl);
+  }
+  .sc.q h3 {
+    color: #fff;
+  }
+  .sc.q h3 i {
+    color: #a8c6e6;
+  }
+  .sc.q p {
+    color: #a8c6e6;
+  }
+  .sc.q .chips span {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(160, 205, 255, 0.2);
+    color: #dcecff;
+  }
+}

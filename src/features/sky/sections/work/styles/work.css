@@ -1,0 +1,220 @@
+/* Flight log: horizontal job panels. */
+.sky {
+  /* ===== WORK (horizontal) ===== */
+  #work {
+    background: linear-gradient(#f6fbff, #e6f4ff);
+  }
+  .w-head {
+    padding-top: clamp(80px, 10vw, 120px);
+  }
+  .flightbar {
+    position: relative;
+    margin: 26px 0 0;
+    height: 46px;
+  }
+  .flightbar .ln {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 22px;
+    height: 2px;
+    background: repeating-linear-gradient(
+      90deg,
+      #9ccbee 0 8px,
+      transparent 8px 14px
+    );
+  }
+  .flightbar .fill {
+    position: absolute;
+    left: 0;
+    top: 22px;
+    height: 2px;
+    width: var(--fp, 0%);
+    background: var(--sky);
+  }
+  .flightbar .ap {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    font: 700 12px var(--mono);
+    color: var(--mute);
+    text-align: center;
+    transition: color 0.3s;
+  }
+  .flightbar .ap i {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin: 16px auto 0;
+    background: #fff;
+    border: 2px solid #9ccbee;
+    transition: 0.3s;
+  }
+  .flightbar .ap.on {
+    color: var(--ink);
+  }
+  .flightbar .ap.on i {
+    background: var(--sky);
+    border-color: var(--sky);
+    box-shadow: 0 0 0 6px rgba(47, 155, 232, 0.18);
+  }
+  .flightbar .ap span {
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .flightbar .jet {
+    position: absolute;
+    top: 13px;
+    left: var(--fp, 0%);
+    width: 28px;
+    margin-left: -14px;
+    color: var(--skyd);
+    transition: left 0.1s linear;
+  }
+  .track {
+    display: flex;
+    gap: 26px;
+    width: max-content;
+  }
+  .panel {
+    scroll-snap-align: center;
+    /* A whole ticket plus a peek of the next fits in the page column. */
+    width: min(1000px, calc(var(--col) - 64px));
+    flex: none;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    background: #fff;
+    border-radius: 28px;
+    border: 1px solid var(--line);
+    box-shadow: 0 40px 80px -50px rgba(11, 37, 64, 0.55);
+    overflow: hidden;
+    min-height: min(560px, 72vh);
+  }
+  .panel .stub {
+    background: var(--c, var(--sky));
+    color: #fff;
+    padding: 26px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .panel .stub::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: 0;
+    bottom: 0;
+    border-right: 3px dashed rgba(255, 255, 255, 0.55);
+  }
+  .panel .code {
+    font: 800 44px/1 var(--disp);
+    letter-spacing: -0.03em;
+  }
+  .panel .yrs {
+    font: 500 12px/1.5 var(--mono);
+    opacity: 0.9;
+  }
+  .panel .body {
+    padding: 30px 34px;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 28px;
+  }
+  .panel h3 {
+    font: 800 clamp(26px, 3vw, 40px)/1 var(--disp);
+    letter-spacing: -0.03em;
+    margin: 0;
+  }
+  .panel h3 a {
+    text-decoration: none;
+  }
+  .panel h3 a:hover {
+    text-decoration: underline;
+  }
+  .panel .role {
+    font: 500 13px var(--mono);
+    color: var(--ink2);
+    margin: 8px 0 16px;
+  }
+  .panel ul {
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    font-size: 16px;
+  }
+  .panel li {
+    padding-left: 22px;
+    position: relative;
+  }
+  .panel li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--c);
+    opacity: 0.85;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chips span {
+    font: 500 12px var(--mono);
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--mist);
+    color: var(--ink2);
+  }
+  .vis {
+    border-radius: 20px;
+    background: linear-gradient(160deg, #f4faff, #e3f1fd);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+  }
+  .vis .cap {
+    font: 500 11px var(--mono);
+    color: var(--mute);
+    padding: 14px 16px 0;
+    letter-spacing: 0.06em;
+  }
+  .vis svg {
+    width: 100%;
+    flex: 1;
+  }
+  .vis .big {
+    font: 800 46px/1 var(--disp);
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  .pbar {
+    margin: 10px 16px;
+  }
+  .pbar .lb {
+    display: flex;
+    justify-content: space-between;
+    font: 500 12px var(--mono);
+    color: var(--ink2);
+  }
+  .pbar .tr {
+    height: 14px;
+    border-radius: 7px;
+    background: #d9ebfa;
+    overflow: hidden;
+    margin-top: 5px;
+  }
+}

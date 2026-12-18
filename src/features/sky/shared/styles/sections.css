@@ -1,0 +1,13 @@
+/* Common section spacing. */
+.sky {
+  /* sections */
+  section {
+    position: relative;
+  }
+  main {
+    overflow-x: clip;
+  }
+  .pad {
+    padding: clamp(80px, 12vw, 150px) 0;
+  }
+}
