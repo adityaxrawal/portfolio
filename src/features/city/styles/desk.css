@@ -1,0 +1,410 @@
+/* desk */
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 28px;
+  align-items: stretch;
+}
+.monitor {
+  background: #0e0a14;
+  border-radius: var(--r);
+  padding: 12px;
+  background: #3a3446;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.screenT {
+  background: #0b0910;
+  border-radius: var(--r);
+  box-shadow:
+    inset 0 0 0 2px #000,
+    inset 0 0 30px rgba(0, 0, 0, 0.8);
+}
+.term {
+  height: 190px;
+  overflow: auto;
+  padding: 16px 18px;
+  font: 14px/1.6 var(--mono);
+  color: #b6f5c8;
+}
+.term > div + div {
+  margin-top: 2px;
+}
+.term .m {
+  color: #8e83a3;
+}
+.term .y {
+  color: var(--auto);
+}
+.term .p {
+  color: var(--acc2);
+}
+.prompt {
+  display: flex;
+  gap: 10px;
+  padding: 0 18px 16px;
+  font: 15px var(--mono);
+  color: #b6f5c8;
+  align-items: center;
+}
+.prompt label {
+  color: var(--acc2);
+}
+.prompt input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font: 16px var(--mono);
+  outline: none;
+  caret-color: var(--auto);
+}
+.stand {
+  width: 120px;
+  height: 18px;
+  margin: 0 auto;
+  background: #2a2532;
+  clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+}
+/* mechanical keyboard */
+.kbcase {
+  margin-top: 18px;
+  position: relative;
+  border-radius: var(--r);
+  padding: 14px 14px 16px;
+  background: #3b3546;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.4),
+    0 10px 0 #15121b;
+}
+.kbtop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 4px 10px;
+  font: 600 11px var(--mono);
+  letter-spacing: 0.14em;
+  color: #9e95ae;
+}
+.leds {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.led-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r);
+  background: #3a3444;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.5);
+}
+.led-dot.on {
+  background: var(--acc2);
+  box-shadow: none;
+}
+.knob {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r);
+  border: 0;
+  cursor: pointer;
+  background: #6a6478;
+  box-shadow:
+    0 3px 0 #15121b,
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.knob::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 3px;
+  height: 10px;
+  margin-left: -1.5px;
+  border-radius: var(--r);
+  background: var(--auto);
+}
+.plate {
+  border-radius: var(--r);
+  padding: 8px;
+  background: #141118;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8);
+  display: grid;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+}
+.plate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at var(--gx, 50%) 100%,
+    color-mix(in srgb, var(--acc) 70%, transparent),
+    transparent 65%
+  );
+  opacity: var(--glow, 0.35);
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.kr {
+  display: flex;
+  gap: 6px;
+  position: relative;
+}
+.key {
+  --top: #f2ece2;
+  --side: #c9bead;
+  --leg: #3a3340;
+  flex: var(--w, 1) 1 0;
+  height: 40px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+.key::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r);
+  background: var(--side);
+  box-shadow: none;
+}
+.key span {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 2px;
+  bottom: 7px;
+  border-radius: var(--r);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 4px 6px;
+  background: var(--top);
+  color: var(--leg);
+  font: 700 12px/1 var(--mono);
+  text-transform: uppercase;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+  transition:
+    transform 0.05s,
+    bottom 0.05s;
+}
+.key.mod {
+  --top: #5b5568;
+  --side: #3d3848;
+  --leg: #e8e2ef;
+}
+.key.mod span {
+  font-size: 11px;
+  text-transform: none;
+}
+.key.hot {
+  --top: var(--acc);
+  --side: color-mix(in srgb, var(--acc) 60%, #000);
+  --leg: #fff;
+}
+.key.gold {
+  --top: #f5c518;
+  --side: #b58e07;
+  --leg: #3a2a00;
+}
+.key.on span,
+.key:active span {
+  transform: translateY(4px);
+  bottom: 5px;
+}
+.key.on::before,
+.key:active::before {
+  box-shadow: none;
+}
+/* props */
+.props {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+}
+.prop {
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--r);
+  padding: 16px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  text-align: center;
+}
+/* Buttons sit at the bottom of each card, so they line up side by side. */
+.prop > .btn {
+  margin-top: auto;
+}
+.prop .btn.sm {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+.prop.wide {
+  grid-column: 1/-1;
+}
+.prop small {
+  color: var(--deepSub);
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+/* Bookshelf. Everything is sized in --u, one design pixel, which shrinks
+ * with the card so the whole shelf (424 design pixels wide) always fits on
+ * one row and each cover keeps the same layout at every screen size. */
+.shelfcard {
+  container-type: inline-size;
+}
+.shelf {
+  --u: min(1px, calc(100cqw / 424));
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: calc(4 * var(--u));
+  padding: calc(26 * var(--u)) calc(12 * var(--u)) 0;
+  margin-bottom: calc(22 * var(--u));
+  min-height: calc(236 * var(--u));
+}
+/* The wooden plank the books stand on. */
+.shelf::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(-14 * var(--u));
+  height: calc(14 * var(--u));
+  background: #7a5530;
+  border-radius: 2px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 230, 190, 0.3),
+    inset 0 -3px 0 #4a321b,
+    0 6px 0 #081226;
+}
+.bk {
+  position: relative;
+  flex: none;
+  width: calc(var(--t) * var(--u));
+  height: calc(var(--h) * var(--u));
+  padding: 0;
+  border: 0;
+  border-radius: 2px 2px 0 0;
+  cursor: pointer;
+  overflow: hidden;
+  color: var(--i);
+  background: var(--c);
+  line-height: 1.25;
+  /* Lit left edge, shaded right edge, and two bands across the spine. */
+  box-shadow:
+    inset 3px 0 0 rgba(255, 255, 255, 0.18),
+    inset -3px 0 0 rgba(0, 0, 0, 0.25);
+  transition:
+    width 0.32s cubic-bezier(0.3, 0.7, 0.2, 1),
+    height 0.32s cubic-bezier(0.3, 0.7, 0.2, 1),
+    transform 0.32s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.bk::before,
+.bk::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(3 * var(--u));
+  background: currentColor;
+  opacity: 0.35;
+}
+.bk::before {
+  top: calc(9 * var(--u));
+}
+.bk::after {
+  bottom: calc(9 * var(--u));
+}
+.bk:hover:not(.out) {
+  transform: translateY(calc(-6 * var(--u)));
+}
+.bk:focus-visible {
+  outline: 3px solid #f5c518;
+  outline-offset: 3px;
+}
+.bk .spine {
+  position: absolute;
+  inset: calc(18 * var(--u)) 0;
+  display: grid;
+  place-items: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 700 calc(11 * var(--u)) / 1 var(--mono);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: opacity 0.15s;
+}
+/* The pulled-out book turns to show its cover: every cover is the same
+ * size, 140 by 196, whatever the spine. */
+.bk.out {
+  width: calc(140 * var(--u));
+  height: calc(196 * var(--u));
+  transform: translateY(calc(-14 * var(--u)));
+  box-shadow:
+    inset calc(6 * var(--u)) 0 0 rgba(0, 0, 0, 0.22),
+    inset calc(8 * var(--u)) 0 0 rgba(255, 255, 255, 0.12),
+    6px 6px 0 #081226;
+}
+.bk.out .spine {
+  opacity: 0;
+}
+.bk .face {
+  position: absolute;
+  inset: calc(20 * var(--u)) calc(10 * var(--u)) calc(20 * var(--u))
+    calc(16 * var(--u));
+  width: calc(114 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--u));
+  text-align: left;
+  opacity: 0;
+  transition: opacity 0.2s 0.12s;
+}
+.bk.out .face {
+  opacity: 1;
+}
+.bk .face b {
+  font:
+    600 calc(15 * var(--u)) / 1.15 'Pixelify Sans',
+    var(--mono);
+}
+.bk .face b.long {
+  font-size: calc(13 * var(--u));
+}
+.bk .face span {
+  font-size: calc(12 * var(--u));
+  opacity: 0.85;
+}
+.bk .face em {
+  margin-top: auto;
+  font: 700 calc(9.5 * var(--u)) / 1.3 var(--mono);
+  font-style: normal;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bk,
+  .bk .spine,
+  .bk .face {
+    transition: none;
+  }
+}

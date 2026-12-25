@@ -1,0 +1,397 @@
+/* builds */
+.tvwrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 36px;
+  margin-top: 44px;
+  align-items: start;
+}
+/* Line the channel notes up with the TV's cabinet, below its antenna. */
+.tvwrap > .info {
+  padding-top: 64px;
+}
+/* A wooden 1970s TV set. */
+.tv {
+  position: relative;
+  margin: 64px 0 30px;
+}
+.tv-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  grid-template-rows: auto auto;
+  gap: 18px 20px;
+  padding: 22px 22px 16px;
+  border-radius: 6px;
+  /* Walnut: a flat base with two layers of uneven grain. */
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 9px,
+      rgba(58, 38, 20, 0.35) 9px 11px,
+      transparent 11px 23px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 5px,
+      rgba(255, 220, 170, 0.08) 5px 6px,
+      transparent 6px 14px
+    ),
+    #7a5530;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 230, 190, 0.25),
+    inset 0 -6px 0 #4a321b,
+    inset 4px 0 0 rgba(255, 230, 190, 0.08),
+    inset -4px 0 0 rgba(0, 0, 0, 0.18),
+    6px 6px 0 #2a1d10;
+  z-index: 1;
+}
+
+/* Rabbit-ear antenna on a little dome. */
+.tv-ears {
+  position: absolute;
+  left: 58%;
+  top: -14px;
+  width: 52px;
+  height: 16px;
+  background: #2e2a26;
+  border-radius: 26px 26px 0 0;
+  box-shadow: inset 0 3px 0 #4a4540;
+}
+.tv-ears::before,
+.tv-ears::after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  left: 24px;
+  width: 4px;
+  height: 64px;
+  background: #b9c0c8;
+  box-shadow: inset -1px 0 0 #6e757c;
+  transform-origin: 50% 100%;
+}
+.tv-ears::before {
+  transform: rotate(-32deg);
+}
+.tv-ears::after {
+  transform: rotate(24deg);
+  height: 56px;
+}
+
+/* Thick dark bezel around the glass. */
+.bezel {
+  padding: 12px;
+  background: #1c1915;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 2px 0 #3a352f,
+    inset 0 -2px 0 #0c0a08,
+    0 0 0 3px #a98a5c;
+}
+.screen {
+  position: relative;
+  overflow: hidden;
+  background: #0b1210;
+  aspect-ratio: 4/3;
+  clip-path: polygon(
+    0px 18px,
+    6px 18px,
+    6px 12px,
+    12px 12px,
+    12px 6px,
+    18px 6px,
+    18px 0px,
+    calc(100% - 18px) 0px,
+    calc(100% - 18px) 6px,
+    calc(100% - 12px) 6px,
+    calc(100% - 12px) 12px,
+    calc(100% - 6px) 12px,
+    calc(100% - 6px) 18px,
+    calc(100% - 0px) 18px,
+    calc(100% - 0px) calc(100% - 18px),
+    calc(100% - 6px) calc(100% - 18px),
+    calc(100% - 6px) calc(100% - 12px),
+    calc(100% - 12px) calc(100% - 12px),
+    calc(100% - 12px) calc(100% - 6px),
+    calc(100% - 18px) calc(100% - 6px),
+    calc(100% - 18px) calc(100% - 0px),
+    18px calc(100% - 0px),
+    18px calc(100% - 6px),
+    12px calc(100% - 6px),
+    12px calc(100% - 12px),
+    6px calc(100% - 12px),
+    6px calc(100% - 18px),
+    0px calc(100% - 18px)
+  );
+}
+.screen canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* Curved glass: scanlines, dark edges and a hard glare band. */
+.screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.2) 0 2px,
+      transparent 2px 4px
+    ),
+    linear-gradient(
+      118deg,
+      transparent 0 16%,
+      rgba(255, 255, 255, 0.07) 16% 24%,
+      transparent 24% 27%,
+      rgba(255, 255, 255, 0.04) 27% 29%,
+      transparent 29%
+    ),
+    radial-gradient(
+      ellipse 75% 70% at 50% 50%,
+      transparent 62%,
+      rgba(0, 0, 0, 0.55) 100%
+    );
+}
+
+/* Side panel: the channel dial over five push buttons. */
+.knobs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  background: #2a2420;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 2px 0 #3e3630,
+    inset 0 -2px 0 #15110e;
+}
+.dial {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: #d9c9a6;
+  box-shadow:
+    inset 0 -4px 0 #a8956c,
+    0 3px 0 #120e0b;
+  font: 700 10px var(--mono);
+  color: #3a2918;
+}
+.dial:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 -4px 0 #a8956c,
+    0 1px 0 #120e0b;
+}
+.dial .tick {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  margin-left: -5px;
+  margin-top: -6px;
+  text-align: center;
+  transform: rotate(var(--at)) translateY(-29px) rotate(calc(-1 * var(--at)));
+}
+.dial .cap {
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  background: #4a3a2a;
+  box-shadow:
+    inset 0 3px 0 #6a5644,
+    0 2px 0 #2a1d10;
+  transform: rotate(var(--turn));
+  transition: transform 0.24s steps(4);
+}
+/* The pointer notch on the knob. */
+.dial .cap::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  width: 4px;
+  height: 12px;
+  margin-left: -2px;
+  background: #f0e2c4;
+}
+.dial:focus-visible,
+.chbtn:focus-visible {
+  outline: 3px solid #f5c518;
+  outline-offset: 3px;
+}
+.keys {
+  display: grid;
+  gap: 7px;
+}
+.chbtn {
+  position: relative;
+  width: 64px;
+  height: 30px;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+  font: 700 14px var(--mono);
+  color: #3a2918;
+  text-align: left;
+  padding-left: 12px;
+  background: #f0e2c4;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -3px 0 #cdb98f,
+    0 4px 0 #120e0b;
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+/* A little lamp on each key; the pressed one glows. */
+.chbtn::after {
+  content: '';
+  position: absolute;
+  top: 11px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #7a6a4a;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+.chbtn[aria-pressed='true'] {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2px 0 #cdb98f,
+    0 1px 0 #120e0b;
+}
+.chbtn[aria-pressed='true']::after {
+  background: #ff5a3c;
+  box-shadow: 0 0 0 2px rgba(255, 90, 60, 0.3);
+}
+
+/* Bottom strip: brand plate, speaker slots and the power lamp. */
+.tv-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.plate {
+  font: 700 12px var(--mono);
+  letter-spacing: 0.12em;
+  color: #2a1d10;
+  background: #c9b48a;
+  padding: 4px 8px;
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 2px 0 #3a2918;
+}
+.grill {
+  flex: 1;
+  height: 22px;
+  background: repeating-linear-gradient(
+    90deg,
+    #2a1d10 0 4px,
+    transparent 4px 9px
+  );
+  border-radius: 2px;
+}
+.power {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #7ce3a6;
+  box-shadow: 0 0 0 3px rgba(124, 227, 166, 0.25);
+}
+
+/* Two splayed tapered legs. */
+.tv-legs {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -28px;
+  height: 30px;
+}
+.tv-legs::before,
+.tv-legs::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 14px;
+  height: 30px;
+  background: #4a321b;
+  clip-path: polygon(0 0, 100% 0, 70% 100%, 30% 100%);
+}
+.tv-legs::before {
+  left: 0;
+  transform: skewX(-14deg);
+}
+.tv-legs::after {
+  right: 0;
+  transform: skewX(14deg);
+}
+.info .ch {
+  font: 600 14px var(--mono);
+  color: var(--muted);
+}
+.info h3 {
+  font-size: 34px;
+  margin: 6px 0 10px;
+  font-family: 'Pixelify Sans';
+}
+.info .stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0;
+}
+.info .stack span {
+  font: 500 13px var(--mono);
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  border-radius: var(--r);
+}
+.ctrl {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+}
+.ctrl .slider {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) 54px;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+.ctrl input {
+  accent-color: var(--acc);
+}
+.note {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.shot {
+  margin: 12px 0;
+  border: 2px solid #0a0f1c;
+  border-radius: var(--r);
+  background: #0a0f1c;
+  box-shadow: 4px 4px 0 #0a0f1c;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.shot figcaption {
+  padding: 4px 8px;
+  font: 600 11px var(--mono);
+  color: #b7c9be;
+}
