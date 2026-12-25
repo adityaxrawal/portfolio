@@ -1,9 +1,24 @@
 import '@testing-library/jest-dom/vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeAll, describe, expect, test } from 'vitest';
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  test,
+  vi,
+} from 'vitest';
 
 import CityPage from './CityPage';
+import { resetIpWarmupForTests } from './sections/contact/contactRateLimit';
 
 /** A canvas context whose methods do nothing, for jsdom. */
 const fakeContext = () =>
@@ -50,6 +65,16 @@ beforeAll(() => {
   HTMLDialogElement.prototype.close = function close(this: HTMLDialogElement) {
     this.removeAttribute('open');
   };
+});
+
+beforeEach(() => {
+  localStorage.clear();
+  sessionStorage.clear();
+  resetIpWarmupForTests();
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 
 describe('8-bit Bengaluru page', () => {
@@ -99,6 +124,153 @@ describe('8-bit Bengaluru page', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Send' }));
     expect(screen.getByText('Tell me your name.')).toBeInTheDocument();
     expect(screen.getByText('That email looks off.')).toBeInTheDocument();
+    expect(
+      screen.getByText('Add a subject (3+ characters).'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('A few more words, please (10+ characters).'),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/email app/i)).not.toBeInTheDocument();
+  });
+
+  test('the contact form rejects invalid name characters before calling fetch', () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValue(
+        new Response(JSON.stringify({ success: true }), { status: 200 }),
+      );
+    render(<CityPage />);
+    fireEvent.change(screen.getByLabelText(/From/i), {
+      target: { value: 'Ada 123' },
+    });
+    fireEvent.change(screen.getByLabelText(/Reply to/i), {
+      target: { value: 'ada@example.com' },
+    });
+    fireEvent.change(screen.getByLabelText(/Subject/i), {
+      target: { value: 'Hello there' },
+    });
+    fireEvent.change(screen.getByLabelText(/Your letter/i), {
+      target: { value: 'This is a valid long enough message.' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+    expect(
+      screen.getByText('Letters, spaces, hyphens, and apostrophes only.'),
+    ).toBeInTheDocument();
+    const contactCalls = fetchSpy.mock.calls.filter(([url]) =>
+      String(url).includes('/contact'),
+    );
+    expect(contactCalls).toHaveLength(0);
+  });
+
+  test('the contact form sends once while pending, starts scooter, and resets on success', async () => {
+    let resolveContact!: (res: Response) => void;
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation((url) => {
+      if (String(url).includes('ipify.org')) {
+        return Promise.reject(new Error('blocked'));
+      }
+      return new Promise<Response>((resolve) => {
+        resolveContact = resolve;
+      });
+    });
+
+    render(<CityPage />);
+    const nameInput = screen.getByLabelText(/From/i) as HTMLInputElement;
+    const emailInput = screen.getByLabelText(/Reply to/i) as HTMLInputElement;
+    const subjectInput = screen.getByLabelText(/Subject/i) as HTMLInputElement;
+    const msgInput = screen.getByLabelText(
+      /Your letter/i,
+    ) as HTMLTextAreaElement;
+
+    fireEvent.change(nameInput, { target: { value: 'Ada Lovelace' } });
+    fireEvent.change(emailInput, { target: { value: 'ada@example.com' } });
+    fireEvent.change(subjectInput, { target: { value: 'Engine idea' } });
+    fireEvent.change(msgInput, {
+      target: { value: 'Would love to collaborate on a project!' },
+    });
+
+    const submitBtn = screen.getByRole('button', { name: 'Send' });
+    fireEvent.click(submitBtn);
+    fireEvent.click(submitBtn);
+
+    const sendingBtn = screen.getByRole('button', { name: 'Sending…' });
+    expect(sendingBtn).toBeDisabled();
+    expect(
+      document.querySelector('.scootlabel')?.getAttribute('data-phase'),
+    ).toBe('sending');
+
+    const contactCalls = fetchSpy.mock.calls.filter(([url]) =>
+      String(url).includes('/contact'),
+    );
+    expect(contactCalls).toHaveLength(1);
+    expect(JSON.parse(String(contactCalls[0][1]?.body))).toEqual({
+      name: 'Ada Lovelace',
+      email: 'ada@example.com',
+      subject: 'Engine idea',
+      message: 'Would love to collaborate on a project!',
+    });
+
+    resolveContact(
+      new Response(JSON.stringify({ success: true, message: 'OK' }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    );
+
+    await waitFor(() => {
+      expect(
+        screen.getByText(
+          'Your letter is delivered. I will get back to you soon.',
+        ),
+      ).toBeInTheDocument();
+    });
+    expect(nameInput.value).toBe('');
+    expect(emailInput.value).toBe('');
+    expect(subjectInput.value).toBe('');
+    expect(msgInput.value).toBe('');
+    expect(screen.getByText(/4 left today/)).toBeInTheDocument();
+  });
+
+  test('the contact form preserves inputs and shows an error banner on failure', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation((url) => {
+      if (String(url).includes('ipify.org')) {
+        return Promise.reject(new Error('blocked'));
+      }
+      return Promise.resolve(
+        new Response(
+          JSON.stringify({ success: false, message: 'Server busy' }),
+          { status: 500, headers: { 'Content-Type': 'application/json' } },
+        ),
+      );
+    });
+
+    render(<CityPage />);
+    const nameInput = screen.getByLabelText(/From/i) as HTMLInputElement;
+    const emailInput = screen.getByLabelText(/Reply to/i) as HTMLInputElement;
+    const subjectInput = screen.getByLabelText(/Subject/i) as HTMLInputElement;
+    const msgInput = screen.getByLabelText(
+      /Your letter/i,
+    ) as HTMLTextAreaElement;
+
+    fireEvent.change(nameInput, { target: { value: 'Ada Lovelace' } });
+    fireEvent.change(emailInput, { target: { value: 'ada@example.com' } });
+    fireEvent.change(subjectInput, { target: { value: 'Engine idea' } });
+    fireEvent.change(msgInput, {
+      target: { value: 'Would love to collaborate on a project!' },
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+
+    await waitFor(() => {
+      expect(screen.getByText('Server busy')).toBeInTheDocument();
+    });
+    expect(nameInput.value).toBe('Ada Lovelace');
+    expect(subjectInput.value).toBe('Engine idea');
+    expect(msgInput.value).toBe('Would love to collaborate on a project!');
+    expect(screen.getByRole('button', { name: 'Send' })).toBeEnabled();
+    expect(
+      document.querySelector('.scootlabel')?.getAttribute('data-phase'),
+    ).toBe('error');
+    expect(screen.queryByText(/left today/)).not.toBeInTheDocument();
   });
 
   test('the robot is the default buddy and the footer switch swaps it', async () => {
