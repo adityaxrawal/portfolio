@@ -17,8 +17,12 @@
   gap: 18px;
   margin-bottom: 10px;
 }
-.letter .fields .err {
+.letter .fields .err,
+.letter .subject .err {
   min-height: 1.2em;
+}
+.letter .subject {
+  margin-bottom: 6px;
 }
 form {
   display: grid;
@@ -191,6 +195,38 @@ form textarea {
 .letter .formrow small {
   color: #6b5a44;
 }
+.letter input[readonly],
+.letter textarea[readonly] {
+  opacity: 0.72;
+  cursor: wait;
+}
+.letter .btn:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--bc) 45%, #000);
+}
+.letter .formalert {
+  margin-top: 4px;
+  padding: 10px 12px;
+  border-radius: var(--r);
+  border-left: 4px solid #b3261e;
+  background: rgba(179, 38, 30, 0.08);
+  color: #5c1915;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.letter .formalert.success {
+  border-left-color: #1f6f43;
+  background: rgba(31, 111, 67, 0.1);
+  color: #16442b;
+}
+.letter .formalert.warning {
+  border-left-color: #9a6b18;
+  background: rgba(197, 138, 25, 0.14);
+  color: #4f3609;
+}
 .err {
   color: #ffb4a8;
   font-size: 14px;
@@ -346,6 +382,12 @@ form textarea {
 .scootlabel[data-phase='leave'] .dot {
   background: #6fd08c;
   box-shadow: 0 0 0 2px rgba(111, 208, 140, 0.25);
+  animation: none;
+}
+.scootlabel[data-phase='error'] .dot,
+.scootlabel[data-phase='limited'] .dot {
+  background: #e8465a;
+  box-shadow: 0 0 0 2px rgba(232, 70, 90, 0.28);
   animation: none;
 }
 @keyframes scootblink {

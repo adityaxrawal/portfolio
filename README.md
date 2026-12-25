@@ -64,7 +64,7 @@ On the bookshelf: *CFA Level I Curriculum*, *Introduction to Linear Algebra* (St
 - The work history as a commute between offices, and a TV with five project channels, real ledger bars, CFA Level I formulas and a live Monte Carlo in the browser.
 - A command menu (`Cmd+K` or `Ctrl+K`) to jump between sections, run a day in the city, brew a moka pot, pull a book, swap the cursor buddy, toggle sound or copy the email address.
 - A robot or palm squirrel cursor buddy on desktop pointer devices, saved in `localStorage`.
-- A contact post box that opens the visitor's email app; nothing is sent from the page.
+- A contact post box that sends messages directly through the portfolio backend API.
 - Respects `prefers-reduced-motion`, follows light and dark themes, supports keyboard navigation, and installs as a PWA.
 
 Built with React 19, Vite 8 and TypeScript 6. Tests use Vitest and Testing Library on jsdom. Linting, formatting and git hooks use ESLint (`no-secrets`, `jsx-a11y`, `import/order`), Prettier, Husky and `lint-staged`. Hosted on Vercel with `@vercel/analytics`.

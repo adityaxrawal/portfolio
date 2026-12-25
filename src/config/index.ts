@@ -1,3 +1,5 @@
+export { CONTACT_API_URL } from './env';
+
 /** Public profile links shown on the page. */
 export const links = {
   linkedInLink: 'https://www.linkedin.com/in/adityaxrawal',
