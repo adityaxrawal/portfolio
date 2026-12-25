@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.backend.portfolio.dto.ContactRequest;
+import com.backend.portfolio.interceptor.RateLimitInterceptor;
 import com.backend.portfolio.service.EmailService;
 import com.backend.portfolio.service.InputSanitizerService;
 
@@ -111,17 +112,7 @@ public class ContactController {
     }
 
     private String getClientIP(HttpServletRequest request) {
-        String ip = request.getHeader("X-Forwarded-For");
-        if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
-            ip = request.getHeader("X-Real-IP");
-        }
-        if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
-            ip = request.getRemoteAddr();
-        }
-        if (ip != null && ip.contains(",")) {
-            ip = ip.split(",")[0].trim();
-        }
-        return ip;
+        return RateLimitInterceptor.resolveClientIP(request);
     }
 
 
