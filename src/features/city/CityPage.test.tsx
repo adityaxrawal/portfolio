@@ -165,7 +165,9 @@ describe('8-bit Bengaluru page', () => {
   test('the contact form sends once while pending, starts scooter, and resets on success', async () => {
     let resolveContact!: (res: Response) => void;
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation((url) => {
-      if (String(url).includes('ipify.org')) {
+      if (
+        new URL(String(url), 'http://localhost').hostname === 'api.ipify.org'
+      ) {
         return Promise.reject(new Error('blocked'));
       }
       return new Promise<Response>((resolve) => {
@@ -232,7 +234,9 @@ describe('8-bit Bengaluru page', () => {
 
   test('the contact form preserves inputs and shows an error banner on failure', async () => {
     vi.spyOn(globalThis, 'fetch').mockImplementation((url) => {
-      if (String(url).includes('ipify.org')) {
+      if (
+        new URL(String(url), 'http://localhost').hostname === 'api.ipify.org'
+      ) {
         return Promise.reject(new Error('blocked'));
       }
       return Promise.resolve(
