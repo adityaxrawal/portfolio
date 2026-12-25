@@ -1,0 +1,42 @@
+/* skills */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+.skillgroup h3 {
+  margin: 0 0 10px;
+  font: 700 16px 'Pixelify Sans';
+  color: var(--accText);
+}
+.skillgroup ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.skillgroup li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 2px solid var(--line);
+  border-radius: var(--r);
+  background: var(--card);
+  box-shadow: 0 3px 0 var(--line);
+  font-size: 15px;
+}
+.skillicon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.skillicon.lambda {
+  display: inline-grid;
+  place-items: center;
+  font: 700 17px/1 var(--mono);
+  color: #ff9900;
+}

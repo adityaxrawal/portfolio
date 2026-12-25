@@ -1,0 +1,160 @@
+/* commute */
+.commute {
+  height: 520vh;
+  position: relative;
+  background: #16101f;
+}
+.stage {
+  position: sticky;
+  top: 48px;
+  height: calc(100vh - 48px);
+  /* Phones: the height left once the browser bars show, so the street is never hidden under them. */
+  height: calc(100svh - 48px);
+  overflow: hidden;
+}
+.stage canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.stage h2 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22px;
+  color: #fff;
+  text-align: center;
+  font-size: clamp(28px, 3.4vw, 42px);
+  pointer-events: none;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+.job {
+  position: absolute;
+  left: 50%;
+  top: 86px;
+  transform: translateX(-50%);
+  width: min(580px, calc(100% - 32px));
+  background: #fff8e6;
+  color: #22113a;
+  border: 3px solid #22113a;
+  border-radius: var(--r);
+  box-shadow: 6px 6px 0 #22113a;
+  padding: 18px 22px;
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.job.hide {
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  pointer-events: none;
+}
+.job h3 {
+  font-size: 26px;
+}
+.job .meta {
+  font: 500 14px var(--mono);
+  color: #5b4d6e;
+  margin: 4px 0 10px;
+}
+.job .lede {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.job ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.job .more {
+  display: none;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #22113a;
+  font: 600 13px var(--mono);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.job .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.job .chips span {
+  font: 500 13px var(--mono);
+  background: color-mix(in srgb, var(--acc2) 30%, #fff);
+  padding: 3px 10px;
+  border-radius: var(--r);
+}
+.job .stops {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 4px;
+  position: relative;
+}
+.job .stops::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 6px;
+  height: 3px;
+  background: #22113a;
+}
+.job .stops div {
+  position: relative;
+  padding-top: 20px;
+  font: 600 13px/1.35 var(--sans);
+}
+.job .stops div::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: var(--r);
+  background: var(--sc);
+  border: 3px solid #22113a;
+}
+.job .stops small {
+  display: block;
+  font: 500 12px var(--mono);
+  color: #5b4d6e;
+}
+.job .row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.dots {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+.dots i {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--r);
+  background: rgba(255, 255, 255, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  transition:
+    background 0.3s,
+    transform 0.3s;
+}
+.dots i.on {
+  background: var(--auto);
+  transform: scale(1.25);
+}

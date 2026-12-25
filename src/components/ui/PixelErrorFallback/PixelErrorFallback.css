@@ -1,0 +1,39 @@
+.px-error {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  background: #060b18;
+  color: #eaf0fa;
+  font-family: var(--sans);
+}
+.px-error__label {
+  margin: 0;
+  font: 600 14px var(--mono);
+  color: #f5c518;
+}
+.px-error__title {
+  margin: 0;
+  font:
+    700 clamp(28px, 4vw, 44px) / 1.1 'Pixelify Sans',
+    system-ui,
+    sans-serif;
+}
+.px-error__button {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--r);
+  background: #1e5db0;
+  color: #fff;
+  font: 700 16px var(--sans);
+  cursor: pointer;
+  box-shadow: 0 5px 0 #0d2c58;
+}
+.px-error__button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #0d2c58;
+}

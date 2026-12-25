@@ -1,0 +1,189 @@
+/* 8-bit Bengaluru: page styles, Monsoon blue. Canvas colours live in engine/theme.ts. */
+
+:root {
+  color-scheme: light dark;
+  --auto: #f5c518;
+  --bg: light-dark(var(--bgL), var(--bgD));
+  --ink: light-dark(var(--inkL), var(--inkD));
+  --muted: light-dark(var(--mutedL), var(--mutedD));
+  --line: light-dark(var(--lineL), var(--lineD));
+  --card: light-dark(#ffffff, var(--cardD));
+  --accText: light-dark(var(--acc), var(--acc2));
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+:root {
+  --acc: #1e5db0;
+  --acc2: #8dbbf2;
+  --deep: #0d1c38;
+  --deepInk: #eaf0fa;
+  --deepSub: #c2d0e8;
+  --bgL: #f3f6fb;
+  --bgD: #0a1120;
+  --inkL: #111d33;
+  --inkD: #e8eef8;
+  --mutedL: #4a5a74;
+  --mutedD: #aebbd2;
+  --lineL: #d8e1ef;
+  --lineD: #1e2a40;
+  --cardD: #111b2e;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-padding-top: 56px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 var(--sans);
+  overflow-x: clip;
+  transition:
+    background-color 0.4s,
+    color 0.4s;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2 {
+  font-family: 'Pixelify Sans', system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.08;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+h2 {
+  font-size: clamp(34px, 4.6vw, 54px);
+}
+h3 {
+  font-family: var(--sans);
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--auto);
+  outline-offset: 3px;
+}
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.pix {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  display: block;
+}
+/* realistic pressable buttons */
+.btn {
+  --bc: var(--ink);
+  --fc: var(--bg);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--r);
+  border: 2px solid color-mix(in srgb, var(--bc) 55%, #000);
+  background: var(--bc);
+  color: var(--fc);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--bc) 45%, #000);
+  transition:
+    transform 0.06s,
+    box-shadow 0.06s;
+}
+.btn:hover {
+  background: color-mix(in srgb, var(--bc) 90%, #fff);
+}
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--bc) 45%, #000);
+}
+.btn.acc {
+  --bc: var(--acc);
+  --fc: #fff;
+}
+.btn.gold {
+  --bc: #f5c518;
+  --fc: #22113a;
+}
+.btn.ghost {
+  --bc: var(--card);
+  --fc: var(--ink);
+  outline: 2px solid var(--line);
+  outline-offset: -2px;
+}
+.btn.sm {
+  min-height: 42px;
+  padding: 0 16px;
+  font-size: 15px;
+  border-radius: var(--r);
+}
+.tool {
+  min-height: 26px;
+  min-width: 30px;
+  padding: 0 10px;
+  border-radius: var(--r);
+  border: 0;
+  background: rgba(6, 11, 24, 0.6);
+  cursor: pointer;
+  font: 500 12px var(--mono);
+  color: #fff;
+}
+.tool:hover {
+  background: rgba(6, 11, 24, 0.8);
+}
+/* logo, used over the city and in the pinned route bar */
+.logo {
+  font: 700 17px 'Pixelify Sans';
+  text-decoration: none;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: #fff;
+}
+.logo b {
+  background: var(--acc);
+  color: #fff;
+  padding: 1px 8px;
+  border-radius: var(--r);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--acc) 55%, #000);
+}
+
+/* bands */
+.band {
+  padding: 96px 0;
+}
+.band.deep {
+  background: var(--deep);
+  color: var(--deepInk);
+}
+.band.deep .sub {
+  color: var(--deepSub);
+}
+.sub {
+  color: var(--muted);
+  font-size: 19px;
+  max-width: 660px;
+  margin: 16px 0 0;
+}

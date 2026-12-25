@@ -1,0 +1,78 @@
+/* hero */
+.hero {
+  padding: 64px 0 72px;
+}
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+.hero h1 {
+  font-size: clamp(44px, 6.4vw, 84px);
+  margin: 0;
+}
+.hero .role {
+  margin: 10px 0 0;
+  font: 600 clamp(20px, 2.2vw, 28px) var(--sans);
+  color: var(--acc2);
+}
+.hero p.lede {
+  font-size: 19px;
+  max-width: 620px;
+  color: var(--muted);
+  margin: 20px 0 0;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 30px;
+}
+.photo {
+  justify-self: center;
+  position: relative;
+  width: min(300px, 100%);
+  background: #fff;
+  padding: 12px 12px 16px;
+  border-radius: var(--r);
+  transform: rotate(2.5deg);
+  box-shadow: 6px 6px 0 #0a0f1c;
+  cursor: crosshair;
+  transition: transform 0.3s;
+}
+.photo:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+.photo::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 90px;
+  height: 26px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: color-mix(in srgb, var(--acc2) 55%, rgba(255, 255, 255, 0.4));
+  opacity: 0.85;
+}
+.photo-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: crosshair;
+}
+.photo canvas {
+  width: 100%;
+  aspect-ratio: 4/5;
+  background: #eef3fb;
+  image-rendering: pixelated;
+}
+.photo figcaption {
+  display: flex;
+  justify-content: flex-end;
+  font: 600 13px var(--mono);
+  color: #2b2233;
+  margin-top: 10px;
+}

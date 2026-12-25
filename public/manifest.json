@@ -1,63 +1,34 @@
 {
-  "short_name": "Aditya Portfolio",
-  "name": "Aditya Rawal - Full Stack Developer Portfolio",
-  "description": "Portfolio showcasing full stack development skills with React.js, Node.js, and AWS",
-  "lang": "en-US",
+  "short_name": "Aditya Rawal",
+  "name": "Aditya Rawal, Product Engineer II in Bengaluru",
+  "description": "Portfolio of Aditya Rawal: analytics products at MathCo, trading research and side projects, as a pixel Bengaluru.",
+  "lang": "en",
   "icons": [
     {
-      "src": "dark_sunglasses.png",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "src": "/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
     },
     {
-      "src": "dark_sunglasses.png",
-      "type": "image/png",
+      "src": "/icon-192.png",
       "sizes": "192x192",
-      "purpose": "any maskable"
+      "type": "image/png"
     },
     {
-      "src": "dark_sunglasses.png",
-      "type": "image/png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
-      "purpose": "any maskable"
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "theme_color": "#667eea",
-  "background_color": "#ffffff",
-  "categories": ["portfolio", "developer", "technology"],
-  "screenshots": [
-    {
-      "src": "screenshot-wide.png",
-      "sizes": "1280x720",
-      "type": "image/png",
-      "form_factor": "wide"
-    },
-    {
-      "src": "screenshot-narrow.png",
-      "sizes": "720x1280",
-      "type": "image/png",
-      "form_factor": "narrow"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "View Projects",
-      "short_name": "Projects",
-      "description": "View my latest projects",
-      "url": "/#projects",
-      "icons": [{ "src": "dark_sunglasses.png", "sizes": "96x96" }]
-    },
-    {
-      "name": "Contact Me",
-      "short_name": "Contact",
-      "description": "Get in touch",
-      "url": "/#contact",
-      "icons": [{ "src": "dark_sunglasses.png", "sizes": "96x96" }]
-    }
-  ]
+  "theme_color": "#0d1c38",
+  "background_color": "#060b18"
 }
