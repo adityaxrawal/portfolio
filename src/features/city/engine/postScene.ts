@@ -66,7 +66,8 @@ const BOX_PAL = {
   g: '#6A6478',
 };
 
-export type PostPhase = 'idle' | 'ride' | 'drop' | 'leave';
+export type PostPhase = 'idle' | 'ride' | 'wait' | 'drop' | 'leave' | 'return';
+export type DeliveryState = 'idle' | 'sending' | 'success' | 'error';
 
 export function createPostScene() {
   let W = 0;
@@ -75,6 +76,7 @@ export function createPostScene() {
   let skyline: Far[] = [];
   let tree: Tree | null = null;
   let phase: PostPhase = 'idle';
+  let deliveryState: DeliveryState = 'idle';
   let sx = -24;
   let t = 0;
   let last = 0;
@@ -193,7 +195,11 @@ export function createPostScene() {
     return true;
   };
 
-  /** The scooter rides in, drops the letter, and rides off; true on the drop. */
+  /**
+   * The scooter rides in, waits for the API outcome, then either drops the
+   * letter and rides off (success) or rides back without dropping (error).
+   * Returns true on the exact frame the letter drops in the slot.
+   */
   const delivery = (
     c: Ctx,
     now: number,
@@ -207,22 +213,53 @@ export function createPostScene() {
     if (phase === 'ride') {
       sx = reduced ? stop : Math.min(stop, sx + 1.6 * k);
       if (sx >= stop) {
+        if (deliveryState === 'success') {
+          phase = 'drop';
+          t = 0;
+        } else if (deliveryState === 'error') {
+          phase = 'return';
+          t = 0;
+        } else {
+          phase = 'wait';
+          t = 0;
+        }
+      }
+    } else if (phase === 'wait') {
+      if (deliveryState === 'success') {
         phase = 'drop';
+        t = 0;
+      } else if (deliveryState === 'error') {
+        phase = 'return';
         t = 0;
       }
     } else if (phase === 'drop') {
       dropped = dropLetter(c, k, reduced, g, bx);
+    } else if (phase === 'return') {
+      sx -= (reduced ? W : 2.1) * k;
+      if (sx < -scoot.width - 6) {
+        phase = 'idle';
+        deliveryState = 'idle';
+        sx = -24;
+      }
     } else {
       sx += (reduced ? W : 1.9) * k;
       if (sx > W + 4) {
         phase = 'idle';
+        deliveryState = 'idle';
         sx = -24;
       }
     }
     const mv = reduced ? 0 : 1;
-    const by = mv && phase !== 'drop' && Math.floor(now / 90) % 2 ? 1 : 0;
+    const riding = phase === 'ride' || phase === 'leave' || phase === 'return';
+    const waitingIdle = phase === 'wait' && Math.floor(now / 260) % 2;
+    const by =
+      mv && ((riding && Math.floor(now / 90) % 2) || waitingIdle) ? 1 : 0;
     // the scooter rides in front of the box as it leaves
     c.drawImage(scoot, Math.round(sx), g - scoot.height + 2 - by);
+    // Keep the envelope visible on the carrier while waiting or returning.
+    if (phase === 'ride' || phase === 'wait' || phase === 'return') {
+      drawEnvelope(c, Math.round(sx) + 10, g - scoot.height - 2 - by);
+    }
     return dropped;
   };
 
@@ -243,10 +280,50 @@ export function createPostScene() {
     return delivery(c, now, k, reduced, g, bx);
   };
 
-  const send = () => {
+  const start = () => {
+    deliveryState = 'sending';
     phase = 'ride';
     sx = -24;
     t = 0;
   };
-  return { build, draw, send, phase: () => phase };
+
+  const succeed = () => {
+    deliveryState = 'success';
+    if (phase === 'idle' || phase === 'wait') {
+      phase = 'drop';
+      t = 0;
+    }
+  };
+
+  const fail = () => {
+    deliveryState = 'error';
+    if (phase === 'wait' || phase === 'ride') {
+      phase = 'return';
+      t = 0;
+    } else if (phase !== 'idle') {
+      phase = 'idle';
+      deliveryState = 'idle';
+      sx = -24;
+    }
+  };
+
+  const reset = () => {
+    deliveryState = 'idle';
+    if (phase !== 'leave' && phase !== 'drop') {
+      phase = 'idle';
+      sx = -24;
+      t = 0;
+    }
+  };
+
+  return {
+    build,
+    draw,
+    start,
+    succeed,
+    fail,
+    reset,
+    phase: () => phase,
+    deliveryState: () => deliveryState,
+  };
 }
