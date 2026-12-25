@@ -22,9 +22,8 @@ public class SecurityHeadersInterceptor implements HandlerInterceptor {
         // Enable XSS protection in older browsers
         response.setHeader("X-XSS-Protection", "1; mode=block");
         
-        // Enforce HTTPS (if using HTTPS in production)
-        // Uncomment in production with HTTPS
-        // response.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+        // Enforce HTTPS in production (Cloud Run terminates TLS)
+        response.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
         
         // Content Security Policy - adjust as needed for your application
         response.setHeader("Content-Security-Policy", 
