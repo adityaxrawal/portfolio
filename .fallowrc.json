@@ -1,0 +1,13 @@
+{
+  "entry": [
+    "public/sw.js"
+  ],
+  "health": {
+    "maxCyclomatic": 30,
+    "maxCognitive": 40,
+    "maxCrap": 500
+  },
+  "rules": {
+    "unused-files": "off"
+  }
+}

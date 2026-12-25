@@ -1,0 +1,4 @@
+public/sw.js
+dist/
+coverage/
+node_modules/
