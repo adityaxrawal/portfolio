@@ -1,0 +1,162 @@
+/* The section menu, drawn as Namma Metro's Purple Line. */
+.route {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 48px;
+  background: var(--deep);
+  border-top: 1px solid #1a2c52;
+}
+/* A dotted yellow edge, like a metro platform, under the band. */
+.route::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(201, 162, 39, 0.7) 0 6px,
+    transparent 6px 12px
+  );
+}
+.route[data-stuck='true']::after {
+  background: #1a2c52;
+}
+.route-in {
+  position: relative;
+  height: 100%;
+}
+/* The logo shows in the left margin once the band is pinned. */
+.route-logo {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s;
+}
+.route[data-stuck='true'] .route-logo {
+  opacity: 1;
+  visibility: visible;
+}
+.line {
+  --purple: #8a47ab;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 130px;
+  max-width: 1100px;
+  list-style: none;
+}
+/* The track runs from the first station to the last, with end caps. */
+.line::before {
+  content: '';
+  position: absolute;
+  top: 13px;
+  left: calc(130px + (100% - 260px) / var(--n) / 2);
+  right: calc(130px + (100% - 260px) / var(--n) / 2);
+  height: 4px;
+  background: var(--purple);
+  box-shadow:
+    -3px 0 0 var(--purple),
+    3px 0 0 var(--purple);
+}
+.line a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding-top: 11px;
+  text-decoration: none;
+  font:
+    600 13px 'Pixelify Sans',
+    monospace;
+  letter-spacing: 0.02em;
+  color: #aebbd2;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+/* A station: a white stop with a purple ring, like the route maps in the coaches. */
+.line a::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--purple);
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+.line a:hover,
+.line a:focus-visible {
+  color: #fff;
+}
+.line a[aria-current='true'] {
+  color: #ffc53d;
+}
+.line a[aria-current='true']::before {
+  background: #ffc53d;
+  box-shadow:
+    0 0 0 2px var(--purple),
+    0 0 0 4px rgba(255, 197, 61, 0.35);
+}
+/* A small metro that rides along the track to the current station. */
+.train {
+  position: absolute;
+  top: 5px;
+  left: calc(130px + (100% - 260px) * (var(--cur) + 0.5) / var(--n) - 12px);
+  width: 24px;
+  height: 8px;
+  transition: left 0.7s cubic-bezier(0.5, 0, 0.3, 1);
+  pointer-events: none;
+}
+.train svg {
+  display: block;
+  width: 24px;
+  height: 8px;
+}
+@media (max-width: 900px) {
+  .route-logo {
+    display: none;
+  }
+  .line {
+    padding: 0 12px;
+  }
+  .line::before {
+    left: calc(12px + (100% - 24px) / var(--n) / 2);
+    right: calc(12px + (100% - 24px) / var(--n) / 2);
+  }
+  .train {
+    left: calc(12px + (100% - 24px) * (var(--cur) + 0.5) / var(--n) - 12px);
+  }
+}
+/* Phones: all six stations fit across the screen, with smaller names. */
+@media (max-width: 560px) {
+  .line {
+    padding: 0 4px;
+  }
+  .line::before {
+    left: calc(4px + (100% - 8px) / var(--n) / 2);
+    right: calc(4px + (100% - 8px) / var(--n) / 2);
+  }
+  .train {
+    left: calc(4px + (100% - 8px) * (var(--cur) + 0.5) / var(--n) - 12px);
+  }
+  .line a {
+    font-size: clamp(9px, 2.7vw, 12px);
+    letter-spacing: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .train {
+    transition: none;
+  }
+}

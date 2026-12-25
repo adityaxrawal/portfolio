@@ -1,0 +1,113 @@
+#buddy {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  cursor: pointer;
+  will-change: transform;
+}
+.bubble {
+  position: fixed;
+  z-index: 61;
+  background: #fff8e6;
+  color: #22113a;
+  border: 2px solid #22113a;
+  border-radius: var(--r);
+  padding: 5px 11px;
+  font: 700 14px var(--sans);
+  pointer-events: none;
+  white-space: nowrap;
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+  box-shadow: 3px 3px 0 #22113a;
+}
+.zz {
+  position: fixed;
+  z-index: 61;
+  font: 700 18px 'Pixelify Sans';
+  color: var(--acc2);
+  pointer-events: none;
+  animation: zz 2.2s ease-out forwards;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+@keyframes zz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(18px, -38px) scale(1.2);
+  }
+}
+dialog {
+  border: 3px solid var(--ink);
+  border-radius: var(--r);
+  padding: 0;
+  width: min(520px, calc(100% - 32px));
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 8px 8px 0 var(--acc);
+}
+dialog::backdrop {
+  background: rgba(18, 11, 28, 0.5);
+}
+dialog input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 18px;
+  font: 16px var(--mono);
+  background: transparent;
+  color: var(--ink);
+  outline: none;
+}
+dialog ul {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  max-height: 340px;
+  overflow: auto;
+}
+dialog li button {
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  border: 0;
+  border-radius: var(--r);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  min-height: 44px;
+}
+dialog li button:hover,
+dialog li button.sel {
+  background: color-mix(in srgb, var(--acc) 16%, transparent);
+}
+dialog li kbd {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 70;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 11px 18px;
+  border-radius: var(--r);
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.toast.show {
+  opacity: 1;
+}

@@ -1,0 +1,65 @@
+.px-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  background: #060b18;
+  color: #eaf0fa;
+  transition: opacity 0.6s ease;
+}
+.px-loader--out {
+  opacity: 0;
+  pointer-events: none;
+}
+.px-loader__train {
+  width: min(364px, 80vw);
+  aspect-ratio: 182 / 22;
+  image-rendering: pixelated;
+  margin-bottom: 8px;
+  animation: px-ride 1.6s steps(16) infinite;
+}
+.px-loader__label {
+  margin: 0;
+  font:
+    700 26px 'Pixelify Sans',
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.04em;
+}
+.px-loader__bar {
+  width: 180px;
+  height: 8px;
+  background: #1e2a40;
+}
+.px-loader__bar span {
+  display: block;
+  height: 100%;
+  width: 40%;
+  background: #f5c518;
+  animation: px-bar 1.2s steps(8) infinite;
+}
+@keyframes px-ride {
+  from {
+    transform: translateX(-40px);
+  }
+  to {
+    transform: translateX(40px);
+  }
+}
+@keyframes px-bar {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .px-loader__train,
+  .px-loader__bar span {
+    animation: none;
+  }
+}

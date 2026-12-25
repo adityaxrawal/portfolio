@@ -1,0 +1,117 @@
+footer {
+  background: #0b0710;
+  color: #d9cfe6;
+  padding: 0;
+}
+.footbox {
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+.footbox canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* buddy + overlays */
+.buddyctl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* The buddy switch sits in the night sky, top right of the footer scene. */
+.footbox .buddyctl {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  z-index: 1;
+  padding: 6px 10px;
+  border-radius: var(--r);
+  background: rgba(6, 11, 24, 0.7);
+  font: 500 13px var(--mono);
+  color: #dce8fb;
+}
+.bsw-side {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  min-width: 40px;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.4;
+  filter: grayscale(0.7);
+  transition:
+    opacity 0.2s,
+    filter 0.2s,
+    transform 0.15s;
+}
+.bsw-side[aria-pressed='true'] {
+  opacity: 1;
+  filter: none;
+  transform: translateY(-2px);
+}
+.bsw-side:hover {
+  opacity: 0.85;
+}
+.bsw-side:focus-visible {
+  outline: 2px solid var(--acc2);
+  outline-offset: 2px;
+}
+/* the squirrel faces the switch */
+.bsw-side.flip canvas {
+  transform: scaleX(-1);
+}
+/* A chunky pixel toggle: knob on the left is the robot, right is the squirrel. */
+.bsw {
+  position: relative;
+  width: 56px;
+  height: 30px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: var(--r);
+  background: var(--deep);
+  box-shadow:
+    0 3px 0 #000,
+    inset 0 0 0 2px var(--acc);
+  cursor: pointer;
+  transition: transform 0.08s;
+}
+.bsw:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #000,
+    inset 0 0 0 2px var(--acc);
+}
+.bsw-knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 18px;
+  height: 18px;
+  background: var(--acc2);
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.25);
+  transition: transform 0.18s steps(4);
+}
+.bsw[data-on='true'] {
+  background: var(--acc);
+}
+.bsw[data-on='true'] .bsw-knob {
+  transform: translateX(26px);
+  background: #fff;
+}
+.bsw:focus-visible {
+  outline: 3px solid var(--acc2);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bsw-knob,
+  .bsw-side {
+    transition: none;
+  }
+  .bsw-side[aria-pressed='true'] {
+    transform: none;
+  }
+}
