@@ -1,0 +1,88 @@
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+
+/** The page's sections, drawn as stations on the Purple Line. */
+const STATIONS = [
+  ['desk', 'About'],
+  ['commute', 'Work'],
+  ['builds', 'Projects'],
+  ['after', 'Research'],
+  ['skills', 'Skills'],
+  ['contact', 'Contact'],
+] as const;
+
+export default function RouteNav() {
+  const ref = useRef<HTMLElement>(null);
+  const [cur, setCur] = useState(-1);
+  const [stuck, setStuck] = useState(false);
+
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      // A section counts as current once its top passes a third of the way down.
+      const line = window.innerHeight * 0.34;
+      let c = -1;
+      STATIONS.forEach(([id], i) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) c = i;
+      });
+      setCur(c);
+      setStuck((ref.current?.getBoundingClientRect().top ?? 1) <= 0);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
+  return (
+    <nav ref={ref} className="route" data-stuck={stuck} aria-label="Sections">
+      <div className="wrap route-in">
+        <a
+          className="logo route-logo"
+          href="#top"
+          tabIndex={stuck ? 0 : -1}
+          aria-hidden={!stuck}
+        >
+          <b>AR</b> aditya
+        </a>
+        <ol
+          className="line"
+          style={
+            {
+              '--n': STATIONS.length,
+              '--cur': Math.max(cur, 0),
+            } as CSSProperties
+          }
+        >
+          {STATIONS.map(([id, label], i) => (
+            <li key={id}>
+              <a href={`#${id}`} aria-current={i === cur ? 'true' : undefined}>
+                {label}
+              </a>
+            </li>
+          ))}
+          <li className="train" aria-hidden="true">
+            <svg viewBox="0 0 24 8" shapeRendering="crispEdges">
+              <rect x="0" y="0" width="22" height="7" fill="#E9E6EF" />
+              <rect x="22" y="2" width="2" height="5" fill="#E9E6EF" />
+              <rect x="0" y="4" width="24" height="2" fill="#7E3C9C" />
+              <rect x="2" y="1" width="3" height="2" fill="#334259" />
+              <rect x="7" y="1" width="3" height="2" fill="#334259" />
+              <rect x="12" y="1" width="3" height="2" fill="#334259" />
+              <rect x="17" y="1" width="3" height="2" fill="#334259" />
+              <rect x="22" y="2" width="1" height="2" fill="#334259" />
+            </svg>
+          </li>
+        </ol>
+      </div>
+    </nav>
+  );
+}
