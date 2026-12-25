@@ -1,0 +1,1155 @@
+{
+  "config": {
+    "configFile": "/Users/adityarawal/A-B/Projects/Codes/Aditya-Portfolio/Portfolio-FE/playwright.config.ts",
+    "rootDir": "/Users/adityarawal/A-B/Projects/Codes/Aditya-Portfolio/Portfolio-FE/test",
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 6
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/adityarawal/A-B/Projects/Codes/Aditya-Portfolio/Portfolio-FE/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/adityarawal/A-B/Projects/Codes/Aditya-Portfolio/Portfolio-FE/test",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/Users/adityarawal/A-B/Projects/Codes/Aditya-Portfolio/Portfolio-FE/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/adityarawal/A-B/Projects/Codes/Aditya-Portfolio/Portfolio-FE/test",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/Users/adityarawal/A-B/Projects/Codes/Aditya-Portfolio/Portfolio-FE/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/adityarawal/A-B/Projects/Codes/Aditya-Portfolio/Portfolio-FE/test",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/Users/adityarawal/A-B/Projects/Codes/Aditya-Portfolio/Portfolio-FE/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "mobile-chrome",
+        "name": "mobile-chrome",
+        "testDir": "/Users/adityarawal/A-B/Projects/Codes/Aditya-Portfolio/Portfolio-FE/test",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "/Users/adityarawal/A-B/Projects/Codes/Aditya-Portfolio/Portfolio-FE/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "mobile-safari",
+        "name": "mobile-safari",
+        "testDir": "/Users/adityarawal/A-B/Projects/Codes/Aditya-Portfolio/Portfolio-FE/test",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ],
+      [
+        "list",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.60.0",
+    "workers": 6,
+    "webServer": {
+      "command": "npm run dev",
+      "url": "http://localhost:3000",
+      "reuseExistingServer": true,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "responsive/responsive-regression.spec.ts",
+      "file": "responsive/responsive-regression.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Responsive Layout & No-Overflow Regression Tests",
+          "file": "responsive/responsive-regression.spec.ts",
+          "line": 33,
+          "column": 6,
+          "specs": [],
+          "suites": [
+            {
+              "title": "Mobile-Folded-280 (280x653)",
+              "file": "responsive/responsive-regression.spec.ts",
+              "line": 35,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "should have zero horizontal overflow across entire document",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 5972,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:36.223Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-f52cf25203b03f1a4456",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 40,
+                  "column": 11
+                },
+                {
+                  "title": "all section frames should contain elements without protruding past right viewport edge",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 11120,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:36.226Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-a69f0449921dbd573b8c",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 64,
+                  "column": 11
+                },
+                {
+                  "title": "critical elements should be visible and properly rendered",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 7065,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:36.214Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-f755a613825fbc9f4d78",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 122,
+                  "column": 11
+                }
+              ]
+            },
+            {
+              "title": "Mobile-Compact-320 (320x568)",
+              "file": "responsive/responsive-regression.spec.ts",
+              "line": 35,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "should have zero horizontal overflow across entire document",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 3,
+                          "parallelIndex": 3,
+                          "status": "passed",
+                          "duration": 5934,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:36.210Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-b72ffa68c6701f337b04",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 40,
+                  "column": 11
+                },
+                {
+                  "title": "all section frames should contain elements without protruding past right viewport edge",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 4,
+                          "parallelIndex": 4,
+                          "status": "passed",
+                          "duration": 10805,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:36.223Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-0175d840c52c47c4536f",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 64,
+                  "column": 11
+                },
+                {
+                  "title": "critical elements should be visible and properly rendered",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 5,
+                          "parallelIndex": 5,
+                          "status": "passed",
+                          "duration": 6925,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:36.224Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-ca4008d3231749093edc",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 122,
+                  "column": 11
+                }
+              ]
+            },
+            {
+              "title": "Mobile-Standard-390 (390x844)",
+              "file": "responsive/responsive-regression.spec.ts",
+              "line": 35,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "should have zero horizontal overflow across entire document",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 3,
+                          "parallelIndex": 3,
+                          "status": "passed",
+                          "duration": 5734,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:42.358Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-1af8fd8ef00401f36b71",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 40,
+                  "column": 11
+                },
+                {
+                  "title": "all section frames should contain elements without protruding past right viewport edge",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 13037,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:42.415Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-282ff9384b0f23108cdd",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 64,
+                  "column": 11
+                },
+                {
+                  "title": "critical elements should be visible and properly rendered",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 5,
+                          "parallelIndex": 5,
+                          "status": "passed",
+                          "duration": 8313,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:43.343Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-fd52854e144e760291a8",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 122,
+                  "column": 11
+                }
+              ]
+            },
+            {
+              "title": "Mobile-Landscape-852x393 (852x393)",
+              "file": "responsive/responsive-regression.spec.ts",
+              "line": 35,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "should have zero horizontal overflow across entire document",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 2986,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:43.484Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-fbce5f7b8628e339408b",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 40,
+                  "column": 11
+                },
+                {
+                  "title": "all section frames should contain elements without protruding past right viewport edge",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 6177,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:46.479Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-85ce64816505e78ec665",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 64,
+                  "column": 11
+                },
+                {
+                  "title": "critical elements should be visible and properly rendered",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 4,
+                          "parallelIndex": 4,
+                          "status": "passed",
+                          "duration": 3615,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:47.224Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-a7f9a5ab2482de8bae29",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 122,
+                  "column": 11
+                }
+              ]
+            },
+            {
+              "title": "Tablet-Portrait-768x1024 (768x1024)",
+              "file": "responsive/responsive-regression.spec.ts",
+              "line": 35,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "should have zero horizontal overflow across entire document",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 18127,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:47.548Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-cc3428c647eb0dc88893",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 40,
+                  "column": 11
+                },
+                {
+                  "title": "all section frames should contain elements without protruding past right viewport edge",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 3,
+                          "parallelIndex": 3,
+                          "status": "passed",
+                          "duration": 20858,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:48.111Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-8391825357b12cd89585",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 64,
+                  "column": 11
+                },
+                {
+                  "title": "critical elements should be visible and properly rendered",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 4,
+                          "parallelIndex": 4,
+                          "status": "passed",
+                          "duration": 25543,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:50.849Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-e5b3af01e330aea3fe1a",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 122,
+                  "column": 11
+                }
+              ]
+            },
+            {
+              "title": "Tablet-Landscape-1024x768 (1024x768)",
+              "file": "responsive/responsive-regression.spec.ts",
+              "line": 35,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "should have zero horizontal overflow across entire document",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 5,
+                          "parallelIndex": 5,
+                          "status": "passed",
+                          "duration": 7983,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:51.669Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-32568d79b33375bd1867",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 40,
+                  "column": 11
+                },
+                {
+                  "title": "all section frames should contain elements without protruding past right viewport edge",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 21182,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:52.673Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-14a55639d413ef7743f2",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 64,
+                  "column": 11
+                },
+                {
+                  "title": "critical elements should be visible and properly rendered",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 26356,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:55.472Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-e6792347e33aa384b3e1",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 122,
+                  "column": 11
+                }
+              ]
+            },
+            {
+              "title": "Laptop-1440x900 (1440x900)",
+              "file": "responsive/responsive-regression.spec.ts",
+              "line": 35,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "should have zero horizontal overflow across entire document",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 5,
+                          "parallelIndex": 5,
+                          "status": "passed",
+                          "duration": 14368,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:03:59.679Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-ea9360ff98ddba4f802a",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 40,
+                  "column": 11
+                },
+                {
+                  "title": "all section frames should contain elements without protruding past right viewport edge",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 19499,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:04:05.700Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-75bfe7d93ae1a0fe2ed4",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 64,
+                  "column": 11
+                },
+                {
+                  "title": "critical elements should be visible and properly rendered",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 3,
+                          "parallelIndex": 3,
+                          "status": "passed",
+                          "duration": 15957,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:04:08.995Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-1c9e6380faade64f2153",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 122,
+                  "column": 11
+                }
+              ]
+            },
+            {
+              "title": "Desktop-1080p (1920x1080)",
+              "file": "responsive/responsive-regression.spec.ts",
+              "line": 35,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "should have zero horizontal overflow across entire document",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 8219,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:04:13.895Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-88fac827428887b6b61d",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 40,
+                  "column": 11
+                },
+                {
+                  "title": "all section frames should contain elements without protruding past right viewport edge",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 5,
+                          "parallelIndex": 5,
+                          "status": "passed",
+                          "duration": 16970,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:04:14.091Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-b55b22b32af2a1f3aac3",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 64,
+                  "column": 11
+                },
+                {
+                  "title": "critical elements should be visible and properly rendered",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 4,
+                          "parallelIndex": 4,
+                          "status": "passed",
+                          "duration": 14736,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:04:16.436Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-65c00841b9c0a7d2bb9b",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 122,
+                  "column": 11
+                }
+              ]
+            },
+            {
+              "title": "Ultrawide-3440x1440 (3440x1440)",
+              "file": "responsive/responsive-regression.spec.ts",
+              "line": 35,
+              "column": 10,
+              "specs": [
+                {
+                  "title": "should have zero horizontal overflow across entire document",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 9910,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:04:21.846Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-e47b74e1909986b82e2b",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 40,
+                  "column": 11
+                },
+                {
+                  "title": "all section frames should contain elements without protruding past right viewport edge",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 11817,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:04:22.180Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-b0b65553b3a558c6b064",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 64,
+                  "column": 11
+                },
+                {
+                  "title": "critical elements should be visible and properly rendered",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 3,
+                          "parallelIndex": 3,
+                          "status": "passed",
+                          "duration": 8123,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-09-30T18:04:25.011Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "9a1249d7ef0ed64fac63-bf657cdb3e9e081c3c1c",
+                  "file": "responsive/responsive-regression.spec.ts",
+                  "line": 122,
+                  "column": 11
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-09-30T18:03:35.912Z",
+    "duration": 58144.314,
+    "expected": 27,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
