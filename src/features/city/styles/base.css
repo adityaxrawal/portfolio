@@ -37,7 +37,8 @@
   min-width: 0;
 }
 html {
-  scroll-padding-top: 56px;
+  scroll-padding-top: 48px;
+  scroll-behavior: smooth;
 }
 body {
   margin: 0;

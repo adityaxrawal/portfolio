@@ -79,7 +79,7 @@ export default function Ledger() {
   });
 
   return (
-    <section className="band deep" id="after">
+    <section className="band deep" id="research">
       <div className="wrap">
         <h2>{SECTIONS.research.title}</h2>
         <p className="sub">{LEDGER.intro}</p>

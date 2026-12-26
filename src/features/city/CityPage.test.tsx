@@ -338,7 +338,7 @@ describe('8-bit Bengaluru page', () => {
     expect(screen.getByRole('log')).toHaveTextContent('MOM 12-1');
     expect(screen.getByRole('log')).toHaveTextContent('failed after costs');
   });
-  test('the metro-map menu links to every section', () => {
+  test('the metro-map menu links to every section by matching anchor id', () => {
     render(<CityPage />);
     const nav = screen.getByRole('navigation', { name: 'Sections' });
     const names = [
@@ -349,7 +349,55 @@ describe('8-bit Bengaluru page', () => {
       'Skills',
       'Contact',
     ];
-    for (const name of names)
-      expect(within(nav).getByRole('link', { name })).toBeInTheDocument();
+    for (const name of names) {
+      const id = name.toLowerCase();
+      const link = within(nav).getByRole('link', { name });
+      expect(link).toHaveAttribute('href', `#${id}`);
+      expect(document.getElementById(id)).toBeInTheDocument();
+    }
+    for (const link of document.querySelectorAll('a[href^="#"]')) {
+      const id = link.getAttribute('href')?.slice(1);
+      expect(id && document.getElementById(id)).toBeTruthy();
+    }
+  });
+
+  test('scrolls to the initial URL hash after mount', async () => {
+    const scrollIntoView = vi.fn();
+    const orig = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = scrollIntoView;
+    window.history.replaceState(null, '', '#research');
+    try {
+      render(<CityPage />);
+      await waitFor(() => {
+        expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'auto' });
+      });
+      expect(scrollIntoView.mock.instances[0]).toBe(
+        document.getElementById('research'),
+      );
+    } finally {
+      window.history.replaceState(null, '', '/');
+      Element.prototype.scrollIntoView = orig;
+    }
+  });
+
+  test('terminal navigation commands scroll to matching section anchors', async () => {
+    const scrollIntoView = vi.fn();
+    const orig = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = scrollIntoView;
+    try {
+      render(<CityPage />);
+      const user = userEvent.setup();
+      for (const k of ['w', 'o', 'r', 'k'])
+        await user.click(screen.getByRole('button', { name: k }));
+      await user.click(screen.getByRole('button', { name: 'Enter' }));
+      expect(scrollIntoView).toHaveBeenCalled();
+      expect(scrollIntoView.mock.instances[0]).toBe(
+        document.getElementById('work'),
+      );
+      expect(window.location.hash).toBe('#work');
+    } finally {
+      window.history.replaceState(null, '', '/');
+      Element.prototype.scrollIntoView = orig;
+    }
   });
 });

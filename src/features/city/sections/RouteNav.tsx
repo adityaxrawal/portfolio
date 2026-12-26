@@ -2,10 +2,10 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 /** The page's sections, drawn as stations on the Purple Line. */
 const STATIONS = [
-  ['desk', 'About'],
-  ['commute', 'Work'],
-  ['builds', 'Projects'],
-  ['after', 'Research'],
+  ['about', 'About'],
+  ['work', 'Work'],
+  ['projects', 'Projects'],
+  ['research', 'Research'],
   ['skills', 'Skills'],
   ['contact', 'Contact'],
 ] as const;
@@ -26,6 +26,12 @@ export default function RouteNav() {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= line) c = i;
       });
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2
+      ) {
+        c = STATIONS.length - 1;
+      }
       setCur(c);
       setStuck((ref.current?.getBoundingClientRect().top ?? 2) <= 1);
     };
