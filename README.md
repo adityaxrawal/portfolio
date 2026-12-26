@@ -20,22 +20,22 @@ A few years of shipping products taught me how people use data. These days I'm r
 | Wipro | Project Engineer Trainee · e-commerce | Feb 2022 – Aug 2022 | Built an e-commerce platform from the MongoDB schema to the Angular storefront, along with the coupon service that decided what shoppers paid at checkout. |
 
 ## Projects
-Five things I've built, each with a small working demo on the site.
+Five things I've built on my own time to see how data, risk and markets behave, each with a small demo on the site.
 
 | Project | Stack | What it does |
 | --- | --- | --- |
-| [VANTA](https://github.com/adityaxrawal/algos-dashboard) | Python, FastAPI, React, TanStack Query, Parquet | An NSE trading platform where backtest, paper and live trading share one code path. Nothing goes live until it passes every gate. |
-| [Trade Simulator](https://github.com/adityaxrawal/trade-simulator) | React, Recharts, Web Workers | Turns a win rate and reward-to-risk into hundreds of possible equity curves, with real charges and Kelly position sizing. |
-| [Realtime Market Events](https://github.com/adityaxrawal/realtime-market-events) | Python, Kafka, PyFlink, TimescaleDB | News and Reddit streams flow through Kafka into PyFlink jobs that tag sentiment, land in TimescaleDB and reach a live chart. |
-| [Dinero](https://github.com/adityaxrawal/dinero) | Rust, Tauri v2, SQLCipher, React 19 | A privacy-first macOS app that reads bank alerts and statements and reconciles them offline, in an encrypted local database. |
-| [1lasthour](https://github.com/adityaxrawal/1lasthour) | React 19, Tailwind v4, Zustand, KaTeX | A CFA Level I study companion: the syllabus by topic, a formula library rendered with KaTeX, and cheat sheets. |
+| [VANTA](https://github.com/adityaxrawal/algos-dashboard) | Python, FastAPI, React, TanStack Query, Parquet | I built VANTA to stop trusting pretty backtests. Backtest, paper and live trading share one code path, and nothing goes live until it passes every gate. |
+| [Dinero](https://github.com/adityaxrawal/dinero) | Rust, Tauri v2, SQLCipher, React 19 | I didn't want to hand my bank statements to another cloud app. So I built Dinero for macOS, reading bank alerts and statements and reconciling them offline in an encrypted local database. |
+| [1lasthour](https://github.com/adityaxrawal/1lasthour) | React 19, Tailwind v4, Zustand, KaTeX | Revising for CFA Level I made me want everything in one quiet tab. I built 1lasthour with the syllabus by topic, formulas rendered in KaTeX and cheat sheets for the final stretch. |
+| [Trade Simulator](https://github.com/adityaxrawal/trade-simulator) | React, Recharts, Web Workers | One equity curve makes a strategy look far calmer than it is. I built this to run a win rate and reward-to-risk through hundreds of paths instead, with real charges and Kelly sizing. |
+| [Realtime Market Events](https://github.com/adityaxrawal/realtime-market-events) | Python, Kafka, PyFlink, TimescaleDB | I wanted to see what happens between a headline landing and a chart moving. News and Reddit streams run through Kafka and PyFlink for sentiment, land in TimescaleDB and show up live. |
 
 ## Research
-After work I test trading ideas on the NIFTY 500. I write the rules down before running the test, include real costs, and drop whatever fails. These are my results for 2011 to 2025:
+Testing trading ideas on the NIFTY 500 is teaching me how easily a good-looking chart can lie. I write the rules down before running 2011 to 2025, include real costs and drop whatever fails.
 
-- 12 strategy plugins in VANTA
-- 0 promoted to live, because none passed every gate
-- 4,161 backend tests on the platform
+- 12 strategy plugins built in VANTA
+- 2 live so far
+- 4,161 backend tests behind the platform
 - Equity sleeve: OOS Sharpe `0.27`, PBO `0.39`, verdict closed
 
 | Signal | t-statistic | After costs |
