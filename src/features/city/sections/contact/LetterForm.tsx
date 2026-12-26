@@ -253,7 +253,7 @@ export function LetterForm({
           <span>To</span>
           {OWNER.name}
           <br />
-          Bengaluru 560001
+          Bengaluru 560103
         </p>
         <div className="marks">
           <Postmark />
