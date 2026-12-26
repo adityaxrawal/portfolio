@@ -186,10 +186,10 @@ const formulaChannel = (x: Ctx2D, _s: TvState, t: number) => {
 
 const CHANNEL_DRAW = [
   gateChannel,
-  monteCarloChannel,
-  pipelineChannel,
   reconcileChannel,
   formulaChannel,
+  monteCarloChannel,
+  pipelineChannel,
 ];
 
 /** Draw one frame of the TV at `now`, in a 480 x 360 picture scaled to the canvas. */
