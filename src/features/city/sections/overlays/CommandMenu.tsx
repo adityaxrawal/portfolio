@@ -6,9 +6,10 @@ import { isSoundOn, setSound } from '../../lib/sound';
 
 type Cmd = [label: string, run: () => void, tag: string];
 const CMDS: Cmd[] = [
-  ['Go to about', () => goTo('desk'), 'nav'],
-  ['Go to work', () => goTo('commute'), 'nav'],
-  ['Go to projects', () => goTo('builds'), 'nav'],
+  ['Go to about', () => goTo('about'), 'nav'],
+  ['Go to work', () => goTo('work'), 'nav'],
+  ['Go to projects', () => goTo('projects'), 'nav'],
+  ['Go to research', () => goTo('research'), 'nav'],
   ['Go to skills', () => goTo('skills'), 'nav'],
   [
     'Play a day in the city',
@@ -21,7 +22,7 @@ const CMDS: Cmd[] = [
   [
     'Pull a book off the shelf',
     () => {
-      goTo('desk');
+      goTo('about');
       window.setTimeout(() => emit({ type: 'pullBook' }), 500);
     },
     'fun',
@@ -29,7 +30,7 @@ const CMDS: Cmd[] = [
   [
     'Brew a moka pot',
     () => {
-      goTo('desk');
+      goTo('about');
       emit({ type: 'pour' });
     },
     'fun',

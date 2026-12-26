@@ -34,7 +34,7 @@ function JobCard({ idx }: { idx: number }) {
           <a className="btn acc sm" href="#contact">
             {NOW_CARD.talk}
           </a>
-          <a className="btn ghost sm" href="#builds">
+          <a className="btn ghost sm" href="#projects">
             {NOW_CARD.builds}
           </a>
         </div>
@@ -114,7 +114,7 @@ export default function Commute() {
   return (
     <section
       className="commute"
-      id="commute"
+      id="work"
       ref={sec}
       aria-label="Work history as a walk past four offices"
     >

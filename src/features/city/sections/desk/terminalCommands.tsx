@@ -27,7 +27,7 @@ export const CMDS: Record<string, () => ReactNode> = {
   ),
   whoami: () => WHOAMI,
   work: () => {
-    goTo('commute');
+    goTo('work');
     return (
       <>
         {JOBS.map((j) => (
@@ -39,7 +39,7 @@ export const CMDS: Record<string, () => ReactNode> = {
     );
   },
   projects: () => {
-    goTo('builds');
+    goTo('projects');
     return CHANNELS.map((c) => c.n).join(' · ');
   },
   ledger: () => (

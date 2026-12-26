@@ -51,7 +51,7 @@ export default function Builds() {
   });
 
   return (
-    <section className="band" id="builds" ref={sec}>
+    <section className="band" id="projects" ref={sec}>
       <div className="wrap">
         <h2>{SECTIONS.projects.title}</h2>
         <p className="sub">{SECTIONS.projects.intro}</p>

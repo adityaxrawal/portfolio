@@ -2,10 +2,10 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 /** The page's sections, drawn as stations on the Purple Line. */
 const STATIONS = [
-  ['desk', 'About'],
-  ['commute', 'Work'],
-  ['builds', 'Projects'],
-  ['after', 'Research'],
+  ['about', 'About'],
+  ['work', 'Work'],
+  ['projects', 'Projects'],
+  ['research', 'Research'],
   ['skills', 'Skills'],
   ['contact', 'Contact'],
 ] as const;

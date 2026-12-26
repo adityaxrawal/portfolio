@@ -8,7 +8,7 @@ import Terminal from './Terminal';
 export default function Desk() {
   const sound = useSound();
   return (
-    <section className="band deep" id="desk">
+    <section className="band deep" id="about">
       <div className="wrap">
         <h2>{SECTIONS.about.title}</h2>
         <div className="desk">

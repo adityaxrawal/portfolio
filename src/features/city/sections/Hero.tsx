@@ -14,7 +14,7 @@ export default function Hero() {
           <p className="role">{HERO.title[1]}</p>
           <p className="lede">{HERO.lede}</p>
           <div className="cta">
-            <a className="btn acc" href="#commute">
+            <a className="btn acc" href="#work">
               {HERO.cta.work}
             </a>
             <a className="btn ghost" href="#contact">
