@@ -463,7 +463,8 @@ export function createCommute(offices: Office[]) {
     R(c, bxs + 17, gy - 9, 2, 7, metal);
     // The walk ends where the "Where I am now" card does: what comes next.
     // Keep the whole sign on screen, even on a narrow phone.
-    const sgx = Math.min(bxs + 48, W - 38);
+    const signHalf = Math.ceil((textW5('WHERE NEXT?') + 12) / 2);
+    const sgx = Math.min(bxs + 48, W - signHalf - 3);
     R(c, sgx - 1, gy - 56, 4, 54, edge);
     R(c, sgx, gy - 55, 2, 53, metal);
     R(c, sgx, gy - 55, 1, 53, metalHi);
@@ -485,7 +486,7 @@ export function createCommute(offices: Office[]) {
         R(c, x0 + 1, y + 1, 1, h - 2, rim);
         R(c, x0 + tw - 2, y + 1, 1, h - 2, rim);
       }
-      text5(c, msg, x0 + 5, y + ((h - 5) >> 1), ink);
+      text5(c, msg, x0 + 5, y + ((h - 7) >> 1), ink);
     };
     board(
       'WHERE NEXT?',

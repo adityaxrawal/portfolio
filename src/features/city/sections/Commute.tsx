@@ -29,7 +29,7 @@ function JobCard({ idx }: { idx: number }) {
             </div>
           ))}
         </div>
-        <p style={{ margin: '10px 0 0' }}>{NOW_CARD.text}</p>
+        <p>{NOW_CARD.text}</p>
         <div className="row">
           <a className="btn acc sm" href="#contact">
             {NOW_CARD.talk}
@@ -96,7 +96,7 @@ export default function Commute() {
 
   const { box: stage, canvas } = usePixelCanvas({
     // Smaller pixels on phones, so a whole office and its sign fit on screen.
-    scale: phone ? 2.4 : 3.6,
+    scale: phone ? 2 : 3.6,
     loopTarget: sec,
     build: (w, h) => scene.current.build(w, h),
     frame: (c, now) => {

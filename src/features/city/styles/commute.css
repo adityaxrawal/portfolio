@@ -1,6 +1,8 @@
 /* commute */
 .commute {
   height: 520vh;
+  /* Phones: keep the scroll track stable when browser bars or keyboards appear. */
+  height: 520svh;
   position: relative;
   background: #16101f;
 }
@@ -129,6 +131,9 @@
   display: block;
   font: 500 12px var(--mono);
   color: #5b4d6e;
+}
+.job p {
+  margin: 10px 0 0;
 }
 .job .row {
   display: flex;
