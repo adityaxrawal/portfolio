@@ -1,5 +1,7 @@
 import './styles/index.css';
 
+import { useEffect } from 'react';
+
 import { NO_CURSOR, useMediaQuery } from './hooks/useMediaQuery';
 import Builds from './sections/Builds';
 import CityBanner from './sections/CityBanner';
@@ -18,6 +20,30 @@ import Stack from './sections/Stack';
 export default function CityPage() {
   // The buddy follows the mouse, so phones and touch screens don't get one.
   const noCursor = useMediaQuery(NO_CURSOR);
+
+  // CityPage is lazy-loaded, so the browser's initial hash jump runs before
+  // any section exists in the DOM.
+  useEffect(() => {
+    const raw = window.location.hash.slice(1);
+    if (!raw) return;
+    let id = raw;
+    try {
+      id = decodeURIComponent(raw);
+    } catch {
+      return;
+    }
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView?.({ behavior: 'auto' });
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+    };
+  }, []);
+
   return (
     <>
       <CityBanner />

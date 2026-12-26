@@ -26,6 +26,12 @@ export default function RouteNav() {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= line) c = i;
       });
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2
+      ) {
+        c = STATIONS.length - 1;
+      }
       setCur(c);
       setStuck((ref.current?.getBoundingClientRect().top ?? 2) <= 1);
     };
