@@ -126,36 +126,6 @@
     height: auto !important;
   }
 
-  /* Work walk: a smaller card, and the four stops in two rows. */
-  .stage h2 {
-    top: 14px;
-  }
-  .job {
-    top: 64px;
-    padding: 14px 16px;
-    box-shadow: 4px 4px 0 #22113a;
-  }
-  .job h3 {
-    font-size: 21px;
-  }
-  .job .meta {
-    font-size: 12px;
-  }
-  .job .lede {
-    font-size: 15px;
-  }
-  .job ul {
-    font-size: 14px;
-    line-height: 1.4;
-  }
-  .job .stops {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 14px;
-  }
-  .job .stops::before {
-    display: none;
-  }
-
   /* Projects TV */
   .tv-body {
     padding: 14px 14px 12px;
@@ -212,49 +182,70 @@
   }
 }
 
-/* Short phones: keep the work card small enough to leave the street in view. */
-@media (max-width: 720px) and (max-height: 700px) {
+/* Phones: compact work cards that stay clear of the street, bus stop, and
+   "Where next?" sign (99 art px * 2px scale = 198px from bottom). */
+@media (max-width: 720px) {
+  .stage h2 {
+    top: 14px;
+  }
   .job {
     top: 56px;
+    max-height: calc(100% - 266px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 12px 14px;
+    box-shadow: 4px 4px 0 #22113a;
+  }
+  .job h3 {
+    font-size: 20px;
+    line-height: 1.15;
+  }
+  .job .meta {
+    font-size: 12px;
+    margin: 2px 0 8px;
   }
   .job .lede {
-    font-size: 14px;
+    font-size: 15px;
+    line-height: 1.4;
     margin-bottom: 6px;
   }
   .job ul {
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.38;
   }
-  .job .chips {
+  .job ul:not(.open) li:nth-child(n + 2) {
     display: none;
   }
-}
-
-/* Phones: a compact "Where I am now" card, so the bus stop below stays in view. */
-@media (max-width: 720px) {
+  .job .more {
+    display: inline-block;
+  }
   .job .stops {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 12px;
-    margin: 10px 0 2px;
+    gap: 6px 12px;
+    margin: 8px 0 2px;
+  }
+  .job .stops::before {
+    display: none;
   }
   .job .stops div {
-    padding: 0 0 0 20px;
-    font-size: 14px;
-    line-height: 1.3;
+    padding: 0 0 0 18px;
+    font-size: 13px;
+    line-height: 1.25;
   }
   .job .stops div::before {
     top: 2px;
-    width: 12px;
-    height: 12px;
+    width: 11px;
+    height: 11px;
     border-width: 2px;
   }
   .job .stops small {
     font-size: 11px;
+    line-height: 1.35;
   }
   .job p {
-    font-size: 15px;
-    line-height: 1.45;
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.4;
   }
   .job .row {
     gap: 8px;
@@ -267,12 +258,36 @@
   }
 }
 
-/* Phones: the lesson and one line, the rest behind "Read more". */
-@media (max-width: 720px) {
-  .job ul:not(.open) li:nth-child(n + 2) {
+/* Short phones: tighten the work card further to avoid inner scrolling. */
+@media (max-width: 720px) and (max-height: 700px) {
+  .job {
+    padding: 10px 14px;
+  }
+  .job .lede {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .job ul {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .job .chips {
     display: none;
   }
-  .job .more {
-    display: inline-block;
+  .job .stops {
+    gap: 4px 10px;
+    margin: 6px 0 2px;
+  }
+  .job p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .job .row {
+    margin-top: 8px;
+  }
+  .job .row .btn {
+    min-height: 34px;
+    font-size: 13px;
   }
 }

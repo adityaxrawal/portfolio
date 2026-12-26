@@ -23,7 +23,8 @@ export const SECTIONS = {
   work: { title: 'Work' },
   projects: {
     title: 'Projects',
-    intro: "Five things I've built, each with a small working demo.",
+    intro:
+      "Five things I've built on my own time to see how data, risk and markets behave, each with a small demo.",
   },
   research: { title: 'Research' },
   skills: { title: 'Skills' },
@@ -59,7 +60,7 @@ export const BUDDY_TIPS = {
   robot: [
     'Beep. Small robot, big fan of moka pots.',
     'Aditya is learning C++ for low-latency systems.',
-    'None of his 12 trading strategies has gone live yet. None passed every gate.',
+    '2 of his 12 trading strategies are live so far. Nothing goes live until it passes every gate.',
     'He builds enterprise analytics at MathCo.',
   ],
 };
@@ -166,39 +167,39 @@ export type Channel = {
 export const CHANNELS: Channel[] = [
   {
     n: 'VANTA',
-    t: 'An NSE trading platform where backtest, paper and live trading share one code path. Nothing goes live until it passes every gate.',
+    t: 'I built VANTA to stop trusting pretty backtests. Backtest, paper and live trading share one code path, and nothing goes live until it passes every gate.',
     s: ['Python', 'FastAPI', 'React', 'TanStack Query', 'Parquet'],
     repo: 'algos-dashboard',
-    note: 'Bars are the real t-statistics from my research ledger.',
+    note: 'The bars are real t-statistics from my research ledger, green if they survived costs.',
+  },
+  {
+    n: 'Dinero',
+    t: "I didn't want to hand my bank statements to another cloud app. So I built Dinero for macOS, reading bank alerts and statements and reconciling them offline in an encrypted local database.",
+    s: ['Rust', 'Tauri v2', 'SQLCipher', 'React 19'],
+    repo: 'dinero',
+    note: 'Sample entries, matched the same way Dinero reconciles them locally.',
+  },
+  {
+    n: '1lasthour',
+    t: 'Revising for CFA Level I made me want everything in one quiet tab. I built 1lasthour with the syllabus by topic, formulas rendered in KaTeX and cheat sheets for the final stretch.',
+    s: ['React 19', 'Tailwind v4', 'Zustand', 'KaTeX'],
+    repo: '1lasthour',
+    note: 'A few cards from the deck, flipping on their own.',
   },
   {
     n: 'Trade Simulator',
-    t: 'Turns a win rate and reward-to-risk into hundreds of possible equity curves, with real charges and Kelly position sizing.',
+    t: 'One equity curve makes a strategy look far calmer than it is. I built this to run a win rate and reward-to-risk through hundreds of paths instead, with real charges and Kelly sizing.',
     s: ['React', 'Recharts', 'Web Workers'],
     repo: 'trade-simulator',
-    note: 'A live Monte Carlo, running in your browser.',
+    note: 'Move the sliders. The Monte Carlo runs live in your browser.',
     ctrl: true,
   },
   {
     n: 'Realtime Market Events',
-    t: 'News and Reddit streams flow through Kafka into PyFlink jobs that tag sentiment, land in TimescaleDB and reach a live chart.',
+    t: 'I wanted to see what happens between a headline landing and a chart moving. News and Reddit streams run through Kafka and PyFlink for sentiment, land in TimescaleDB and show up live.',
     s: ['Python', 'Kafka', 'PyFlink', 'TimescaleDB'],
     repo: 'realtime-market-events',
-    note: 'Packets here are sample events, not live data.',
-  },
-  {
-    n: 'Dinero',
-    t: 'A privacy-first macOS app that reads bank alerts and statements and reconciles them offline, in an encrypted local database.',
-    s: ['Rust', 'Tauri v2', 'SQLCipher', 'React 19'],
-    repo: 'dinero',
-    note: 'Sample transactions, matched the way Dinero does it.',
-  },
-  {
-    n: '1lasthour',
-    t: 'A CFA Level 1 study companion: the syllabus by topic, a formula library rendered with KaTeX, and cheat sheets.',
-    s: ['React 19', 'Tailwind v4', 'Zustand', 'KaTeX'],
-    repo: '1lasthour',
-    note: 'Flashcards flip on their own.',
+    note: 'These packets are sample events, not a live feed.',
   },
 ];
 
@@ -319,14 +320,14 @@ export const BOOKS: Book[] = [
 
 export const LEDGER = {
   intro:
-    'After work I test trading ideas on the NIFTY 500. I write the rules down before running the test, include real costs, and drop whatever fails. These are my results for 2011 to 2025.',
+    'Testing trading ideas on the NIFTY 500 is teaching me how easily a good-looking chart can lie. I write the rules down before running 2011 to 2025, include real costs and drop whatever fails.',
   board:
     'MOM 12-1 T=4.35 OK  *  52W HIGH T=3.60 OK  *  LOW-VOL T=3.30 OK  *  REV 5D T=4.16 FAIL AFTER COSTS  *  INTRA MOM T=6.40 FAIL AFTER COSTS  *  EQUITY SLEEVE: OOS SHARPE 0.27, PBO 0.39, VERDICT CLOSED  *  ',
   facts: [
-    ['12', 'strategy plugins in VANTA'],
-    ['0', 'promoted to live, because none passed every gate'],
-    ['4,161', 'backend tests on the platform'],
-    ['t = 4.35', '12-1 momentum, survived costs'],
+    ['12', 'strategy plugins built in VANTA'],
+    ['2', 'live so far'],
+    ['4,161', 'backend tests behind the platform'],
+    ['t = 4.35', '12-1 momentum, after real costs'],
   ] as [string, string][],
 };
 

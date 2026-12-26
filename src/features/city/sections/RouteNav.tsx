@@ -27,7 +27,7 @@ export default function RouteNav() {
         if (el && el.getBoundingClientRect().top <= line) c = i;
       });
       setCur(c);
-      setStuck((ref.current?.getBoundingClientRect().top ?? 1) <= 0);
+      setStuck((ref.current?.getBoundingClientRect().top ?? 2) <= 1);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
