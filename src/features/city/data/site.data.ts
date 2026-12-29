@@ -32,8 +32,9 @@ export const FOOTER = {
   line: 'Good products make hard numbers feel simple. Now I’m learning the numbers behind markets.',
   heads: { sections: 'Sections', elsewhere: 'Elsewhere', hi: 'Say hi' },
   top: 'Back to top',
+  hint: 'Click the ball, lamps or turntable',
   scene:
-    'Aditya at his desk with his laptop and books, by a big window looking out over Bengaluru and the Purple Line at the same hour as the city at the top of the page',
+    'Aditya’s Bengaluru apartment room at night: a big window draped with fairy lights looking out over Vidhana Soudha, the moon and the Purple Line metro; Aditya at his desk with his laptop, glowing candlestick monitor, books, headphones and lamp; a football, sneakers and diamond rug on the wooden floor; a coffee table with a pizza box and steaming mug beside a beanbag, floor lamp, mini-fridge with magnets and moka pot, vinyl turntable, bookshelf, skateboard, wall clock and framed jersey',
 };
 
 /** Section headings and the one-line intros some sections have. */
