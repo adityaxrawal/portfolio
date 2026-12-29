@@ -90,15 +90,51 @@ const seated = (
   lid: 'open',
   ...more,
 });
-const SIT_ARMS = ['type', 'reach', 'lift', 'hold', 'raise', 'sip'] as const;
+const SIT_ARMS = [
+  'type',
+  'reach',
+  'lift',
+  'lower',
+  'carry',
+  'hold',
+  'mid',
+  'raise',
+  'sip',
+] as const;
 const FRAMES: Frame[] = [
   ...[-1, 0, 1, 2, 3, 4, 5, 6, 7].map((s) => stand(s)),
   ...(['lift', 'raise', 'sip', 'toast'] as const).map((a) => stand(-1, a)),
-  // sitting down with his bag on and his cup, then settling in
-  ...(['hold', 'lift', 'reach', 'raise', 'sip', 'rest'] as const).map((a) =>
-    seated('bench', a, { bag: 'on', lid: 'away', eyes: 'open' }),
+  // sitting down transition keyframes
+  ...[0, 1, 2, 3, 4, 5, 6, 7].map(
+    (sit): Frame => ({
+      body: 'sit_down',
+      step: -1,
+      sit,
+      arm: 'hold',
+      keys: 2,
+      eyes: 'open',
+      steam: -1,
+      bag: 'on',
+      lid: 'away',
+    }),
   ),
-  seated('bench', 'rest', { bag: 'lift', lid: 'away' }),
+  // sitting down with his bag on and his cup, then settling in
+  ...(
+    [
+      'hold',
+      'mid',
+      'carry',
+      'lower',
+      'lift',
+      'reach',
+      'raise',
+      'sip',
+      'bag_grab',
+      'rest',
+    ] as const
+  ).map((a) => seated('bench', a, { bag: 'on', lid: 'away', eyes: 'open' })),
+  seated('bench', 'bag_lift', { bag: 'lift', lid: 'away' }),
+  seated('bench', 'bag_set', { lid: 'away' }),
   seated('bench', 'rest', { lid: 'away' }),
   seated('bench', 'type', { lid: 'shut' }),
   // working: on the bench and at the desk, the same sitting pose and sip
@@ -232,24 +268,25 @@ describe('drawing him', () => {
     expect(lidAt('sip')).toBeLessThan(lidAt('type') - 15);
   });
 
-  test('on the bench his coffee stands in front of him by his hip, drawn over him, and his bag behind him', () => {
+  test('on the bench his coffee stands cleanly beside his hip (no overlap with his jeans), and his bag behind the cup', () => {
     const settled = seated('bench', 'type', { keys: 2, steam: -1 });
     for (const f of [1, -1] as const) {
       const r = recorder();
       drawFrame(r.c, settled, 100, 200, f);
       const xs = (col: string) =>
         r.px.filter((p) => p.col === col).map((p) => (p.x - 100) * f);
-      // the cup's sleeve, and the bag's lightest fabric
+      // the cup's sleeve, the bag's lightest fabric, and his seated jeans
       const cup = xs(SPRITES.PAL['3']);
       const bag = xs(SPRITES.PAL.r);
+      const jeans = xs(SPRITES.PAL.K);
       expect(cup.length).toBeGreaterThan(0);
-      expect(Math.min(...cup)).toBeGreaterThan(-8);
-      expect(Math.max(...cup)).toBeLessThan(8);
-      expect(Math.max(...bag)).toBeLessThan(Math.min(...cup) - 4);
-      // the cup is painted after his body, so it stands in front of him
-      const firstCup = r.px.findIndex((p) => p.col === SPRITES.PAL['3']);
-      const lastJeans = r.px.map((p) => p.col).lastIndexOf(SPRITES.PAL.K);
-      expect(firstCup).toBeGreaterThan(lastJeans);
+      expect(Math.max(...cup)).toBeLessThan(Math.min(...jeans));
+      expect(Math.max(...bag)).toBeLessThan(Math.min(...cup) - 2);
+      // worn bag matches STAND (12×27); resting front-facing bag is bigger (18×29)
+      expect(SPRITES.BAG.rows.length).toBe(27);
+      expect(SPRITES.BAG.rows[0].length).toBe(12);
+      expect(SPRITES.BAG_FRONT.rows.length).toBe(29);
+      expect(SPRITES.BAG_FRONT.rows[0].length).toBe(18);
     }
   });
 
@@ -340,7 +377,7 @@ describe('what he is doing', () => {
     expect(me.frame(go('idle', t + 32)).arm).toBe('hold');
   });
 
-  test('on the bench he sets his cup and bag down, then works on his laptop', () => {
+  test('on the bench he lowers onto the seat, sets his cup and bag down with his hand, then works on his laptop', () => {
     const me = createWalker(3);
     const seen: string[] = [];
     for (let t = 0; t <= 6000; t += 16) {
@@ -348,13 +385,19 @@ describe('what he is doing', () => {
       const k = `${fr.body}/${fr.arm}/${fr.bag}/${fr.lid}`;
       if (seen[seen.length - 1] !== k) seen.push(k);
     }
-    expect(seen.slice(0, 8)).toEqual([
+    expect(seen.slice(0, 12)).toEqual([
+      // smooth sit-down transition before settling on the bench
+      'sit_down/hold/on/away',
       'bench/hold/on/away',
-      // the cup goes down with the same hand and beats as after a sip
+      // the cup eases down beside his hip through carry and lower beats
+      'bench/carry/on/away',
+      'bench/lower/on/away',
       'bench/lift/on/away',
       'bench/reach/on/away',
-      'bench/rest/on/away',
-      'bench/rest/lift/away',
+      // then his hand reaches back to slip the backpack off onto the bench
+      'bench/bag_grab/on/away',
+      'bench/bag_lift/lift/away',
+      'bench/bag_set/off/away',
       'bench/rest/off/away',
       'bench/type/off/shut',
       'bench/type/off/open',
@@ -374,18 +417,24 @@ describe('what he is doing', () => {
         if (!working) continue;
         const a = fr.arm;
         if (a !== 'type' && seen[seen.length - 1] !== a) seen.push(a);
-        if (seen.length === 9) break;
+        if (seen.length === 15) break;
       }
       return seen;
     };
     const sip = [
       'reach',
       'lift',
+      'lower',
+      'carry',
       'hold',
+      'mid',
       'raise',
       'sip',
       'raise',
+      'mid',
       'hold',
+      'carry',
+      'lower',
       'lift',
       'reach',
     ];
@@ -412,7 +461,8 @@ describe('what he is doing', () => {
     expect(up.bag).toBe('on');
     expect(up.arm).toBe('hold');
     const again = me.frame(go('sit', 2432));
-    expect(again.body).toBe('bench');
+    expect(again.body).toBe('sit_down');
+    expect(again.sit).toBe(0);
     expect(again.arm).toBe('hold');
   });
 
@@ -453,7 +503,17 @@ describe('what he is doing', () => {
       if (fr.arm === 'type') keys.add(fr.keys);
     }
     expect([...seen].sort()).toEqual(
-      ['hold', 'lift', 'raise', 'reach', 'sip', 'type'].sort(),
+      [
+        'carry',
+        'hold',
+        'lift',
+        'lower',
+        'mid',
+        'raise',
+        'reach',
+        'sip',
+        'type',
+      ].sort(),
     );
     // fingers on alternate keys, and pauses to think
     expect([...keys].sort()).toEqual([0, 1, 2]);
