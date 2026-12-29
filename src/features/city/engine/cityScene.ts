@@ -9,9 +9,8 @@ import {
   cloudColours,
   darkAt,
   dith,
-  drawCloud,
-  drawMoon,
-  drawSun,
+  driftClouds,
+  drawSunMoon,
   makeCloud,
   mix,
   seed,
@@ -20,7 +19,7 @@ import {
   skyLayer,
   text5,
   textW5,
-  type Cloud,
+  type Drift,
   type Ctx,
 } from './pixel';
 import {
@@ -50,7 +49,6 @@ type Petal = {
   life: number;
   c: string;
 };
-type Drift = { c: Cloud; x: number; y: number; v: number };
 
 export function createCity() {
   let W = 0;
@@ -170,41 +168,22 @@ export function createCity() {
   };
 
   /** Draw one frame. `hr` is the hour (0–24), `mouseX` 0–1 across the scene. */
-  /** Move a layer of clouds with the wind and draw it. */
-  const drift = (
-    c: Ctx,
-    list: Drift[],
-    dy: number,
-    step: number,
-    wind: number,
-    cols: ReturnType<typeof cloudColours>,
-  ) => {
-    for (const cl of list) {
-      cl.x += cl.v * step * (1 + wind * 2);
-      if (cl.x > W + 10) cl.x = -cl.c.W;
-      if (cl.x < -cl.c.W - 10) cl.x = W;
-      drawCloud(c, cl.c, cl.x, cl.y + dy, cols);
-    }
-  };
 
   /**
    * The sun and moon ride a low arc through the open sky between the logo
    * and the buttons, in front of the clouds so they never hide. A taller
    * header gives the sky more room, so the arc sits a little lower.
    */
-  const sunAndMoon = (c: Ctx, now: number, hr: number, dark: number) => {
-    const sunY = 22 + Math.max(0, H - 110) * 0.35;
-    if (hr > 5.6 && hr < 18.9) {
-      const t = (hr - 5.6) / 13.3;
-      const y = sunY - Math.sin(Math.PI * t) * 12;
-      drawSun(c, W * (0.42 + 0.44 * t), y, 9, now, 1 - dark * 0.5);
-    }
-    if (hr > 18.2 || hr < 6.4) {
-      const t = ((hr - 18.2 + 24) % 24) / 12.2;
-      const y = sunY - Math.sin(Math.PI * t) * 12;
-      drawMoon(c, W * (0.42 + 0.44 * t), y, 8, 0.55, dark);
-    }
-  };
+  const sunAndMoon = (c: Ctx, now: number, hr: number, dark: number) =>
+    drawSunMoon(
+      c,
+      now,
+      hr,
+      dark,
+      W * 0.42,
+      W * 0.44,
+      22 + Math.max(0, H - 110) * 0.35,
+    );
 
   /** Exhaust puffs from the vehicles, fading as they rise. */
   const stepPuffs = (c: Ctx, k: number, dark: number) => {
@@ -306,12 +285,12 @@ export function createCity() {
     // Sky, far to near.
     c.drawImage(skyLayer(W, base, skyT, skyB), 0, 0);
     drawStars(c, stars, now, dark, !reduced);
-    drift(c, cloudsF, 0, k * mv, wind, ccols);
+    driftClouds(c, cloudsF, W, 0, k * mv, wind, ccols);
     sunAndMoon(c, now, hr, dark);
     for (const f of fx) if (f.kind === 'kite') drawKite(c, f, now);
     drawBirds(c, now);
     drawFar(c, now, dark, skyB);
-    drift(c, cloudsN, base * 0.12, k * mv, wind, ccols);
+    driftClouds(c, cloudsN, W, base * 0.12, k * mv, wind, ccols);
     // Buildings, metro and street.
     drawNearRow(c, near, base, now, dark, skyT, skyB);
     station.drawTrack(c, dark);

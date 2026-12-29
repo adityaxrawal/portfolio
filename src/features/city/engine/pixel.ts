@@ -451,6 +451,31 @@ export const drawCloud = (
     c.fillRect(x + px, y + py, 1, 1);
   }
 };
+/** A cloud drifting across the sky. */
+export type Drift = { c: Cloud; x: number; y: number; v: number };
+
+/**
+ * Move clouds with the wind, wrapping them round a sky `width` wide, and
+ * draw them `dy` lower than they were laid out. The header and the footer
+ * share it, so their clouds move alike.
+ */
+export const driftClouds = (
+  c: Ctx,
+  list: Drift[],
+  width: number,
+  dy: number,
+  step: number,
+  wind: number,
+  cols: string[],
+) => {
+  for (const cl of list) {
+    cl.x += cl.v * step * (1 + wind * 2);
+    if (cl.x > width + 10) cl.x = -cl.c.W;
+    if (cl.x < -cl.c.W - 10) cl.x = width;
+    drawCloud(c, cl.c, cl.x, cl.y + dy, cols);
+  }
+};
+
 /** Cloud colours for a darkness level, warm at dusk, theme-tinted at night. */
 export const cloudColours = (dark: number) => {
   const dusk = 1 - Math.abs(dark - 0.5) * 2;
@@ -514,6 +539,38 @@ export const outlineCanvas = (src: HTMLCanvasElement, col: string) => {
   c.drawImage(src, 0, 0);
   outlinePass(c, cv.width, cv.height, col);
   return cv;
+};
+
+/**
+ * The sun by day and the moon by night, riding a low arc from `x0` across
+ * `span`, highest at `y`. The header and the footer share it, so both show
+ * the same sky at the same hour.
+ */
+export const drawSunMoon = (
+  c: Ctx,
+  now: number,
+  hr: number,
+  dark: number,
+  x0: number,
+  span: number,
+  y: number,
+  lift = 12,
+) => {
+  if (hr > 5.6 && hr < 18.9) {
+    const t = (hr - 5.6) / 13.3;
+    drawSun(
+      c,
+      x0 + span * t,
+      y - Math.sin(Math.PI * t) * lift,
+      9,
+      now,
+      1 - dark * 0.5,
+    );
+  }
+  if (hr > 18.2 || hr < 6.4) {
+    const t = ((hr - 18.2 + 24) % 24) / 12.2;
+    drawMoon(c, x0 + span * t, y - Math.sin(Math.PI * t) * lift, 8, 0.55, dark);
+  }
 };
 
 /* ---------- whole-pixel sizing ---------- */
