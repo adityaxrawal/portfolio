@@ -3,6 +3,8 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { createFooter } from '../footerScene';
 import type { Ctx } from '../pixel';
 
+import { createRoomAnim } from './animate';
+
 import { NEAR, createRoomLayers, deskEnd, makeRoom, windowBox } from '.';
 
 /** A 2D context that accepts every call and counts them by name. */
@@ -36,34 +38,42 @@ const stubCanvas = (calls = new Map<string, number>()) =>
 afterEach(() => vi.restoreAllMocks());
 
 describe('the room layout', () => {
-  // Widths from a small phone to a wide screen, in room pixels.
-  const widths = [80, 104, 130, 170, 250, 340, 420, 640];
+  // Widths from a small phone to an ultrawide screen, in room pixels.
+  const widths = [80, 104, 130, 170, 250, 340, 420, 480, 640];
 
   test.each(widths)(
     'at %i room pixels wide, everything stays inside the room',
     (w) => {
       const phone = w < 125;
-      const rows = 72;
-      const r = makeRoom(w, 130, rows, phone);
+      const rows = phone ? 110 : 146;
+      const r = makeRoom(w, rows + 60, rows, phone);
       expect(r.x0).toBeGreaterThanOrEqual(4);
       expect(r.x1).toBeLessThanOrEqual(w - 4);
       // his desk ends inside the window, so nothing hangs off its end
       expect(r.me + r.desk).toBeLessThan(r.x1);
       expect(r.me).toBeGreaterThan(r.x0);
       // the curtain rod, five pixels above the window, stays clear of the text above it
-      expect(r.top - 5).toBeGreaterThan(130 - rows);
-      // a window tall enough for the sky, the train and the city
+      expect(r.top - 5).toBeGreaterThan(rows + 60 - rows);
+      // a big window tall enough for the sky, moon, train, Vidhana Soudha and city
       expect(r.sill - r.top).toBeGreaterThanOrEqual(30);
-      expect(r.panes).toBe(phone ? 2 : 3);
+      // the football sits cleanly inside the room horizontally
+      expect(r.anchors.ballX).toBeGreaterThan(r.x0);
+      expect(r.anchors.ballX).toBeLessThan(r.x1);
+      expect(r.panes).toBe(phone ? 2 : w >= 310 ? 4 : 3);
     },
   );
 
   test('the view is placed in art pixels, behind the window', () => {
-    const r = makeRoom(200, 130, 72, false);
+    const r = makeRoom(480, 240, 146, false);
     const box = windowBox(r);
     expect(box.x0).toBe(r.x0 * NEAR);
     expect(box.sill).toBe(r.sill * NEAR);
     expect(deskEnd(r)).toBe((r.me + r.desk) * NEAR);
+    expect(r.anchors.leftWall).toBe(true);
+    expect(r.anchors.rightWall).toBe(true);
+    expect(r.anchors.lounge).toBe(true);
+    // Bookshelf + skateboard stay cleanly clear of the left curtain edge.
+    expect(r.anchors.shelfX + r.anchors.shelfW + 8).toBeLessThan(r.x0 - 2);
   });
 });
 
@@ -71,33 +81,65 @@ describe('the room layers', () => {
   test('the room is repainted only when the hour moves to a new five-minute step', () => {
     const calls = new Map<string, number>();
     stubCanvas(calls);
-    const draw = createRoomLayers(makeRoom(200, 130, 72, false));
+    const room = createRoomLayers(makeRoom(480, 240, 146, false));
     const out = fakeContext(new Map());
     const repaints = () => calls.get('clearRect') ?? 0;
-    draw(out, 0, 12);
+    room.draw(out, 0, 12);
     const first = repaints();
     expect(first).toBeGreaterThan(0);
     // the same step, and his typing frames: nothing is painted again
-    for (let t = 0; t < 2000; t += 16) draw(out, t, 12 + 1 / 60);
+    for (let t = 0; t < 2000; t += 16) room.draw(out, t, 12 + 1 / 60);
     expect(repaints()).toBe(first);
     // ten minutes later the light has changed
-    draw(out, 2000, 12 + 10 / 60);
+    room.draw(out, 2000, 12 + 10 / 60);
     expect(repaints()).toBeGreaterThan(first);
+  });
+
+  test('clicking the football and lamps triggers interactive states', () => {
+    stubCanvas();
+    const r = makeRoom(480, 240, 146, false);
+    const room = createRoomLayers(r);
+    const ballProp = room.hitTest(
+      r.anchors.ballX * NEAR,
+      (r.anchors.ballY - 5) * NEAR,
+    );
+    expect(ballProp).toBe('ball');
+    expect(room.interact('ball')).toBe('Kicked the football');
+    expect(room.interact('deskLamp')).toBe('Desk lamp off');
+    expect(room.interact('deskLamp')).toBe('Desk lamp on');
+    expect(room.interact('fairy')).toBe('Fairy lights off');
+    expect(room.interact('music')).toBe('Turntable paused');
+  });
+
+  test('the kicked football travels well beyond the desk across the wider footer', () => {
+    const r = makeRoom(480, 240, 146, false);
+    const anim = createRoomAnim(r);
+    anim.kickBall();
+    let maxSpan = 0;
+    let maxLift = 0;
+    for (let i = 0; i < 120; i++) {
+      anim.stepBall(1);
+      maxSpan = Math.max(maxSpan, Math.abs(anim.ball.x));
+      maxLift = Math.max(maxLift, -anim.ball.y);
+    }
+    expect(maxSpan).toBeGreaterThan(60);
+    expect(maxLift).toBeGreaterThan(80);
   });
 
   test('without a 2D context the room draws nothing and does not fail', () => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
-    const draw = createRoomLayers(makeRoom(200, 130, 72, false));
+    const room = createRoomLayers(makeRoom(480, 240, 146, false));
     const calls = new Map<string, number>();
-    expect(() => draw(fakeContext(calls), 0, 22)).not.toThrow();
+    expect(() => room.draw(fakeContext(calls), 0, 22)).not.toThrow();
     expect(calls.size).toBe(0);
   });
 });
 
 describe('the footer scene', () => {
   test.each([
-    ['a phone', 260, 220, 200, true],
-    ['a laptop', 1008, 360, 216, false],
+    ['a phone', 260, 260, 214, true],
+    ['a laptop', 960, 460, 294, false],
+    ['an ultrawide', 1280, 480, 294, false],
   ] as const)(
     'on %s it draws every hour of the day',
     (_, w, h, rows, phone) => {
