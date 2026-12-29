@@ -54,7 +54,7 @@
 /* Touch screens have no cursor and no ⌘K: hide the cursor buddy, its
    switch and the command-menu button there. */
 @media (hover: none), (max-width: 720px) {
-  .footbox .buddyctl,
+  .foot .buddyctl,
   .tool[aria-label='Open the command menu'] {
     display: none;
   }

@@ -1,17 +1,108 @@
-footer {
-  background: #0b0710;
-  color: #d9cfe6;
-  padding: 0;
-}
-.footbox {
-  height: 200px;
+/* The footer: its text on the wall of the pixel room where Aditya works,
+   which fills the whole footer in the Contact section's navy. */
+.foot {
   position: relative;
   overflow: hidden;
+  background: var(--deep);
+  color: #e6eef9;
 }
-.footbox canvas {
+.foot-scene {
   position: absolute;
   left: 0;
   top: 0;
+}
+.foot-in {
+  position: relative;
+  z-index: 1;
+  padding-top: 72px;
+}
+.foot-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px 64px;
+}
+.foot-name {
+  margin: 0;
+  font:
+    700 38px/1.1 'Pixelify Sans',
+    system-ui,
+    sans-serif;
+  color: #fff;
+}
+.foot-line {
+  max-width: 420px;
+  margin: 16px 0 0;
+  color: #dce6f5;
+}
+.foot-cols {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 24px 64px;
+}
+.foot-head {
+  margin: 0 0 12px;
+  font: 500 13px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b6d4f8;
+}
+.foot-cols ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.foot-cols li + li {
+  margin-top: 8px;
+}
+.foot-cols a {
+  color: #eef3fb;
+  font-size: 16px;
+  text-decoration: none;
+}
+.foot-cols a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.foot a:focus-visible {
+  outline: 2px solid var(--acc2);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.foot-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 44px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(169, 205, 247, 0.22);
+  font-size: 14px;
+  color: #c9d6ec;
+}
+.foot-bottom p {
+  margin: 0;
+}
+@media (max-width: 559px) {
+  .foot-in {
+    padding-top: 56px;
+  }
+  .foot-name {
+    font-size: 30px;
+  }
+  .foot-line {
+    font-size: 15px;
+  }
+  .foot-cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 24px;
+  }
+  .foot-cols > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .foot-bottom {
+    margin-top: 32px;
+  }
 }
 
 /* buddy + overlays */
@@ -19,18 +110,6 @@ footer {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-/* The buddy switch sits in the night sky, top right of the footer scene. */
-.footbox .buddyctl {
-  position: absolute;
-  top: 12px;
-  right: 16px;
-  z-index: 1;
-  padding: 6px 10px;
-  border-radius: var(--r);
-  background: rgba(6, 11, 24, 0.7);
-  font: 500 13px var(--mono);
-  color: #dce8fb;
 }
 .bsw-side {
   display: grid;

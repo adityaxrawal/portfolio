@@ -18,6 +18,7 @@ import {
 } from 'vitest';
 
 import CityPage from './CityPage';
+import { cityClock } from './lib/cityClock';
 import { resetIpWarmupForTests } from './sections/contact/contactRateLimit';
 
 /** A canvas context whose methods do nothing, for jsdom. */
@@ -74,6 +75,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  cityClock.now();
   vi.restoreAllMocks();
 });
 
@@ -314,6 +316,31 @@ describe('8-bit Bengaluru page', () => {
     });
     expect(screen.getByText('12:00 PM')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Now' })).toBeInTheDocument();
+  });
+
+  test('the footer links to every section, the profiles and the email', () => {
+    render(<CityPage />);
+    const foot = within(screen.getByRole('navigation', { name: 'Footer' }));
+    for (const [id, label] of [
+      ['about', 'About'],
+      ['work', 'Work'],
+      ['contact', 'Contact'],
+    ])
+      expect(foot.getByRole('link', { name: label })).toHaveAttribute(
+        'href',
+        `#${id}`,
+      );
+    expect(foot.getByRole('link', { name: /GitHub/ })).toHaveAttribute(
+      'target',
+      '_blank',
+    );
+    expect(
+      foot.getByRole('link', { name: 'ar.adityarawal@gmail.com' }),
+    ).toHaveAttribute('href', 'mailto:ar.adityarawal@gmail.com');
+    expect(foot.getByRole('link', { name: /Back to top/ })).toHaveAttribute(
+      'href',
+      '#top',
+    );
   });
 
   test('the moka pot starts at 2 to 4 cups and the button adds one', async () => {
