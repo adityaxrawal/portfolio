@@ -1,12 +1,19 @@
 /** What his coffee arm is doing. Every body knows where each of these puts his arm. */
 export type ArmKey =
   | 'hold'
+  | 'mid'
+  | 'carry'
+  | 'lower'
   | 'lift'
   | 'raise'
   | 'sip'
   | 'toast'
   | 'reach'
   | 'type'
+  /** reaching back to slip his backpack off onto the bench */
+  | 'bag_grab'
+  | 'bag_lift'
+  | 'bag_set'
   /** his near hand resting on his lap, the cup set down */
   | 'rest';
 
@@ -17,30 +24,37 @@ export type Beat = {
   readonly shut?: boolean;
 };
 
-/** A sip on the move, standing or on the bench: up to his lips, a slow taste, back down. */
+/** A sip on the move, standing or walking: up to his lips, a slow taste, back down. */
 export const SIP: readonly Beat[] = [
-  { arm: 'lift', ms: 180 },
-  { arm: 'raise', ms: 200 },
-  { arm: 'sip', ms: 950, shut: true },
-  { arm: 'raise', ms: 200 },
-  { arm: 'lift', ms: 180 },
+  { arm: 'lift', ms: 190 },
+  { arm: 'raise', ms: 210 },
+  { arm: 'sip', ms: 960, shut: true },
+  { arm: 'raise', ms: 210 },
+  { arm: 'lift', ms: 190 },
 ];
 
 /**
- * Sitting, on the bench or at his desk: he stops typing, closes his hand
- * over the cup's lid, lifts it, brings it up past his chest to his lips, and
- * takes a slow sip with his eyes shut. Then he holds it at his chest for a
- * moment, steam rising, before he sets it back down where it stood.
+ * Sitting, on the bench or at his desk: he stops typing, reaches smoothly
+ * to the cup, lifts it through carry/lower mid-beats up to his chest and
+ * lips, takes a slow sip with his eyes shut, pauses with steam rising, and
+ * eases it back down cleanly onto its spot (slightly slower on the way down
+ * for a gentle, natural landing).
  */
 export const SEAT_SIP: readonly Beat[] = [
-  { arm: 'reach', ms: 240 },
-  { arm: 'lift', ms: 200 },
-  { arm: 'hold', ms: 220 },
-  { arm: 'raise', ms: 220 },
-  { arm: 'sip', ms: 1000, shut: true },
-  { arm: 'raise', ms: 200 },
-  { arm: 'hold', ms: 700 },
-  { arm: 'lift', ms: 220 },
+  { arm: 'reach', ms: 220 },
+  { arm: 'lift', ms: 180 },
+  { arm: 'lower', ms: 150 },
+  { arm: 'carry', ms: 140 },
+  { arm: 'hold', ms: 190 },
+  { arm: 'mid', ms: 140 },
+  { arm: 'raise', ms: 150 },
+  { arm: 'sip', ms: 1050, shut: true },
+  { arm: 'raise', ms: 160 },
+  { arm: 'mid', ms: 150 },
+  { arm: 'hold', ms: 600 },
+  { arm: 'carry', ms: 160 },
+  { arm: 'lower', ms: 170 },
+  { arm: 'lift', ms: 210 },
   { arm: 'reach', ms: 220 },
 ];
 
@@ -169,6 +183,23 @@ export function createPlayhead() {
   };
 }
 
+/** Total length of the walk-to-sit transition, in ms. */
+export const SIT_DOWN_MS = 720;
+/** Number of discrete pixel-art keyframes for the sit-down transition. */
+export const SIT_DOWN_FRAMES = 8;
+
+/**
+ * Which keyframe (0..SIT_DOWN_FRAMES-1) of sitting down he is on `t` ms
+ * after reaching the bench, or null once his hips are settled on the seat.
+ */
+export function sitDownAt(t: number): number | null {
+  if (t < 0 || t >= SIT_DOWN_MS) return null;
+  return Math.min(
+    SIT_DOWN_FRAMES - 1,
+    Math.floor((t / SIT_DOWN_MS) * SIT_DOWN_FRAMES),
+  );
+}
+
 /** One step of settling in on the bench: what his arm, bag and laptop are doing, and for how long. */
 type Settle = {
   readonly ms: number;
@@ -179,19 +210,22 @@ type Settle = {
 };
 
 /**
- * Once he sits on the bench: a moment with his coffee at his chest, then he
- * sets it down on the seat in front of him (the same hand and the same
- * beats as setting it down after a sip), slips his bag off onto the bench,
- * and takes his laptop out. After the last step he opens it and works.
+ * Once he is seated on the bench: a moment with his coffee at his chest,
+ * then he sets it down cleanly on the bench beside his hip, reaches back to
+ * slip his backpack off onto the seat beside the cup, pulls his laptop out,
+ * and opens it to work.
  */
 const SETTLE: readonly Settle[] = [
-  { ms: 900, arm: 'hold', bag: 'on', lid: 'away' },
-  { ms: 240, arm: 'lift', bag: 'on', lid: 'away' },
-  { ms: 200, arm: 'reach', bag: 'on', lid: 'away' },
-  { ms: 300, arm: 'rest', bag: 'on', lid: 'away' },
-  { ms: 300, arm: 'rest', bag: 'lift', lid: 'away' },
-  { ms: 380, arm: 'rest', bag: 'off', lid: 'away' },
-  { ms: 450, arm: 'type', bag: 'off', lid: 'shut' },
+  { ms: 600, arm: 'hold', bag: 'on', lid: 'away' },
+  { ms: 170, arm: 'carry', bag: 'on', lid: 'away' },
+  { ms: 180, arm: 'lower', bag: 'on', lid: 'away' },
+  { ms: 220, arm: 'lift', bag: 'on', lid: 'away' },
+  { ms: 210, arm: 'reach', bag: 'on', lid: 'away' },
+  { ms: 220, arm: 'bag_grab', bag: 'on', lid: 'away' },
+  { ms: 260, arm: 'bag_lift', bag: 'lift', lid: 'away' },
+  { ms: 260, arm: 'bag_set', bag: 'off', lid: 'away' },
+  { ms: 260, arm: 'rest', bag: 'off', lid: 'away' },
+  { ms: 420, arm: 'type', bag: 'off', lid: 'shut' },
 ];
 
 /** The step of settling in `t` ms after he sat down, or null once he has settled and opened the laptop. */
