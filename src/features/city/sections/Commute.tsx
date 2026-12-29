@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { JOBS, NOW_CARD, SECTIONS } from '../data/site.data';
+import { FINE } from '../engine/character';
 import { createCommute } from '../engine/commuteScene';
 import { clamp } from '../engine/pixel';
 import { useLazyRef } from '../hooks/useLazyRef';
@@ -97,6 +98,8 @@ export default function Commute() {
   const { box: stage, canvas } = usePixelCanvas({
     // Smaller pixels on phones, so a whole office and its sign fit on screen.
     scale: phone ? 2 : 3.6,
+    // Aditya is drawn with finer pixels than the street
+    detail: FINE,
     loopTarget: sec,
     build: (w, h) => scene.current.build(w, h),
     frame: (c, now) => {
