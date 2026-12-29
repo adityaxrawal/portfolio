@@ -7,8 +7,9 @@ import { CUP, CUP_TIP } from './sprites';
 /** A point in his own pixels, relative to his body's anchor, as if he faces right. */
 export type P = readonly [number, number];
 
-/** Where an arm goes for one beat: shoulder to elbow to wrist, and how the cup sits in the hand. */
+/** Where an arm goes for one beat: optional shoulder shift (for natural leaning), elbow, wrist, and cup. */
 export type ArmAt = {
+  readonly shoulder?: P;
   readonly elbow: P;
   readonly wrist: P;
   readonly cup: 'up' | 'tip' | 'none';
@@ -52,7 +53,13 @@ export const armTo = (
   cup: ArmAt['cup'],
   upper: number,
   fore: number,
-): ArmAt => ({ elbow: elbowFor(shoulder, wrist, upper, fore), wrist, cup });
+  shifted?: boolean,
+): ArmAt => ({
+  ...(shifted ? { shoulder } : {}),
+  elbow: elbowFor(shoulder, wrist, upper, fore),
+  wrist,
+  cup,
+});
 
 /** The sleeve of an arm, shoulder to wrist, as one bent tube. */
 export function drawSleeve(
@@ -64,7 +71,7 @@ export function drawSleeve(
   f: Facing,
   shades: Shades,
 ) {
-  const [sx, sy] = shoulder;
+  const [sx, sy] = at.shoulder ?? shoulder;
   const [ex, ey] = at.elbow;
   const [wx, wy] = at.wrist;
   tubes(
@@ -74,7 +81,7 @@ export function drawSleeve(
     f,
     [
       [sx, sy, ex, ey, 6],
-      [ex, ey, wx, wy, 6],
+      [ex, ey, wx, wy, 5],
     ],
     shades,
   );
@@ -110,4 +117,4 @@ export function drawSteam(
 }
 
 /** Steam rises from just above the lid of an upright cup in the hand at `wrist`. */
-export const steamOverCup = (wrist: P): P => [wrist[0] + 5, wrist[1] - 12];
+export const steamOverCup = (wrist: P): P => [wrist[0] + 4, wrist[1] - 11];
