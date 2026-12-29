@@ -1,14 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
-/** The page's sections, drawn as stations on the Purple Line. */
-const STATIONS = [
-  ['about', 'About'],
-  ['work', 'Work'],
-  ['projects', 'Projects'],
-  ['research', 'Research'],
-  ['skills', 'Skills'],
-  ['contact', 'Contact'],
-] as const;
+import { STATIONS } from '../data/site.data';
 
 export default function RouteNav() {
   const ref = useRef<HTMLElement>(null);

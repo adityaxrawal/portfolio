@@ -17,6 +17,25 @@ export const HERO = {
   cta: { work: 'See my work', contact: 'Contact me' },
 };
 
+/** The page's sections, in order: the stations on the menu and the footer's links. */
+export const STATIONS = [
+  ['about', 'About'],
+  ['work', 'Work'],
+  ['projects', 'Projects'],
+  ['research', 'Research'],
+  ['skills', 'Skills'],
+  ['contact', 'Contact'],
+] as const;
+
+/** The footer's words. */
+export const FOOTER = {
+  line: 'Good products make hard numbers feel simple. Now I’m learning the numbers behind markets.',
+  heads: { sections: 'Sections', elsewhere: 'Elsewhere', hi: 'Say hi' },
+  top: 'Back to top',
+  scene:
+    'Aditya at his desk with his laptop and books, by a big window looking out over Bengaluru and the Purple Line at the same hour as the city at the top of the page',
+};
+
 /** Section headings and the one-line intros some sections have. */
 export const SECTIONS = {
   about: { title: 'About' },
