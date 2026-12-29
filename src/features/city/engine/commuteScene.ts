@@ -174,76 +174,114 @@ export function createCommute(offices: Office[]) {
   };
 
   /**
-   * The bus shelter at the end of the walk: a platform, a roof, a glass
-   * back with a lit poster, a wooden bench, and the "Where next?" sign.
+   * The bus shelter at the end of the walk: proportioned realistically to
+   * Aditya's height (`~48px`) with generous headroom, a 3-bay glass back with
+   * mullions and a lit route poster, a wider wooden bench, a taller avenue
+   * street lamp, and the "Where next?" sign standing beside it.
    */
   const busStop = (c: Ctx, bxs: number, gy: number, dark: number) => {
     const edge = mix('#2A2532', '#0B0910', dark);
     const metal = mix('#5E5A6C', '#26232F', dark);
-    const metalHi = mix(metal, '#FFFFFF', 0.22);
+    const metalHi = mix(metal, '#FFFFFF', 0.24);
     const wood = mix('#A06A3C', '#4A3426', dark * 0.7);
-    const L = bxs - 32;
-    drawLamp(c, bxs - 50, gy, dark, 46);
-    // raised platform
-    R(c, L - 5, gy - 2, 80, 2, mix('#A39DAF', '#2E2A38', dark));
-    R(c, L - 5, gy - 2, 80, 1, mix('#C6C0D0', '#3E3948', dark));
-    // glass back panel, framed, with a poster that lights up at night
+    const L = bxs - 44;
+    const W_SH = 94;
+    const roofY = gy - 64;
+
+    // Avenue street lamp towering cleanly above the shelter roof
+    drawLamp(c, bxs - 64, gy, dark, 76);
+
+    // Raised concrete platform spanning wider than the shelter posts
+    R(c, L - 6, gy - 2, W_SH + 14, 2, mix('#A39DAF', '#2E2A38', dark));
+    R(c, L - 6, gy - 2, W_SH + 14, 1, mix('#C6C0D0', '#3E3948', dark));
+
+    // Tall 3-bay glass back panel with steel frame & diagonal glints
+    const glassTop = gy - 59;
+    const glassH = 44;
     R(
       c,
       L + 2,
-      gy - 38,
-      66,
-      22,
-      `rgba(170,210,240,${(0.3 - dark * 0.12).toFixed(2)})`,
+      glassTop,
+      W_SH - 2,
+      glassH,
+      `rgba(165,205,240,${(0.22 - dark * 0.1).toFixed(2)})`,
     );
-    R(c, L + 2, gy - 38, 66, 1, metal);
-    R(c, L + 2, gy - 17, 66, 1, metal);
-    R(c, bxs + 21, gy - 36, 12, 18, edge);
-    R(c, bxs + 22, gy - 35, 10, 16, dark > 0.45 ? '#FFEBC0' : '#EEF2F8');
-    R(c, bxs + 23, gy - 33, 8, 5, T.acc);
-    R(c, bxs + 23, gy - 26, 8, 1, '#8A8698');
-    R(c, bxs + 23, gy - 24, 6, 1, '#8A8698');
-    // posts
-    for (const px of [L + 1, L + 67]) {
-      R(c, px - 1, gy - 42, 4, 40, edge);
-      R(c, px, gy - 41, 2, 39, metal);
-      R(c, px, gy - 41, 1, 39, metalHi);
+    R(c, L + 2, glassTop, W_SH - 2, 1, metal);
+    R(c, L + 2, glassTop + glassH - 1, W_SH - 2, 1, metal);
+    // Two slender vertical mullions dividing the shelter into 3 clean bays
+    for (const mx of [L + 32, L + 62]) {
+      R(c, mx, glassTop, 1, glassH, metal);
     }
-    // roof slab
-    R(c, L - 3, gy - 47, 76, 6, edge);
-    R(c, L - 2, gy - 46, 74, 4, T.acc);
-    R(c, L - 2, gy - 46, 74, 1, mix(T.acc, '#FFFFFF', 0.35));
-    R(c, L - 2, gy - 43, 74, 1, mix(T.acc, '#000000', 0.3));
+    // Faint diagonal reflections in the glass panes
+    const glint = `rgba(220,238,255,${(0.1 - dark * 0.05).toFixed(2)})`;
+    for (const gx of [L + 8, L + 38]) {
+      for (let k = 0; k < 10; k++) {
+        R(c, gx + k, glassTop + 18 - k, 1, 1, glint);
+      }
+    }
+
+    // Lit route/ad poster box inside the right glass bay (clear of his laptop)
+    const px = bxs + 24;
+    const py = gy - 51;
+    R(c, px, py, 16, 26, edge);
+    R(c, px + 1, py + 1, 14, 24, dark > 0.45 ? '#F7E7C4' : '#EEF2F8');
+    R(c, px + 2, py + 3, 12, 7, T.acc);
+    R(c, px + 3, py + 4, 10, 1, mix(T.acc, '#FFFFFF', 0.45));
+    R(c, px + 2, py + 12, 12, 1, '#7A788B');
+    R(c, px + 2, py + 14, 10, 1, '#9A96A8');
+    R(c, px + 2, py + 16, 11, 1, '#9A96A8');
+    // Tiny purple/blue metro-feeder route dot lines at bottom of poster
+    R(c, px + 2, py + 20, 12, 1, '#7E3C9C');
+    R(c, px + 3, py + 20, 2, 1, '#FFFFFF');
+    R(c, px + 10, py + 20, 2, 1, '#FFFFFF');
+
+    // Structural shelter posts (left, center-back hint, right) reaching full height
+    for (const postX of [L + 1, L + W_SH - 1]) {
+      R(c, postX - 1, roofY + 1, 4, gy - 2 - (roofY + 1), edge);
+      R(c, postX, roofY + 1, 2, gy - 2 - (roofY + 1), metal);
+      R(c, postX, roofY + 1, 1, gy - 2 - (roofY + 1), metalHi);
+    }
+
+    // Tall sleek cantilevered roof fascia with generous headroom above Aditya
+    R(c, L - 4, roofY - 6, W_SH + 10, 7, edge);
+    R(c, L - 3, roofY - 5, W_SH + 8, 5, T.acc);
+    R(c, L - 3, roofY - 5, W_SH + 8, 1, mix(T.acc, '#FFFFFF', 0.36));
+    R(c, L - 3, roofY - 1, W_SH + 8, 1, mix(T.acc, '#000000', 0.3));
+    // Subtle dark soffit underside & soft overhead tube light after dusk
+    R(c, L - 1, roofY + 1, W_SH + 4, 1, mix('#3A3F52', '#101420', dark));
     if (dark > 0.45) {
-      R(c, bxs - 8, gy - 41, 16, 1, '#FFF0B0');
+      R(c, bxs - 12, roofY + 1, 24, 1, '#FFF1BE');
       R(
         c,
-        bxs - 14,
-        gy - 40,
-        28,
-        24,
-        `rgba(255,236,170,${(0.1 * dark).toFixed(2)})`,
+        bxs - 20,
+        roofY + 2,
+        40,
+        34,
+        `rgba(255,238,184,${(0.065 * dark).toFixed(3)})`,
       );
     }
-    // wooden bench: backrest, seat and metal legs, built to his seat height
+
+    // Wider wooden bench: backrest, seat and steel legs built to his seat height
     const sy = gy - SEAT_UP;
-    R(c, bxs - 25, sy - 9, 46, 4, edge);
-    R(c, bxs - 24, sy - 8, 44, 2, wood);
-    R(c, bxs - 24, sy - 8, 44, 1, mix(wood, '#FFFFFF', 0.25));
-    R(c, bxs - 22, sy - 5, 1, 5, metal);
-    R(c, bxs + 17, sy - 5, 1, 5, metal);
-    R(c, bxs - 25, sy, 46, 4, edge);
-    R(c, bxs - 24, sy + 1, 44, 2, wood);
-    R(c, bxs - 24, sy + 1, 44, 1, mix(wood, '#FFFFFF', 0.25));
-    R(c, bxs - 23, sy + 4, 2, gy - 2 - (sy + 4), metal);
-    R(c, bxs + 17, sy + 4, 2, gy - 2 - (sy + 4), metal);
-    // The walk ends where the "Where I am now" card does: what comes next.
-    // Keep the whole sign on screen, even on a narrow phone.
+    const bx = bxs - 33;
+    const bw = 53;
+    R(c, bx, sy - 9, bw, 4, edge);
+    R(c, bx + 1, sy - 8, bw - 2, 2, wood);
+    R(c, bx + 1, sy - 8, bw - 2, 1, mix(wood, '#FFFFFF', 0.25));
+    R(c, bx + 3, sy - 5, 1, 5, metal);
+    R(c, bx + bw - 4, sy - 5, 1, 5, metal);
+    R(c, bx, sy, bw, 4, edge);
+    R(c, bx + 1, sy + 1, bw - 2, 2, wood);
+    R(c, bx + 1, sy + 1, bw - 2, 1, mix(wood, '#FFFFFF', 0.25));
+    R(c, bx + 3, sy + 4, 2, gy - 2 - (sy + 4), metal);
+    R(c, bx + bw - 5, sy + 4, 2, gy - 2 - (sy + 4), metal);
+
+    // "Where next?" signpost standing cleanly beside the wider shelter
     const signHalf = Math.ceil((textW5('WHERE NEXT?') + 12) / 2);
-    const sgx = Math.min(bxs + 48, W - signHalf - 3);
-    R(c, sgx - 1, gy - 56, 4, 54, edge);
-    R(c, sgx, gy - 55, 2, 53, metal);
-    R(c, sgx, gy - 55, 1, 53, metalHi);
+    const sgx = Math.min(bxs + 100, W - signHalf - 3);
+    R(c, sgx - 1, gy - 72, 4, 70, edge);
+    R(c, sgx, gy - 71, 2, 69, metal);
+    R(c, sgx, gy - 71, 1, 69, metalHi);
     const board = (
       msg: string,
       y: number,
@@ -266,13 +304,13 @@ export function createCommute(offices: Office[]) {
     };
     board(
       'WHERE NEXT?',
-      gy - 72,
+      gy - 82,
       13,
       T.acc,
       '#FFFFFF',
       mix(T.acc, '#FFFFFF', 0.55),
     );
-    board("LET'S SEE", gy - 57, 11, '#0E0A14', '#FFC53D');
+    board("LET'S SEE", gy - 67, 11, '#0E0A14', '#FFC53D');
   };
 
   /**
@@ -379,7 +417,7 @@ export function createCommute(offices: Office[]) {
       drawOffice(c, o, bx, gy, dark, near, now);
     });
     const bxs = Math.round(bench - camX);
-    if (bxs < W + 60) busStop(c, bxs, gy, dark);
+    if (bxs < W + 90) busStop(c, bxs, gy, dark);
     drawRoad(c, W, gy, H, dark, Math.round(camX));
     // The walker.
     pace(p, k, reduced);
