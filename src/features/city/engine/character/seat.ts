@@ -42,7 +42,7 @@ const PLACES: Readonly<Record<Place, { cup: P; bag: P }>> = {
 };
 
 /** His bag on his back as he sits down (hugging his straight back just like in STAND), and lifted off it. */
-const BAG_WORN: P = [-12, -39];
+const BAG_WORN: P = [-8, -39];
 const BAG_LIFT: P = [-23, -36];
 
 /** His near shoulder and the lens of his glasses. */
@@ -140,8 +140,8 @@ function drawStrap(c: Ctx, x: number, y: number, f: Facing) {
     y,
     f,
     [
-      [-6, -67, -1, -68, 2],
-      [-1, -68, 6, -63, 2],
+      [-4, -66, 0, -67, 2],
+      [0, -67, 6, -63, 2],
       [6, -63, 9, -53, 2],
     ],
     STRAP,
