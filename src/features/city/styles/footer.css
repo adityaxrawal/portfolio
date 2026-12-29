@@ -1,5 +1,6 @@
-/* The footer: its text on the wall of the pixel room where Aditya works,
-   which fills the whole footer in the Contact section's navy. */
+/* The footer: its text sits on the upper wall of Aditya's lived-in
+   Bengaluru apartment overlooking the city, Vidhana Soudha, moon and
+   the Purple Line metro. */
 .foot {
   position: relative;
   overflow: hidden;
@@ -14,13 +15,20 @@
 .foot-in {
   position: relative;
   z-index: 1;
-  padding-top: 72px;
+  padding-top: 56px;
+  /* Let clicks and hover pointers pass straight through the open room area
+     below the links so the football, lamps, fairy lights and turntable react. */
+  pointer-events: none;
+}
+.foot-top,
+.foot-bottom {
+  pointer-events: auto;
 }
 .foot-top {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 40px 64px;
+  gap: 36px 64px;
 }
 .foot-name {
   margin: 0;
@@ -32,7 +40,7 @@
 }
 .foot-line {
   max-width: 420px;
-  margin: 16px 0 0;
+  margin: 14px 0 0;
   color: #dce6f5;
 }
 .foot-cols {
@@ -74,8 +82,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 44px;
-  padding-top: 18px;
+  margin-top: 34px;
+  padding-top: 16px;
   border-top: 1px solid rgba(169, 205, 247, 0.22);
   font-size: 14px;
   color: #c9d6ec;
@@ -83,9 +91,23 @@
 .foot-bottom p {
   margin: 0;
 }
+.foot-hint {
+  font: 500 12px var(--mono);
+  letter-spacing: 0.04em;
+  color: rgba(182, 212, 248, 0.72);
+  transition: color 0.2s;
+}
+.foot-hint.is-live {
+  color: #ffd88c;
+}
+@media (max-width: 720px) {
+  .foot-hint {
+    display: none;
+  }
+}
 @media (max-width: 559px) {
   .foot-in {
-    padding-top: 56px;
+    padding-top: 48px;
   }
   .foot-name {
     font-size: 30px;
@@ -101,7 +123,7 @@
     grid-column: 1 / -1;
   }
   .foot-bottom {
-    margin-top: 32px;
+    margin-top: 28px;
   }
 }
 

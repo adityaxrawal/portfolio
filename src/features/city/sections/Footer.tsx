@@ -60,10 +60,10 @@ function BuddyIcon({ kind }: { kind: BuddyKind }) {
   return <canvas ref={cv} className="pix" aria-hidden="true" />;
 }
 
-/** Below this width the footer stacks its text and the room gets a narrower window. */
+/** Below this width the footer stacks its text and the room gets a narrower layout. */
 const PHONE_W = 560;
-/** Height of the room under the footer's text, in CSS px. */
-const sceneHeight = (width: number) => (width && width < PHONE_W ? 305 : 325);
+/** Height of the living apartment room under the footer's text, in CSS px. */
+const sceneHeight = (width: number) => (width && width < PHONE_W ? 320 : 440);
 
 function BuddySwitch() {
   const [buddy, setBuddy] = useState(savedBuddy);
@@ -123,11 +123,13 @@ const ELSEWHERE = [
 export default function Footer() {
   const reduced = useReducedMotion();
   const scene = useLazyRef(createFooter);
+  const [note, setNote] = useState<string | null>(null);
+  const noteTimer = useRef<number | null>(null);
+
   // The scene fills the whole footer behind the text, at the header's pixel
-  // size and the header's hour, so the page ends under the sky it began with.
-  const { box, canvas, size } = usePixelCanvas<HTMLElement>({
+  // size and hour, so the page ends inside Aditya's room overlooking the city.
+  const { box, canvas, size, pointer } = usePixelCanvas<HTMLElement>({
     scale: CITY_SCALE,
-    // Aditya at his desk is drawn with finer pixels than the room
     detail: FINE,
     build: (w, h) => {
       const px = pxScale(CITY_SCALE);
@@ -142,6 +144,50 @@ export default function Footer() {
     frame: (c, now) =>
       scene.current.draw(c, now, cityClock.at(now) / 60, reduced),
   });
+
+  // Wire playful click/hover easter eggs directly on the room canvas
+  // (football kick, desk lamp, floor lamp, fairy lights, vinyl turntable).
+  useEffect(() => {
+    const cv = canvas.current;
+    if (!cv) return;
+
+    const onMove = (e: PointerEvent) => {
+      const pt = pointer({
+        clientX: e.clientX,
+        clientY: e.clientY,
+        currentTarget: cv,
+      });
+      const hit = scene.current.hitTest(pt.x, pt.y);
+      cv.style.cursor = hit ? 'pointer' : 'default';
+    };
+
+    const onLeave = () => {
+      cv.style.cursor = 'default';
+    };
+
+    const onClick = (e: MouseEvent) => {
+      const pt = pointer({
+        clientX: e.clientX,
+        clientY: e.clientY,
+        currentTarget: cv,
+      });
+      const msg = scene.current.interact(pt.x, pt.y);
+      if (!msg) return;
+      setNote(msg);
+      if (noteTimer.current) window.clearTimeout(noteTimer.current);
+      noteTimer.current = window.setTimeout(() => setNote(null), 2200);
+    };
+
+    cv.addEventListener('pointermove', onMove);
+    cv.addEventListener('pointerleave', onLeave);
+    cv.addEventListener('click', onClick);
+    return () => {
+      cv.removeEventListener('pointermove', onMove);
+      cv.removeEventListener('pointerleave', onLeave);
+      cv.removeEventListener('click', onClick);
+      if (noteTimer.current) window.clearTimeout(noteTimer.current);
+    };
+  }, [canvas, pointer, scene]);
 
   return (
     <footer className="foot" ref={box}>
@@ -201,6 +247,12 @@ export default function Footer() {
         <div className="foot-bottom">
           <p>
             © {new Date().getFullYear()} {OWNER.name}
+          </p>
+          <p
+            className={`foot-hint${note ? ' is-live' : ''}`}
+            aria-live="polite"
+          >
+            {note ?? FOOTER.hint}
           </p>
           <BuddySwitch />
         </div>
