@@ -4,11 +4,13 @@ import type { Facing } from './grid';
 import {
   SEAT_SIP,
   SIP,
+  SIT_DOWN_MS,
   blinkAt,
   createPlayhead,
   createRoutine,
   keysAt,
   settleAt,
+  sitDownAt,
   steamAt,
   type Beat,
 } from './motion';
@@ -62,8 +64,7 @@ function working(
   now: number,
   still: boolean,
 ): Frame {
-  const steaming =
-    !still && (!beat || beat.arm === 'reach' || beat.arm === 'hold');
+  const steaming = !still && (!beat || beat.arm === 'hold');
   return {
     ...settled(body),
     arm: beat?.arm ?? 'type',
@@ -97,7 +98,21 @@ export function createWalker(seed = 7) {
       // reduced motion: straight to the settled scene, nothing moving
       return working('bench', null, o.now, true);
     }
-    const st = settleAt(t - satAt);
+    const elapsed = t - satAt;
+    const sit = sitDownAt(elapsed);
+    if (sit !== null)
+      return {
+        body: 'sit_down',
+        step: -1,
+        sit,
+        arm: 'hold',
+        keys: 2,
+        eyes: eyesFor(null, o.now, false, 'open'),
+        steam: steamAt(o.now),
+        bag: 'on',
+        lid: 'away',
+      };
+    const st = settleAt(elapsed - SIT_DOWN_MS);
     if (st)
       return {
         body: 'bench',
