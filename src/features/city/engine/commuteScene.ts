@@ -357,7 +357,7 @@ export function createCommute(offices: Office[]) {
     const camX = clamp(p / 0.88, 0, 1) * (worldW - W);
     let sx = W * 0.26;
     if (p > 0.88)
-      sx = lerp(W * 0.26, bench - camX - 6, clamp((p - 0.88) / 0.08, 0, 1));
+      sx = lerp(W * 0.26, bench - camX - 2, clamp((p - 0.88) / 0.08, 0, 1));
     const sitting = p > 0.965;
     const wx = camX + sx;
     const hr = 6.2 + p * 16.4;
