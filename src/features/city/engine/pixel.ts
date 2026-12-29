@@ -525,22 +525,26 @@ export const pxScale = (want: number) => {
 /**
  * Size a pixel-art canvas to fill a box so that every art pixel covers the
  * same whole number of screen pixels. Uneven stretching is what made the
- * pixel lettering hard to read in the first mockup.
+ * pixel lettering hard to read in the first mockup. `detail` gives the
+ * canvas that many pixels across each art pixel, for sprites drawn finer
+ * than the scene; the scene still works in art pixels.
  */
 export const fitPix = (
   cv: HTMLCanvasElement,
   want: number,
   hostW: number,
   hostH: number,
+  detail = 1,
 ): [number, number, number] => {
   const s = pxScale(want);
   const w = Math.max(8, Math.ceil(hostW / s));
   const h = Math.max(8, Math.ceil(hostH / s));
-  if (cv.width !== w || cv.height !== h) {
-    cv.width = w;
-    cv.height = h;
-    cv.style.width = `${w * s}px`;
-    cv.style.height = `${h * s}px`;
+  const d = Math.max(1, Math.round(detail));
+  if (cv.width !== w * d || cv.height !== h * d) {
+    cv.width = w * d;
+    cv.height = h * d;
   }
+  cv.style.width = `${w * s}px`;
+  cv.style.height = `${h * s}px`;
   return [w, h, s];
 };
