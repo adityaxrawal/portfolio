@@ -1,4 +1,5 @@
-import { siGithub } from 'simple-icons';
+import { useEffect, useRef, useState } from 'react';
+import { siGithub, siX } from 'simple-icons';
 
 import { CONTACT, OWNER } from '../../data/site.data';
 import { emit } from '../../lib/events';
@@ -7,12 +8,13 @@ import { emit } from '../../lib/events';
 const ICON = {
   mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
   github: siGithub.path,
+  x: siX.path,
   work: 'M9 6V4h6v2M3 7h18v12H3zM3 12h18',
   doc: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',
 };
 
 const Glyph = ({ d }: { d: string }) => {
-  const filled = d === ICON.github;
+  const filled = d === ICON.github || d === ICON.x;
   return (
     <svg className="glyph" viewBox="0 0 24 24" aria-hidden="true">
       <path
@@ -26,7 +28,8 @@ const Glyph = ({ d }: { d: string }) => {
   );
 };
 
-const short = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '');
+const short = (url: string) =>
+  url.replace(/^https?:\/\/(www\.)?/, '').replace(/^linkedin\.com\//, '');
 
 const REACH = [
   {
@@ -41,15 +44,35 @@ const REACH = [
     text: OWNER.linkedIn ? short(OWNER.linkedIn) : '',
     icon: ICON.work,
   },
+  {
+    label: 'X',
+    href: OWNER.twitter,
+    text: '@adityaxrawal',
+    icon: ICON.x,
+  },
   { label: 'Résumé', href: OWNER.resume, text: CONTACT.resume, icon: ICON.doc },
 ];
 
 /** "Other ways to reach me": email with a copy button, GitHub, LinkedIn and the résumé. */
 export function ReachCard() {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
   /** For visitors whose browser has no mail app set up. */
   const copyEmail = () => {
     void navigator.clipboard?.writeText(OWNER.email).then(
-      () => emit({ type: 'toast', text: CONTACT.copied }),
+      () => {
+        emit({ type: 'toast', text: CONTACT.copied });
+        setCopied(true);
+        if (timerRef.current) window.clearTimeout(timerRef.current);
+        timerRef.current = window.setTimeout(() => setCopied(false), 2000);
+      },
       () => emit({ type: 'toast', text: OWNER.email }),
     );
   };
@@ -66,7 +89,7 @@ export function ReachCard() {
             </span>
           </a>
           <button className="copybtn" type="button" onClick={copyEmail}>
-            {CONTACT.copy}
+            {copied ? 'Copied ✓' : CONTACT.copy}
           </button>
         </li>
         {REACH.map((r) =>

@@ -13,12 +13,11 @@ import {
   DAILY_CONTACT_LIMIT,
   getContactRateStatus,
   recordContactMailSent,
-  warmClientIpCache,
 } from './contactRateLimit';
 import { Postmark, Stamp } from './Stamp';
 
 // Mirrors prod-be ContactRequest.java & InputSanitizerService.java validation.
-const NAME_RE = /^[a-zA-Z\s'-]+$/;
+const NAME_RE = /^[\p{L}\p{M}\s'.-]+$/u;
 const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 const COLD_START_HINT_MS = 5_000;
 
@@ -108,7 +107,6 @@ export function LetterForm({
 
   useEffect(() => {
     mountedRef.current = true;
-    warmClientIpCache();
 
     const syncAcrossTabs = () => {
       const status = getContactRateStatus();
@@ -274,10 +272,11 @@ export function LetterForm({
             autoComplete="name"
             placeholder={CONTACT.fields.namePlaceholder}
             aria-invalid={!!errors.name}
+            aria-describedby={errors.name ? 'fName-err' : undefined}
             readOnly={isSending}
             onChange={() => clearFieldError('name')}
           />
-          <span className="err" role="alert">
+          <span id="fName-err" className="err" role="alert">
             {errors.name}
           </span>
         </label>
@@ -294,10 +293,11 @@ export function LetterForm({
             autoComplete="email"
             placeholder={CONTACT.fields.emailPlaceholder}
             aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? 'fEmail-err' : undefined}
             readOnly={isSending}
             onChange={() => clearFieldError('email')}
           />
-          <span className="err" role="alert">
+          <span id="fEmail-err" className="err" role="alert">
             {errors.email}
           </span>
         </label>
@@ -311,10 +311,11 @@ export function LetterForm({
           maxLength={200}
           placeholder={CONTACT.fields.subjectPlaceholder}
           aria-invalid={!!errors.subject}
+          aria-describedby={errors.subject ? 'fSubject-err' : undefined}
           readOnly={isSending}
           onChange={() => clearFieldError('subject')}
         />
-        <span className="err" role="alert">
+        <span id="fSubject-err" className="err" role="alert">
           {errors.subject}
         </span>
       </label>
@@ -324,10 +325,11 @@ export function LetterForm({
         <textarea
           id="fMsg"
           name="message"
-          maxLength={1000}
+          maxLength={2000}
           rows={6}
           placeholder={CONTACT.fields.letterPlaceholder}
           aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? 'fMsg-err' : undefined}
           readOnly={isSending}
           onChange={(e) => {
             setMsgLen(e.target.value.length);
@@ -335,7 +337,7 @@ export function LetterForm({
           }}
         />
       </label>
-      <div className="err" role="alert">
+      <div id="fMsg-err" className="err" role="alert">
         {errors.message}
       </div>
 
@@ -356,7 +358,7 @@ export function LetterForm({
 
       <div className="formrow">
         <small>
-          {msgLen} / 1000 · {counterNote}
+          {msgLen} / 2000 · {counterNote}
         </small>
         <button
           className="btn gold"

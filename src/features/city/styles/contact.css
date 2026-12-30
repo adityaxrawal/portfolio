@@ -90,7 +90,7 @@ form textarea {
 .marks {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
 }
 .stamp {
   display: grid;
@@ -252,7 +252,7 @@ form textarea {
 .elsewhere h3 {
   margin: 0 0 12px;
   font: 700 15px 'Pixelify Sans';
-  color: var(--accText);
+  color: var(--acc2);
 }
 .elsewhere ul {
   margin: 0;
