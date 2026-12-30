@@ -124,10 +124,13 @@ export function createCommute(offices: Office[]) {
     gy: number,
     dark: number,
   ) => {
+    const compact = W < 240;
     if (hr < 18.9) {
       const t = (hr - 5.6) / 13.3;
       const y = gy - 22 - Math.sin(Math.PI * t) * (gy - 60);
-      drawSun(c, W * (0.1 + 0.8 * t), y, 8, now, 1 - dark * 0.5);
+      // Keep the sun left of the ending signpost on narrow phone viewports.
+      const span = compact ? 0.58 : 0.8;
+      drawSun(c, W * (0.1 + span * t), y, 8, now, 1 - dark * 0.5);
     }
     if (hr > 18.2) {
       const t = (hr - 18.2) / 12;
@@ -278,7 +281,8 @@ export function createCommute(offices: Office[]) {
 
     // "Where next?" signpost standing cleanly beside the wider shelter
     const signHalf = Math.ceil((textW5('WHERE NEXT?') + 12) / 2);
-    const sgx = Math.min(bxs + 100, W - signHalf - 3);
+    const edgePad = W < 240 ? 10 : 4;
+    const sgx = Math.min(bxs + 100, W - signHalf - edgePad);
     R(c, sgx - 1, gy - 72, 4, 70, edge);
     R(c, sgx, gy - 71, 2, 69, metal);
     R(c, sgx, gy - 71, 1, 69, metalHi);
@@ -425,6 +429,14 @@ export function createCommute(offices: Office[]) {
     return cardFor(p, wx, ox);
   };
 
+  const stopProgress = (i: number) => {
+    if (i >= offices.length) return 0.99;
+    // Matches layout(): ox[i] = W * (0.78 + i * 1.12), worldW - W = W * (0.78 + (n - 1) * 1.12 + 0.61)
+    const span = 0.78 + (offices.length - 1) * 1.12 + 0.61;
+    const off = 0.78 + i * 1.12 - 0.26;
+    return clamp((0.88 * off) / span, 0, 0.88);
+  };
+
   return {
     build: (w: number, h: number) => {
       stars = makeStars(seed(5), w, (h - 26) * 0.6, 80);
@@ -432,6 +444,7 @@ export function createCommute(offices: Office[]) {
       H = h;
     },
     draw,
+    stopProgress,
     wave: () => {
       wave = 60;
     },

@@ -52,7 +52,7 @@ export function makeAssembly(
   const off = document.createElement('canvas');
   off.width = cols;
   off.height = rows;
-  const oc = off.getContext('2d');
+  const oc = off.getContext('2d', { willReadFrequently: true });
   const empty = {
     groups: [],
     cell,
@@ -176,7 +176,7 @@ const pixels = (
   const off = document.createElement('canvas');
   off.width = W;
   off.height = H;
-  const oc = off.getContext('2d');
+  const oc = off.getContext('2d', { willReadFrequently: true });
   if (!oc) return null;
   oc.imageSmoothingEnabled = smooth;
   oc.drawImage(src, 0, 0, W, H);

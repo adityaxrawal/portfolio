@@ -248,17 +248,17 @@ export function propHitBoxes(
         }
       : null,
     fairy: {
-      x: r.x0 + 2,
-      y: r.top - 1,
-      w: Math.max(12, r.x1 - r.x0 - 4),
-      h: 10,
+      x: r.x0,
+      y: r.top - 4,
+      w: Math.max(12, r.x1 - r.x0),
+      h: 18,
     },
     music: a.lounge
       ? {
-          x: a.fridgeX,
-          y: a.fridgeY - 36,
-          w: 22,
-          h: 14,
+          x: a.fridgeX - 4,
+          y: a.fridgeY - 40,
+          w: 30,
+          h: 20,
         }
       : null,
   };
