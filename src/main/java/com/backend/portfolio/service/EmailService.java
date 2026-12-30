@@ -79,7 +79,8 @@ public class EmailService {
 
             mailSender.send(message);
 
-            logger.info("Contact email sent successfully from: {}", cleanEmail);
+            logger.info("Contact email sent successfully (domain={})",
+                    cleanEmail.contains("@") ? cleanEmail.substring(cleanEmail.indexOf('@') + 1) : "unknown");
 
         } catch (org.springframework.mail.MailException | MessagingException e) {
             logger.error("Failed to send contact email: {}", e.getMessage());
@@ -206,7 +207,7 @@ public class EmailService {
                 + "<td align=\"left\" valign=\"top\">"
                 + "<div style=\"font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8a6f4a;margin-bottom:4px;\">To</div>"
                 + "<div style=\"font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:14px;font-weight:700;color:#1c2540;line-height:1.45;\">Aditya Rawal</div>"
-                + "<div style=\"font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;color:#6b5a44;line-height:1.45;\">Bengaluru 560001</div>"
+                + "<div style=\"font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;color:#6b5a44;line-height:1.45;\">Bengaluru 560103</div>"
                 + "</td>"
                 + "<td align=\"right\" valign=\"top\" style=\"width:120px;\">"
                 + "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border:2px solid #7d8597;border-radius:3px;\">"

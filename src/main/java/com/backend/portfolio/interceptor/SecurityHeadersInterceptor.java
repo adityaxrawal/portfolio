@@ -19,15 +19,11 @@ public class SecurityHeadersInterceptor implements HandlerInterceptor {
         // Prevent MIME-sniffing attacks
         response.setHeader("X-Content-Type-Options", "nosniff");
         
-        // Enable XSS protection in older browsers
-        response.setHeader("X-XSS-Protection", "1; mode=block");
-        
         // Enforce HTTPS in production (Cloud Run terminates TLS)
         response.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
         
-        // Content Security Policy - adjust as needed for your application
-        response.setHeader("Content-Security-Policy", 
-            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:");
+        // API-only responses should not execute scripts or be framed
+        response.setHeader("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'");
         
         // Referrer Policy
         response.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");

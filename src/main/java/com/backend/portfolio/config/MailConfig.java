@@ -32,6 +32,15 @@ public class MailConfig {
     @Value("${spring.mail.properties.mail.smtp.ssl.trust}")
     private String sslTrust;
 
+    @Value("${spring.mail.properties.mail.smtp.connectiontimeout:5000}")
+    private int connectionTimeoutMs;
+
+    @Value("${spring.mail.properties.mail.smtp.timeout:10000}")
+    private int timeoutMs;
+
+    @Value("${spring.mail.properties.mail.smtp.writetimeout:10000}")
+    private int writeTimeoutMs;
+
     @Bean
     public JavaMailSender getJavaMailSender() {
         JavaMailSenderImpl mailSender = new JavaMailSenderImpl();
@@ -46,6 +55,9 @@ public class MailConfig {
         props.put("mail.smtp.auth", auth);
         props.put("mail.smtp.starttls.enable", starttlsEnable);
         props.put("mail.smtp.ssl.trust", sslTrust);
+        props.put("mail.smtp.connectiontimeout", connectionTimeoutMs);
+        props.put("mail.smtp.timeout", timeoutMs);
+        props.put("mail.smtp.writetimeout", writeTimeoutMs);
         props.put("mail.debug", "false"); // Set to true for debugging
 
         return mailSender;

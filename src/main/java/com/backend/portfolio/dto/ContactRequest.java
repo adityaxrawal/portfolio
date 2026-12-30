@@ -9,7 +9,7 @@ public class ContactRequest {
 
     @NotBlank(message = "Name is required")
     @Size(min = 2, max = 100, message = "Name must be between 2 and 100 characters")
-    @Pattern(regexp = "^[a-zA-Z\\s'-]+$", message = "Name can only contain letters, spaces, hyphens, and apostrophes")
+    @Pattern(regexp = "^[\\p{L}\\p{M}\\s'.-]+$", message = "Name can only contain letters, spaces, periods, hyphens, and apostrophes")
     private String name;
 
     @NotBlank(message = "Email is required")
@@ -86,11 +86,11 @@ public class ContactRequest {
     @Override
     public String toString() {
         return "ContactRequest{" +
-                "name='" + name + '\'' +
-                ", email='" + email + '\'' +
-                ", phone='" + phone + '\'' +
-                ", subject='" + subject + '\'' +
-                ", message='" + message + '\'' +
+                "nameLength=" + (name == null ? 0 : name.length()) +
+                ", hasEmail=" + (email != null && !email.isBlank()) +
+                ", hasPhone=" + (phone != null && !phone.isBlank()) +
+                ", subjectLength=" + (subject == null ? 0 : subject.length()) +
+                ", messageLength=" + (message == null ? 0 : message.length()) +
                 '}';
     }
 }

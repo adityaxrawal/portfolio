@@ -19,16 +19,10 @@ public class InputSanitizerService {
             return null;
         }
         
-        // Remove HTML tags and normalize whitespace
-        String sanitized = policy.sanitize(input).trim();
-        
-        // Additional sanitization for common attack patterns
-        sanitized = sanitized.replaceAll("(?i)javascript:", "")
-                           .replaceAll("(?i)vbscript:", "")
-                           .replaceAll("(?i)data:", "")
-                           .replaceAll("(?i)on\\w+\\s*=", "");
-        
-        return sanitized;
+        // Remove HTML tags and normalize whitespace.
+        // Plain-text rendering/HTML email output are contextually escaped separately,
+        // so avoid stripping benign words like "data:" or "on=" in normal prose.
+        return policy.sanitize(input).trim();
     }
 
     public boolean isValidEmail(String email) {
@@ -53,29 +47,29 @@ public class InputSanitizerService {
         return cleanPhone.matches("\\d{7,15}"); // 7-15 digits is reasonable for phone numbers
     }
 
+    private static final java.util.regex.Pattern[] SUSPICIOUS_PATTERNS = {
+        java.util.regex.Pattern.compile("(?i)<\\s*(?:/\\s*)?script\\b"),
+        java.util.regex.Pattern.compile("(?i)\\b(?:javascript|vbscript)\\s*:"),
+        java.util.regex.Pattern.compile("(?i)\\bdata\\s*:\\s*text/html"),
+        java.util.regex.Pattern.compile("(?i)\\bon(?:load|error|click|mouseover)\\s*="),
+        java.util.regex.Pattern.compile("(?i)\\b(?:eval|document\\.cookie|window\\.location|document\\.write)\\s*\\(?"),
+        java.util.regex.Pattern.compile("<%|%>"),
+        java.util.regex.Pattern.compile("(?i)\\b(?:select\\s+\\*\\s+from|drop\\s+table|insert\\s+into|delete\\s+from|union\\s+select)\\b"),
+        java.util.regex.Pattern.compile("(?i)(?:'\\s*or\\s*'1'\\s*=\\s*'1|admin'--)"),
+        java.util.regex.Pattern.compile("(?i)\\b(?:viagra|casino\\s+bonus|lottery\\s+prize|claim\\s+now)\\b")
+    };
+
     public boolean containsSuspiciousContent(String input) {
         if (input == null) {
             return false;
         }
-        
-        String lowerInput = input.toLowerCase();
-        
-        // Check for common spam/malicious patterns
-        String[] suspiciousPatterns = {
-            "script", "javascript", "vbscript", "onload", "onerror", "onclick",
-            "eval(", "document.cookie", "window.location", "document.write",
-            "base64", "data:text/html", "php", "asp", "jsp", "<%", "%>",
-            "select * from", "drop table", "insert into", "delete from",
-            "union select", "1=1", "' or '1'='1", "admin'--", "viagra",
-            "casino", "lottery", "winner", "congratulations", "claim now"
-        };
-        
-        for (String pattern : suspiciousPatterns) {
-            if (lowerInput.contains(pattern)) {
+
+        for (java.util.regex.Pattern pattern : SUSPICIOUS_PATTERNS) {
+            if (pattern.matcher(input).find()) {
                 return true;
             }
         }
-        
+
         return false;
     }
 

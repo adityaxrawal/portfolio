@@ -139,7 +139,7 @@ class PortfolioWebSecurityTest {
     void spoofedLeftHandForwardedForDoesNotBypassRateLimit() throws Exception {
         String payload = "{\"name\":\"Aditya\",\"email\":\"visitor@example.com\",\"subject\":\"Hello\",\"message\":\"Rate limit test message\"}";
 
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 5; i++) {
             mockMvc.perform(post("/contact")
                             .header("X-Forwarded-For", "198.51.100." + i + ", 203.0.113.77")
                             .contentType(MediaType.APPLICATION_JSON)
@@ -156,10 +156,32 @@ class PortfolioWebSecurityTest {
     }
 
     @Test
+    void acceptsLegitimateTechAndRecruitingMessagesAndUnicodeNames() throws Exception {
+        String payload = "{\"name\":\"José Dr. O'Brien\",\"email\":\"recruiter@example.com\",\"subject\":\"TypeScript & JavaScript role\",\"message\":\"Congratulations on launching VANTA! I loved the aspect of clean data: pipelines and would like to chat.\"}";
+
+        mockMvc.perform(post("/contact")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(payload))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.success", is(true)));
+
+        verify(mailSender).send(any(MimeMessage.class));
+    }
+
+    @Test
     void suspiciousContentIsRejectedWith400() throws Exception {
         mockMvc.perform(post("/contact")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"name\":\"Test\",\"email\":\"visitor@example.com\",\"subject\":\"Hello\",\"message\":\"claim now lottery prize\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message", containsString("not allowed")));
+    }
+
+    @Test
+    void scriptTagIsRejectedWith400() throws Exception {
+        mockMvc.perform(post("/contact")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"Test\",\"email\":\"visitor@example.com\",\"subject\":\"Hello\",\"message\":\"<script>alert(1)</script> testing\"}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message", containsString("not allowed")));
     }
