@@ -48,6 +48,7 @@ github_repos.json
 test/*
 !test/e2e/
 !test/e2e/**
+**/.DS_Store
 test-results/
 screenshots
 task.md
