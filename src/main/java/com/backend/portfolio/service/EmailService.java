@@ -79,7 +79,8 @@ public class EmailService {
 
             mailSender.send(message);
 
-            logger.info("Contact email sent successfully from: {}", cleanEmail);
+            logger.info("Contact email sent successfully (domain={})",
+                    cleanEmail.contains("@") ? cleanEmail.substring(cleanEmail.indexOf('@') + 1) : "unknown");
 
         } catch (org.springframework.mail.MailException | MessagingException e) {
             logger.error("Failed to send contact email: {}", e.getMessage());

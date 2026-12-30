@@ -97,7 +97,7 @@ public class ContactController {
             // Send email
             emailService.sendContactEmail(contactRequest);
             
-            logger.info("Contact form submitted successfully from IP: {}", getClientIP(request));
+            logger.info("Contact form submitted successfully");
             response.put("success", true);
             response.put("message", "Contact form submitted successfully. We will get back to you soon!");
             return ResponseEntity.ok(response);
