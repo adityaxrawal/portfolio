@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
+import { FORMULAS } from '../data/site.data';
+
 import { createTvState, drawTv } from './tvScreens';
 
 function makeMockCtx() {
@@ -98,5 +100,55 @@ describe('drawTv Dinero reconciliation channel', () => {
     expect(hold.texts).toContain('CARD SWIGGY');
     expect(hold.texts).toContain('POS SWIGGY');
     expect(hold.texts).toContain('52,000');
+  });
+});
+
+describe('drawTv formula flashcards channel', () => {
+  test('fits every CFA formula cleanly inside the cream card at peak width', () => {
+    const state = createTvState({ win: 52, rr: 1.6, risk: 1 });
+    state.ch = 2;
+    state.since = 0;
+
+    for (let i = 0; i < FORMULAS.length; i++) {
+      let cardWidth = 0;
+      let formulaFontPx = 0;
+      let formulaWidth = 0;
+      const formula = FORMULAS[i][1];
+      let currentFont = '';
+
+      const ctx = {
+        fillStyle: '',
+        strokeStyle: '',
+        lineWidth: 1,
+        textAlign: 'left',
+        get font() {
+          return currentFont;
+        },
+        set font(val: string) {
+          currentFont = val;
+        },
+        setTransform: () => {},
+        fillRect: (_x: number, y: number, w: number, h: number) => {
+          if (y === 90 && h === 200) cardWidth = w;
+        },
+        measureText: (text: string) => {
+          const m = /(\d+(?:\.\d+)?)px/.exec(currentFont);
+          const px = m ? Number(m[1]) : 16;
+          return { width: text.length * px * 0.62 };
+        },
+        fillText: (text: string) => {
+          if (text === formula) {
+            const m = /(\d+(?:\.\d+)?)px/.exec(currentFont);
+            formulaFontPx = m ? Number(m[1]) : 16;
+            formulaWidth = text.length * formulaFontPx * 0.62;
+          }
+        },
+      } as unknown as CanvasRenderingContext2D;
+
+      // Sample right at peak card width (flip = 1.0) for card i.
+      drawTv(ctx, state, i * 2500, 480, 360);
+      expect(cardWidth).toBe(424);
+      expect(formulaWidth).toBeLessThanOrEqual(cardWidth - 40);
+    }
   });
 });

@@ -2,7 +2,7 @@ import type { Sim } from '../../engine/tvScreens';
 
 import { Slider } from './Slider';
 
-/** The trading simulator's three sliders. */
+/** The trading simulator's controls: win rate, reward-to-risk, risk, cost drag, and half-Kelly. */
 export function SimControls({
   sim,
   onChange,
@@ -25,7 +25,7 @@ export function SimControls({
         min={5}
         max={40}
         value={sim.rr * 10}
-        shown={`${sim.rr}R`}
+        shown={`${sim.rr.toFixed(1)}R`}
         onChange={(v) => onChange({ ...sim, rr: v / 10 })}
       />
       <Slider
@@ -36,6 +36,22 @@ export function SimControls({
         shown={`${sim.risk}%`}
         onChange={(v) => onChange({ ...sim, risk: v })}
       />
+      <Slider
+        label="Cost / trade"
+        min={0}
+        max={40}
+        value={sim.costBps ?? 0}
+        shown={`${sim.costBps ?? 0} bps`}
+        onChange={(v) => onChange({ ...sim, costBps: v })}
+      />
+      <label className="simtoggle">
+        <input
+          type="checkbox"
+          checked={sim.halfKelly ?? false}
+          onChange={(e) => onChange({ ...sim, halfKelly: e.target.checked })}
+        />
+        <span>Use half-Kelly sizing (0.5×)</span>
+      </label>
     </div>
   );
 }
