@@ -48,7 +48,7 @@ public class InputSanitizerService {
     }
 
     private static final java.util.regex.Pattern[] SUSPICIOUS_PATTERNS = {
-        java.util.regex.Pattern.compile("(?i)<\\s*/?\\s*script\\b"),
+        java.util.regex.Pattern.compile("(?i)<\\s*(?:/\\s*)?script\\b"),
         java.util.regex.Pattern.compile("(?i)\\b(?:javascript|vbscript)\\s*:"),
         java.util.regex.Pattern.compile("(?i)\\bdata\\s*:\\s*text/html"),
         java.util.regex.Pattern.compile("(?i)\\bon(?:load|error|click|mouseover)\\s*="),
