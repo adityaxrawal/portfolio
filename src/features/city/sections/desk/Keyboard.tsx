@@ -42,6 +42,20 @@ const ROWS: KeyDef[][] = [
   ],
 ];
 
+const KEY_ARIA: Record<string, string> = {
+  ' ': 'Space',
+  Escape: 'esc, Escape',
+  Backspace: 'back, Backspace',
+  CapsLock: 'caps, Caps Lock',
+  Control: 'ctrl, Control',
+  ControlR: 'ctrl, Control',
+  Alt: 'opt, Alt',
+  Meta: '⌘, Command',
+  MetaR: '⌘, Command',
+  Enter: 'Enter',
+  ShiftR: 'shift',
+};
+
 /** The on-screen 60% mechanical keyboard, with its status lights and key glow. */
 export function Keyboard({
   plate,
@@ -89,11 +103,21 @@ export function Keyboard({
                 className={`key ${kind ?? ''}${down === k ? ' on' : ''}`}
                 style={{ '--w': w } as CSSProperties}
                 data-k={k}
-                aria-label={k === ' ' ? 'Space' : k}
+                aria-label={KEY_ARIA[k] ?? label}
                 onPointerDown={(e) => e.preventDefault()}
                 onClick={() => onKey(k)}
               >
-                <span>{label}</span>
+                {k === 'Enter' ? (
+                  <span>
+                    enter <span aria-hidden="true">↵</span>
+                  </span>
+                ) : k === 'Backspace' ? (
+                  <span>
+                    <span aria-hidden="true">⌫ </span>back
+                  </span>
+                ) : (
+                  <span>{label}</span>
+                )}
               </button>
             ))}
           </div>

@@ -8,16 +8,29 @@ const EVENTS = [
   'GAP UP 1.8%',
   'IV CRUSH',
   'RATE DECISION FLAT',
+  'FII FLOW +₹1,420CR',
+  'NIFTY BREAKOUT 20DMA',
+  'USD/INR +0.18%',
+  'PCR SHIFT 0.84 → 1.12',
+  'BLOCK DEAL HDFC',
 ];
-export type Sim = { win: number; rr: number; risk: number };
+export type Sim = {
+  win: number;
+  rr: number;
+  risk: number;
+  costBps?: number;
+  halfKelly?: boolean;
+};
 
 export const monteCarlo = (s: Sim) => {
   const paths: number[][] = [];
+  const costFrac = (s.costBps ?? 0) / 10000;
   for (let p = 0; p < 40; p++) {
     let e = 100;
     const a = [e];
     for (let t = 0; t < 100; t++) {
-      e *= 1 + ((Math.random() < s.win / 100 ? s.rr : -1) * s.risk) / 100;
+      const outcome = (Math.random() < s.win / 100 ? s.rr : -1) * s.risk;
+      e *= Math.max(0.01, 1 + outcome / 100 - costFrac);
       a.push(e);
     }
     paths.push(a);
@@ -86,10 +99,19 @@ const monteCarloChannel = (x: Ctx2D, s: TvState, t: number) => {
   });
   const ends = s.paths.map((p) => p[100]).sort((a, b) => a - b);
   const med = ends[20];
-  const kelly = (s.sim.win / 100 - (1 - s.sim.win / 100) / s.sim.rr) * 100;
-  x.fillStyle = '#F5C518';
+  const medDelta = Math.round(med - 100);
+  const rawKelly = (s.sim.win / 100 - (1 - s.sim.win / 100) / s.sim.rr) * 100;
+  const clamped = Math.max(0, Math.min(100, rawKelly));
+  const useHalf = s.sim.halfKelly ?? false;
+  const shownKelly = useHalf ? clamped * 0.5 : clamped;
+  const kellyLabel =
+    rawKelly <= 0
+      ? 'EDGE <= 0 (0.0%)'
+      : `${useHalf ? '0.5× KELLY' : 'KELLY'} ${shownKelly.toFixed(1)}%`;
+  const costTag = s.sim.costBps ? `  COST ${s.sim.costBps}bps` : '';
+  x.fillStyle = rawKelly <= 0 ? '#FF8A7A' : '#F5C518';
   x.fillText(
-    `MEDIAN ${med - 100 >= 0 ? '+' : ''}${(med - 100).toFixed(0)}%   KELLY ${kelly.toFixed(1)}%`,
+    `MED ${medDelta >= 0 ? '+' : ''}${medDelta.toLocaleString('en-US')}%  ${kellyLabel}${costTag}`,
     24,
     62,
   );
@@ -110,12 +132,15 @@ const pipelineChannel = (x: Ctx2D, s: TvState, _t: number) => {
     x.fillStyle = '#7CE3A6';
     x.fillText(n, nx - 24, 166);
   });
-  if (Math.random() < 0.08)
+  if (Math.random() < 0.08) {
+    const lastEvent = s.packets[s.packets.length - 1]?.e;
+    const pool = lastEvent ? EVENTS.filter((ev) => ev !== lastEvent) : EVENTS;
     s.packets.push({
       x: 50,
       c: ['#F5C518', '#FF8A7A', '#8FD0FF'][(Math.random() * 3) | 0],
-      e: EVENTS[(Math.random() * 5) | 0],
+      e: pool[(Math.random() * pool.length) | 0],
     });
+  }
   s.packets = s.packets.filter((p) => p.x < 425);
   s.packets.forEach((p) => {
     p.x += 2;
@@ -608,14 +633,23 @@ const formulaChannel = (x: Ctx2D, _s: TvState, t: number) => {
   const f = FORMULAS[((t / 2.5) | 0) % FORMULAS.length];
   const flip = Math.abs(Math.cos(((t % 2.5) / 2.5) * Math.PI));
   x.fillStyle = '#FFF8E6';
-  const fw = 380 * Math.max(0.05, flip);
+  const cardW = 424;
+  const fw = cardW * Math.max(0.05, flip);
   x.fillRect(240 - fw / 2, 90, fw, 200);
   if (flip > 0.3) {
+    const padX = 22;
+    const maxTextW = Math.max(0, fw - padX * 2);
     x.fillStyle = '#22113A';
     x.textAlign = 'center';
     x.font = '700 22px system-ui, sans-serif';
     x.fillText(f[0], 240, 160);
-    x.font = '600 19px ui-monospace, Menlo, Consolas, monospace';
+    // Shrink font smoothly if a formula would crowd the card's horizontal padding.
+    let size = 19;
+    x.font = `600 ${size}px ui-monospace, Menlo, Consolas, monospace`;
+    while (size > 11 && x.measureText(f[1]).width > maxTextW) {
+      size -= 1;
+      x.font = `600 ${size}px ui-monospace, Menlo, Consolas, monospace`;
+    }
     x.fillText(f[1], 240, 210);
     x.textAlign = 'left';
   }

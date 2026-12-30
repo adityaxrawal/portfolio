@@ -109,6 +109,20 @@ describe('the room layers', () => {
     expect(room.interact('deskLamp')).toBe('Desk lamp on');
     expect(room.interact('fairy')).toBe('Fairy lights off');
     expect(room.interact('music')).toBe('Turntable paused');
+    expect(room.hitTest((r.x0 + 20) * NEAR, (r.top + 6) * NEAR)).toBe('fairy');
+    expect(
+      room.hitTest(
+        (r.anchors.fridgeX + 12) * NEAR,
+        (r.anchors.fridgeY - 30) * NEAR,
+      ),
+    ).toBe('music');
+    expect(room.hitTest((r.x0 + 20) * NEAR, (r.top + 6) * NEAR)).toBe('fairy');
+    expect(
+      room.hitTest(
+        (r.anchors.fridgeX + 12) * NEAR,
+        (r.anchors.fridgeY - 30) * NEAR,
+      ),
+    ).toBe('music');
   });
 
   test('the kicked football travels well beyond the desk across the wider footer', () => {

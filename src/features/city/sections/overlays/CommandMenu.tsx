@@ -4,6 +4,8 @@ import { OWNER } from '../../data/site.data';
 import { emit, goTo, on } from '../../lib/events';
 import { isSoundOn, setSound } from '../../lib/sound';
 
+import { navigate } from '@/app/router';
+
 type Cmd = [label: string, run: () => void, tag: string];
 const CMDS: Cmd[] = [
   ['Go to about', () => goTo('about'), 'nav'],
@@ -40,6 +42,10 @@ const CMDS: Cmd[] = [
   [
     'Copy email address',
     () => {
+      if (!navigator.clipboard?.writeText) {
+        emit({ type: 'toast', text: OWNER.email });
+        return;
+      }
       navigator.clipboard.writeText(OWNER.email).then(
         () => emit({ type: 'toast', text: 'Email copied' }),
         () => emit({ type: 'toast', text: OWNER.email }),
@@ -48,6 +54,51 @@ const CMDS: Cmd[] = [
     'app',
   ],
   ['Write to me', () => goTo('contact'), 'nav'],
+  [
+    'Read VANTA research report',
+    () => {
+      window.location.href = '/reports/vanta-nifty500.html';
+    },
+    'doc',
+  ],
+  [
+    'Read Dinero case study',
+    () => {
+      window.location.href = '/projects/dinero.html';
+    },
+    'doc',
+  ],
+  [
+    'Read notes',
+    () => {
+      navigate('/notes');
+    },
+    'doc',
+  ],
+  [
+    'Open GitHub',
+    () => window.open(OWNER.github, '_blank', 'noopener,noreferrer'),
+    'link',
+  ],
+  [
+    'Open LinkedIn',
+    () => window.open(OWNER.linkedIn, '_blank', 'noopener,noreferrer'),
+    'link',
+  ],
+  [
+    'Open X (@adityaxrawal)',
+    () => window.open(OWNER.twitter, '_blank', 'noopener,noreferrer'),
+    'link',
+  ],
+  ...(OWNER.resume
+    ? ([
+        [
+          'Open résumé PDF',
+          () => window.open(OWNER.resume, '_blank', 'noopener,noreferrer'),
+          'link',
+        ],
+      ] as Cmd[])
+    : []),
 ];
 
 export default function CommandMenu() {
@@ -89,42 +140,71 @@ export default function CommandMenu() {
   };
 
   return (
-    <dialog ref={dlg} aria-label="Command menu">
-      <input
-        ref={input}
-        placeholder="Type a command…"
-        aria-label="Search commands"
-        value={q}
-        onChange={(e) => {
-          setQ(e.target.value);
-          setSel(0);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'ArrowDown') {
-            setSel((s) => Math.min(s + 1, shown.length - 1));
-            e.preventDefault();
-          }
-          if (e.key === 'ArrowUp') {
-            setSel((s) => Math.max(s - 1, 0));
-            e.preventDefault();
-          }
-          if (e.key === 'Enter') run(sel);
-        }}
-      />
-      <ul>
-        {shown.map((c, i) => (
-          <li key={c[0]}>
-            <button
-              type="button"
-              className={i === sel ? 'sel' : ''}
-              onClick={() => run(i)}
-            >
-              {c[0]}
-              <kbd>{c[2]}</kbd>
-            </button>
-          </li>
-        ))}
-      </ul>
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
+    <dialog
+      ref={dlg}
+      aria-label="Command menu"
+      onClick={(e) => {
+        if (e.target === dlg.current) dlg.current?.close();
+      }}
+    >
+      <div className="cmd-head">
+        <input
+          id="cmd-menu-search"
+          name="commandSearch"
+          ref={input}
+          placeholder="Type a command…"
+          aria-label="Search commands"
+          aria-controls="cmd-menu-list"
+          aria-activedescendant={shown[sel] ? `cmd-opt-${sel}` : undefined}
+          value={q}
+          onChange={(e) => {
+            setQ(e.target.value);
+            setSel(0);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowDown') {
+              setSel((s) => Math.min(s + 1, Math.max(shown.length - 1, 0)));
+              e.preventDefault();
+            }
+            if (e.key === 'ArrowUp') {
+              setSel((s) => Math.max(s - 1, 0));
+              e.preventDefault();
+            }
+            if (e.key === 'Enter') run(sel);
+          }}
+        />
+        <span className="cmd-esc" aria-hidden="true">
+          Esc
+        </span>
+      </div>
+      <div className="cmd-list">
+        {shown.length === 0 ? (
+          <p className="cmd-empty" role="status" aria-live="polite">
+            No matching commands.
+          </p>
+        ) : (
+          <ul id="cmd-menu-list" role="listbox" aria-label="Commands">
+            {shown.map((c, i) => (
+              <li
+                key={c[0]}
+                id={`cmd-opt-${i}`}
+                role="option"
+                aria-selected={i === sel}
+              >
+                <button
+                  type="button"
+                  className={i === sel ? 'sel' : ''}
+                  onClick={() => run(i)}
+                >
+                  {c[0]}
+                  <kbd>{c[2]}</kbd>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </dialog>
   );
 }

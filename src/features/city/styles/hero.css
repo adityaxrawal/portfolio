@@ -15,7 +15,7 @@
 .hero .role {
   margin: 10px 0 0;
   font: 600 clamp(20px, 2.2vw, 28px) var(--sans);
-  color: var(--acc2);
+  color: var(--accText);
 }
 .hero p.lede {
   font-size: 19px;

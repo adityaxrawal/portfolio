@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1c38" />
+    <title>Dinero — Architecture Case Study | Aditya Rawal</title>
+    <meta
+      name="description"
+      content="Engineering case study for Dinero: a local-first macOS personal finance and reconciliation app built with Rust, Tauri v2, SQLCipher, React 19, and optional local LLM fallback."
+    />
+    <link
+      rel="canonical"
+      href="https://www.adityarawal.com/projects/dinero.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://www.adityarawal.com/projects/dinero.html"
+    />
+    <meta
+      property="og:title"
+      content="Dinero — Architecture Case Study | Aditya Rawal"
+    />
+    <meta
+      property="og:description"
+      content="Engineering case study for Dinero: a local-first macOS personal finance and reconciliation app built with Rust, Tauri v2, SQLCipher, React 19, and optional local LLM fallback."
+    />
+    <meta
+      property="og:image"
+      content="https://www.adityarawal.com/og-image.png"
+    />
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta
+      property="twitter:title"
+      content="Dinero — Architecture Case Study | Aditya Rawal"
+    />
+    <meta
+      property="twitter:description"
+      content="Engineering case study for Dinero: a local-first macOS personal finance and reconciliation app built with Rust, Tauri v2, SQLCipher, React 19, and optional local LLM fallback."
+    />
+    <meta
+      property="twitter:image"
+      content="https://www.adityarawal.com/og-image.png"
+    />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <script src="/back-link.js" defer></script>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f3f6fb, #0a1120);
+        --card: light-dark(#ffffff, #111b2e);
+        --ink: light-dark(#111d33, #e8eef8);
+        --muted: light-dark(#4a5a74, #aebbd2);
+        --line: light-dark(#d8e1ef, #1e2a40);
+        --acc: light-dark(#1e5db0, #8dbbf2);
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/1.65 var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 40px 24px 80px;
+      }
+      .back {
+        display: inline-block;
+        margin-bottom: 24px;
+        color: var(--acc);
+        font: 600 14px var(--mono);
+        text-decoration: none;
+      }
+      .back:hover {
+        text-decoration: underline;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: clamp(28px, 4vw, 40px);
+        line-height: 1.15;
+      }
+      h2 {
+        margin: 36px 0 12px;
+        font-size: 22px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+      p {
+        margin: 0 0 14px;
+      }
+      .meta {
+        color: var(--muted);
+        font: 500 14px var(--mono);
+        margin-bottom: 24px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 16px 0 24px;
+      }
+      .chips span {
+        padding: 4px 10px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--card);
+        font: 500 13px var(--mono);
+      }
+      pre {
+        margin: 16px 0 24px;
+        padding: 16px;
+        overflow-x: auto;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font: 13px/1.5 var(--mono);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 16px 20px;
+        margin: 16px 0;
+      }
+      ul,
+      ol {
+        margin: 0 0 16px;
+        padding-left: 22px;
+      }
+      li + li {
+        margin-top: 6px;
+      }
+      code {
+        font: 0.92em var(--mono);
+        background: color-mix(in srgb, var(--line) 55%, transparent);
+        padding: 2px 5px;
+        border-radius: 3px;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 4px;
+        border: 1px solid var(--acc);
+        color: var(--acc);
+        font: 600 14px var(--mono);
+        text-decoration: none;
+      }
+      .btn:hover {
+        background: color-mix(in srgb, var(--acc) 12%, transparent);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="back" data-back-link href="/#projects">← Back to portfolio</a>
+      <h1>Dinero — Local-First Finance &amp; Reconciliation Engine</h1>
+      <p class="meta">
+        macOS desktop app (Tauri v2 · Rust 2021 · SQLCipher · React 19) · Status:
+        Phase 7 (DMG signing &amp; release) in progress
+      </p>
+
+      <div class="chips">
+        <span>Rust 2021</span>
+        <span>Tauri v2</span>
+        <span>SQLCipher AES-256</span>
+        <span>macOS Keychain</span>
+        <span>pdfium-render</span>
+        <span>llama.cpp (Metal)</span>
+        <span>React 19</span>
+        <span>TypeScript</span>
+      </div>
+
+      <h2>1. Problem &amp; Privacy Model</h2>
+      <p>
+        I didn't want to upload bank alerts and PDF statements to another cloud
+        app. Dinero keeps every transaction, balance, statement, and derived
+        metric on the user's Mac inside a SQLCipher-encrypted SQLite database
+        (<code>bundled-sqlcipher</code>, WAL mode, pooled via
+        <code>deadpool-sqlite</code>), with master encryption keys and Gmail
+        OAuth tokens stored strictly in macOS Keychain via native bindings.
+      </p>
+
+      <h2>2. Architecture</h2>
+      <pre>React 19 WebView UI  (TanStack Query · Zustand · Recharts · Radix UI)
+        │  Tauri v2 IPC &amp; events
+Rust Core Process
+  ├─ Auth &amp; macOS Keychain manager
+  ├─ Read-only Gmail OAuth2 PKCE poller (up to 10 accounts)
+  ├─ Transaction Queue (4 parallel Rust workers)
+  ├─ Statement Queue (in-memory pdfium-render workers)
+  ├─ Optional llama-server (llama.cpp GGUF / Metal GPU) sidecar
+  └─ Unified deterministic reconciliation engine
+        │
+SQLite + SQLCipher (AES-256)  ·  statement_drafts staging  ·  audit log</pre>
+
+      <h2>3. Ingestion, Extraction &amp; Reconciliation</h2>
+      <ul>
+        <li>
+          <strong>Dual-queue ingestion:</strong> Email alerts run through a
+          4-worker Transaction Queue; PDF statements are parsed strictly in
+          memory (<code>pdfium-render</code>) so raw unencrypted PDFs are never
+          written to disk.
+        </li>
+        <li>
+          <strong>6-layer extraction with local LLM fallback:</strong> Fast
+          deterministic regex rules handle standard bank formats; complex or
+          unstructured statements fall back to a loopback-bound
+          <code>llama-server</code> sidecar running on Apple Silicon / Metal.
+        </li>
+        <li>
+          <strong>Single reconciliation entry point:</strong> Transaction Queue,
+          Statement Queue, and manual entries all feed one deterministic
+          reconciliation pipeline that handles candidate scoring, ambiguity
+          clustering, transfer matching, and statement-over-email precedence.
+        </li>
+        <li>
+          <strong>Statement Instrument Gate &amp; staging:</strong> Accounts
+          and cards are keyed by <code>(type, issuer_name, masked_identifier)</code>.
+          Low-confidence statement matches halt for user confirmation, and
+          parsed rows land in <code>statement_drafts</code> for review before an
+          atomic <code>commit_staged_draft</code> transaction.
+        </li>
+        <li>
+          <strong>Sanitized previews:</strong> Email body previews use
+          <code>ammonia</code> HTML sanitization with image stripping to block
+          tracking pixels.
+        </li>
+      </ul>
+
+      <h2>4. Fail-Closed Network Egress</h2>
+      <div class="card">
+        <p style="margin-bottom: 8px">
+          Only 5 narrow, non-financial egress boundaries are permitted — all
+          initiated from the Rust core, never from the WebView:
+        </p>
+        <ol style="margin-bottom: 0">
+          <li><code>https://gmail.googleapis.com</code> (read-only polling)</li>
+          <li><code>https://oauth2.googleapis.com</code> (OAuth2 PKCE)</li>
+          <li><code>https://api.dinero.app</code> (device/licensing state)</li>
+          <li><code>https://api.github.com</code> (release update checks)</li>
+          <li>
+            <code>https://huggingface.co</code> (optional one-time local LLM
+            download)
+          </li>
+        </ol>
+      </div>
+
+      <h2>5. Verification &amp; Tooling</h2>
+      <p>
+        Covered by Vitest + React Testing Library, Playwright E2E with
+        <code>@axe-core/playwright</code>, Biome, ESLint, and
+        <code>cargo clippy</code>.
+      </p>
+
+      <div class="links">
+        <a
+          class="btn"
+          href="https://github.com/adityaxrawal/dinero"
+          target="_blank"
+          rel="noopener noreferrer"
+          >View source on GitHub ↗</a
+        >
+        <a class="btn" data-back-link href="/#projects">← Back to projects</a>
+      </div>
+    </main>
+  </body>
+</html>

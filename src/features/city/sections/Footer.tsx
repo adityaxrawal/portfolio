@@ -12,6 +12,8 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 import { cityClock } from '../lib/cityClock';
 import { emit, on, savedBuddy } from '../lib/events';
 
+import { isPlainLeftClick, navigate } from '@/app/router';
+
 /** A still, cropped picture of the robot or the squirrel sitting. */
 function BuddyIcon({ kind }: { kind: BuddyKind }) {
   const cv = useRef<HTMLCanvasElement>(null);
@@ -117,6 +119,7 @@ function BuddySwitch() {
 const ELSEWHERE = [
   ['GitHub', OWNER.github],
   ['LinkedIn', OWNER.linkedIn],
+  ['X', OWNER.twitter],
   ['Résumé', OWNER.resume],
 ].filter(([, href]) => href);
 
@@ -215,6 +218,19 @@ export default function Footer() {
                     <a href={`#${id}`}>{label}</a>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href="/notes"
+                    onClick={(e) => {
+                      if (isPlainLeftClick(e)) {
+                        e.preventDefault();
+                        navigate('/notes');
+                      }
+                    }}
+                  >
+                    Notes
+                  </a>
+                </li>
               </ul>
             </div>
             <div>

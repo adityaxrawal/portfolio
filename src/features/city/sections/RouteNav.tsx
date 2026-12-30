@@ -1,11 +1,17 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 import { STATIONS } from '../data/site.data';
+import { emit } from '../lib/events';
+import { setSound } from '../lib/sound';
+
+import { useSound } from './Tools';
 
 export default function RouteNav() {
   const ref = useRef<HTMLElement>(null);
   const [cur, setCur] = useState(-1);
   const [stuck, setStuck] = useState(false);
+  const [instant, setInstant] = useState(false);
+  const sound = useSound();
 
   useEffect(() => {
     let raf = 0;
@@ -30,18 +36,30 @@ export default function RouteNav() {
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
+    const onHash = () => {
+      setInstant(true);
+      window.setTimeout(() => setInstant(false), 60);
+    };
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
+    window.addEventListener('hashchange', onHash);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      window.removeEventListener('hashchange', onHash);
     };
   }, []);
 
   return (
-    <nav ref={ref} className="route" data-stuck={stuck} aria-label="Sections">
+    <nav
+      ref={ref}
+      className="route"
+      data-stuck={stuck}
+      data-instant={instant}
+      aria-label="Sections"
+    >
       <div className="wrap route-in">
         <a
           className="logo route-logo"
@@ -80,6 +98,27 @@ export default function RouteNav() {
             </svg>
           </li>
         </ol>
+        <div className="route-tools" aria-hidden={!stuck}>
+          <button
+            className="tool"
+            type="button"
+            tabIndex={stuck ? 0 : -1}
+            aria-label="⌘K, open command menu"
+            onClick={() => emit({ type: 'palette' })}
+          >
+            ⌘K
+          </button>
+          <button
+            className="tool"
+            type="button"
+            tabIndex={stuck ? 0 : -1}
+            aria-pressed={sound}
+            aria-label={sound ? 'Turn sound off' : 'Turn sound on'}
+            onClick={() => setSound(!sound)}
+          >
+            {sound ? '♪' : '♪×'}
+          </button>
+        </div>
       </div>
     </nav>
   );

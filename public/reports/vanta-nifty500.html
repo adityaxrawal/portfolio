@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1c38" />
+    <title>VANTA — NIFTY 500 Research Report | Aditya Rawal</title>
+    <meta
+      name="description"
+      content="Methodology, signal tests, transaction cost drag, walk-forward folds, and §6.2 failure verdict for the VANTA NIFTY 500 equity sleeve (2011–2025)."
+    />
+    <link
+      rel="canonical"
+      href="https://www.adityarawal.com/reports/vanta-nifty500.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://www.adityarawal.com/reports/vanta-nifty500.html"
+    />
+    <meta
+      property="og:title"
+      content="VANTA — NIFTY 500 Research Report | Aditya Rawal"
+    />
+    <meta
+      property="og:description"
+      content="Methodology, signal tests, transaction cost drag, walk-forward folds, and §6.2 failure verdict for the VANTA NIFTY 500 equity sleeve (2011–2025)."
+    />
+    <meta
+      property="og:image"
+      content="https://www.adityarawal.com/og-image.png"
+    />
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta
+      property="twitter:title"
+      content="VANTA — NIFTY 500 Research Report | Aditya Rawal"
+    />
+    <meta
+      property="twitter:description"
+      content="Methodology, signal tests, transaction cost drag, walk-forward folds, and §6.2 failure verdict for the VANTA NIFTY 500 equity sleeve (2011–2025)."
+    />
+    <meta
+      property="twitter:image"
+      content="https://www.adityarawal.com/og-image.png"
+    />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <script src="/back-link.js" defer></script>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f3f6fb, #0a1120);
+        --card: light-dark(#ffffff, #111b2e);
+        --ink: light-dark(#111d33, #e8eef8);
+        --muted: light-dark(#4a5a74, #aebbd2);
+        --line: light-dark(#d8e1ef, #1e2a40);
+        --acc: light-dark(#1e5db0, #8dbbf2);
+        --ok: light-dark(#166534, #7ce3a6);
+        --fail: light-dark(#991b1b, #ff8a7a);
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/1.65 var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 40px 24px 80px;
+      }
+      .back {
+        display: inline-block;
+        margin-bottom: 24px;
+        color: var(--acc);
+        font: 600 14px var(--mono);
+        text-decoration: none;
+      }
+      .back:hover {
+        text-decoration: underline;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: clamp(28px, 4vw, 40px);
+        line-height: 1.15;
+      }
+      h2 {
+        margin: 40px 0 12px;
+        font-size: 22px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+      p {
+        margin: 0 0 14px;
+      }
+      .meta {
+        color: var(--muted);
+        font: 500 14px var(--mono);
+        margin-bottom: 24px;
+      }
+      .verdict {
+        background: var(--card);
+        border: 2px solid var(--fail);
+        border-radius: 6px;
+        padding: 16px 20px;
+        margin: 20px 0 28px;
+      }
+      .verdict strong {
+        color: var(--fail);
+        font-family: var(--mono);
+      }
+      .note {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--acc);
+        border-radius: 4px;
+        padding: 14px 16px;
+        margin: 18px 0;
+        font-size: 15px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin: 16px 0 24px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--card);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      th {
+        font: 600 12px var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+      td.num {
+        font-family: var(--mono);
+        text-align: right;
+      }
+      .ok {
+        color: var(--ok);
+        font-weight: 700;
+        font-family: var(--mono);
+      }
+      .fail {
+        color: var(--fail);
+        font-weight: 700;
+        font-family: var(--mono);
+      }
+      ul {
+        margin: 0 0 16px;
+        padding-left: 22px;
+      }
+      li + li {
+        margin-top: 6px;
+      }
+      code {
+        font: 0.92em var(--mono);
+        background: color-mix(in srgb, var(--line) 55%, transparent);
+        padding: 2px 5px;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="back" data-back-link href="/#research">← Back to portfolio</a>
+      <h1>VANTA — NIFTY 500 Research Report</h1>
+      <p class="meta">
+        Private repo (sanitized public report) · Universe: nifty500-pit · Research
+        window: 2011-03-01 to 2025-11-30 · Hold-out from 2025-12-01 (unread)
+      </p>
+
+      <p>
+        I built VANTA to test trading ideas with the same code path across
+        backtest, paper, and live execution — and to drop ideas that fail
+        pre-registered checks after Indian transaction costs. Nothing is
+        promoted to live until it clears every gate, including 20 qualifying
+        paper sessions.
+      </p>
+
+      <div class="verdict">
+        <strong>VERDICT (§6.2 EQUITY SLEEVE): FAIL — 0 / 12 PLUGINS LIVE</strong>
+        <p style="margin: 8px 0 0">
+          Twelve strategy plugins exist in the platform
+          (<code>reference-sma</code>, <code>equity-sleeve</code>, and library
+          plugins <code>L01</code>–<code>L10</code>). None are promoted to live.
+          Everything built so far has run against an in-process fake Dhan
+          broker and fake NSE feed; only read-only history calls have touched
+          the real Dhan API.
+        </p>
+      </div>
+
+      <h2>1. Data, Universe & Known Caveats</h2>
+      <ul>
+        <li>
+          <strong>Point-in-time universe (<code>nifty500-pit</code>):</strong>
+          1,139 historical NIFTY 500 members across 2011-03-01 → 2025-11-30 (1
+          member missing bars), built from NSE bhavcopy archives to avoid
+          survivorship bias.
+        </li>
+        <li>
+          <strong>Corporate actions caveat:</strong> 1:4 / 1:5 bonuses and
+          rights issues in the NSE-built historical series stay unadjusted. Two
+          NIFTY 500 change-log conflicts remain documented in the repo's
+          history log.
+        </li>
+        <li>
+          <strong>Cost model:</strong> Decimal Indian charge model
+          (brokerage, STT, stamp duty, SEBI, GST, exchange charge, DP charge,
+          plus <code>5.0 bps</code> slippage). Equity rates verified against
+          Dhan pricing (2026-12-01). F&amp;O exchange charges and STT checked
+          against NSE circulars, while F&amp;O stamp duty remains flagged as an
+          unverified secondary source.
+        </li>
+        <li>
+          <strong>Platform verification:</strong> 4,161 backend pytest tests
+          collected (2026-12-17), plus Vitest and Playwright E2E specs against
+          the fake Dhan server.
+        </li>
+      </ul>
+
+      <h2>2. Signal Research Tests (§6.1)</h2>
+      <p>
+        Each signal is pre-registered before testing. Rank IC and t-statistics
+        are measured over <strong>non-overlapping</strong> holding periods so
+        overlapping returns do not inflate significance.
+      </p>
+      <div
+        class="table-wrap"
+        tabindex="0"
+        role="region"
+        aria-label="Signal research results table"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th>Signal</th>
+              <th>Horizon / Costs</th>
+              <th>Periods (N)</th>
+              <th>Rank IC</th>
+              <th>t-stat</th>
+              <th>Fold Sign</th>
+              <th>Half-life</th>
+              <th>Gross</th>
+              <th>Turnover</th>
+              <th>RT Cost</th>
+              <th>Net</th>
+              <th>Coverage</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>momentum-12-1</code></td>
+              <td>21d · CNC</td>
+              <td class="num">162</td>
+              <td class="num">0.0595</td>
+              <td class="num">4.35</td>
+              <td class="num">1.00</td>
+              <td class="num">≥ 22d</td>
+              <td class="num">0.0137</td>
+              <td class="num">0.226</td>
+              <td class="num">0.0034</td>
+              <td class="num">0.0122</td>
+              <td class="num">0.915</td>
+              <td><span class="ok">PASS</span></td>
+            </tr>
+            <tr>
+              <td><code>high-52w</code></td>
+              <td>21d · CNC</td>
+              <td class="num">164</td>
+              <td class="num">0.0557</td>
+              <td class="num">3.60</td>
+              <td class="num">1.00</td>
+              <td class="num">≥ 22d</td>
+              <td class="num">0.0099</td>
+              <td class="num">0.314</td>
+              <td class="num">0.0034</td>
+              <td class="num">0.0078</td>
+              <td class="num">0.936</td>
+              <td><span class="ok">PASS</span></td>
+            </tr>
+            <tr>
+              <td><code>low-vol-252</code></td>
+              <td>21d · CNC</td>
+              <td class="num">164</td>
+              <td class="num">0.0551</td>
+              <td class="num">3.30</td>
+              <td class="num">1.00</td>
+              <td class="num">≥ 22d</td>
+              <td class="num">0.0046</td>
+              <td class="num">0.087</td>
+              <td class="num">0.0034</td>
+              <td class="num">0.0040</td>
+              <td class="num">0.936</td>
+              <td><span class="ok">PASS</span></td>
+            </tr>
+            <tr>
+              <td><code>reversal-5d</code></td>
+              <td>5d · CNC</td>
+              <td class="num">719</td>
+              <td class="num">0.0245</td>
+              <td class="num">4.16</td>
+              <td class="num">1.00</td>
+              <td class="num">2d</td>
+              <td class="num">0.0011</td>
+              <td class="num">0.796</td>
+              <td class="num">0.0034</td>
+              <td class="num">-0.0043</td>
+              <td class="num">0.354</td>
+              <td><span class="fail">FAIL</span></td>
+            </tr>
+            <tr>
+              <td><code>intraday-mom-20</code></td>
+              <td>1d · INTRADAY</td>
+              <td class="num">3,596</td>
+              <td class="num">0.0157</td>
+              <td class="num">6.42</td>
+              <td class="num">1.00</td>
+              <td class="num">≥ 20d</td>
+              <td class="num">0.0008</td>
+              <td class="num">0.174</td>
+              <td class="num">0.0018</td>
+              <td class="num">-0.0028</td>
+              <td class="num">0.354</td>
+              <td><span class="fail">FAIL</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <strong>Why the high t-stats died:</strong> Both
+        <code>reversal-5d</code> (gross spread <code>0.0011</code>, turnover
+        <code>0.796</code>, CNC round-trip cost <code>0.0034</code>, half-life
+        <code>2 days &lt; 5 days</code>) and <code>intraday-mom-20</code> (next
+        open → close, gross spread <code>0.0008</code>, intraday round-trip cost
+        <code>0.0018</code>) produced negative net quantile spreads after
+        realistic Indian charges.
+      </div>
+
+      <h2>3. Equity Sleeve Strategy Gate (§6.2)</h2>
+      <p>
+        Combined the three accepted signals (<code>momentum-12-1</code>,
+        <code>high-52w</code>, <code>low-vol-252</code>) with a 27-point grid
+        (<code>n_names ∈ {8, 10, 12}</code>,
+        <code>buffer ∈ {1.0, 1.5, 2.0}</code>,
+        <code>regime_sma ∈ {150, 200, 250}</code>), ₹300,000 capital, 5-fold
+        rolling walk-forward (70% train, 21-bar purge), counting
+        <strong>32 total trials</strong> (27 grid + 5 signal-stage trials).
+        Selected parameters: <code>n_names=12, buffer=2.0, regime_sma=250</code>.
+      </p>
+      <div
+        class="table-wrap"
+        tabindex="0"
+        role="region"
+        aria-label="Equity sleeve gate check table"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Check</th>
+              <th>Value</th>
+              <th>Threshold</th>
+              <th>Result</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>OOS net Sharpe (stitched walk-forward)</td>
+              <td class="num">0.2667</td>
+              <td class="num">≥ 0.8</td>
+              <td><span class="fail">FAIL</span></td>
+              <td>5 folds</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Deflated Sharpe probability (best grid)</td>
+              <td class="num">0.9586</td>
+              <td class="num">≥ 0.95</td>
+              <td><span class="ok">PASS</span></td>
+              <td>32 trials</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>PBO (CSCV over the grid)</td>
+              <td class="num">0.3936</td>
+              <td class="num">≤ 0.2</td>
+              <td><span class="fail">FAIL</span></td>
+              <td>16 blocks</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Total return at 2× costs (selected)</td>
+              <td class="num">+553.5%</td>
+              <td class="num">&gt; 0%</td>
+              <td><span class="ok">PASS</span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Parameter plateau (worst neighbour Δ)</td>
+              <td class="num">5.71%</td>
+              <td class="num">&lt; 30%</td>
+              <td><span class="ok">PASS</span></td>
+              <td>Selected Sharpe 0.667</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Positive sub-periods (3 equal parts)</td>
+              <td class="num">3 / 3</td>
+              <td class="num">≥ 2</td>
+              <td><span class="ok">PASS</span></td>
+              <td>+137.2%, +68.4%, +85.4%</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Max drawdown % of capital</td>
+              <td class="num">21.82%</td>
+              <td class="num">≤ 10%</td>
+              <td><span class="fail">FAIL</span></td>
+              <td>Full 19.6%, OOS 21.8%</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Independent position-periods</td>
+              <td class="num">2,257</td>
+              <td class="num">≥ 200</td>
+              <td><span class="ok">PASS</span></td>
+              <td>21-day periods</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>Stress replay (QS-RISK-06)</td>
+              <td class="num">—</td>
+              <td>No sleeve-stop breach</td>
+              <td>Not testable yet</td>
+              <td>Added later in M21</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>4. Walk-Forward Folds</h2>
+      <div
+        class="table-wrap"
+        tabindex="0"
+        role="region"
+        aria-label="Walk-forward folds table"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th>Fold</th>
+              <th>Train Window</th>
+              <th>Test Window</th>
+              <th>Chosen Params</th>
+              <th>IS Sharpe</th>
+              <th>OOS Sharpe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>2011-03-01 → 2021-06-01</td>
+              <td>2021-06-30 → 2022-05-19</td>
+              <td><code>12 / 1.5 / 250</code></td>
+              <td class="num">0.7374</td>
+              <td class="num">0.0678</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>2011-12-20 → 2022-04-19</td>
+              <td>2022-05-19 → 2023-04-05</td>
+              <td><code>12 / 2.0 / 250</code></td>
+              <td class="num">0.7270</td>
+              <td class="num">-1.2400</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>2012-10-31 → 2023-03-02</td>
+              <td>2023-04-05 → 2024-02-21</td>
+              <td><code>12 / 2.0 / 250</code></td>
+              <td class="num">0.5822</td>
+              <td class="num">2.6890</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>2013-09-17 → 2024-01-20</td>
+              <td>2024-02-21 → 2025-01-09</td>
+              <td><code>12 / 2.0 / 250</code></td>
+              <td class="num">0.5614</td>
+              <td class="num">0.0661</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>2014-08-05 → 2024-12-10</td>
+              <td>2025-01-09 → 2025-11-27</td>
+              <td><code>12 / 2.0 / 250</code></td>
+              <td class="num">0.4154</td>
+              <td class="num">-0.3138</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>5. What About the Other Plugins?</h2>
+      <p>
+        Alongside <code>reference-sma</code> (contract exemplar) and
+        <code>equity-sleeve</code> (failed §6.2 above), ten library plugins
+        (<code>L01</code>–<code>L10</code>) are implemented in the repository.
+        Two library gate runs on record both failed (<code>fut-trend</code> /
+        <code>L08</code> and <code>stk-vwap-rev</code> / <code>L10</code>); the
+        remaining plugins are not yet gated, and zero plugins have been promoted
+        to live capital.
+      </p>
+
+      <p class="meta" style="margin-top: 40px">
+        Trading involves risk of loss. This report documents personal software
+        and historical research checks only — not investment advice.
+      </p>
+      <a class="back" data-back-link href="/#projects">← Back to projects</a>
+    </main>
+  </body>
+</html>

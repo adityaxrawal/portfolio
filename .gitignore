@@ -35,7 +35,7 @@ yarn-error.log*
 # environment variables
 .env
 .env.*
-!env.local
+!.env.example
 
 # local files
 pending.md
@@ -45,6 +45,10 @@ github_repos.json
 /docs
 .cursor
 *.stackdump
-test/
+test/*
+!test/e2e/
+!test/e2e/**
+**/.DS_Store
 test-results/
 screenshots
+task.md

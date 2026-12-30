@@ -1,10 +1,6 @@
 const CONTACT_RATE_LIMIT_KEY = 'aditya-portfolio-contact-rate-limit-v1';
 const CONTACT_DEVICE_KEY = 'aditya-portfolio-contact-device-id-v1';
-const CONTACT_IP_CACHE_KEY = 'aditya-portfolio-contact-ip-cache-v1';
 export const DAILY_CONTACT_LIMIT = 5;
-
-const IP_ENDPOINT = 'https://api.ipify.org?format=json';
-const IP_TIMEOUT_MS = 1800;
 
 interface RateLimitRecord {
   count: number;
@@ -28,15 +24,6 @@ const getStorage = (): Storage | null => {
   if (typeof window === 'undefined') return null;
   try {
     return window.localStorage ?? null;
-  } catch {
-    return null;
-  }
-};
-
-const getSessionStorage = (): Storage | null => {
-  if (typeof window === 'undefined') return null;
-  try {
-    return window.sessionStorage ?? null;
   } catch {
     return null;
   }
@@ -113,68 +100,6 @@ const getStoredDeviceId = (): string => {
   }
 };
 
-const getCachedIp = (): string | null => {
-  const session = getSessionStorage();
-  if (!session) return null;
-  try {
-    const ip = session.getItem(CONTACT_IP_CACHE_KEY);
-    return ip && ip.trim() ? ip.trim() : null;
-  } catch {
-    return null;
-  }
-};
-
-const setCachedIp = (ip: string) => {
-  const session = getSessionStorage();
-  if (!session) return;
-  try {
-    session.setItem(CONTACT_IP_CACHE_KEY, ip);
-  } catch {
-    // Ignore sessionStorage errors.
-  }
-};
-
-/**
- * Best-effort non-blocking IP warmup so future rate-limit checks can key by IP
- * without stalling the submit click or scooter animation.
- */
-let ipWarmupStarted = false;
-export const warmClientIpCache = () => {
-  if (ipWarmupStarted || typeof window === 'undefined' || getCachedIp()) return;
-  ipWarmupStarted = true;
-
-  const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), IP_TIMEOUT_MS);
-
-  void fetch(IP_ENDPOINT, { signal: controller.signal })
-    .then((res) => (res.ok ? res.json() : null))
-    .then((data: unknown) => {
-      if (
-        typeof data === 'object' &&
-        data !== null &&
-        'ip' in data &&
-        typeof (data as { ip?: unknown }).ip === 'string'
-      ) {
-        setCachedIp((data as { ip: string }).ip);
-      }
-    })
-    .catch(() => {
-      // Ad-blockers or offline environments gracefully use the device ID key.
-    })
-    .finally(() => {
-      window.clearTimeout(timeoutId);
-    });
-};
-
-export const resetIpWarmupForTests = () => {
-  ipWarmupStarted = false;
-};
-
-const getRateKey = (): string => {
-  const cachedIp = getCachedIp();
-  return cachedIp ? `ip:${cachedIp}` : `browser:${getStoredDeviceId()}`;
-};
-
 const statusForKey = (
   store: RateLimitStore,
   key: string,
@@ -194,17 +119,14 @@ const statusForKey = (
   };
 };
 
-/** Synchronous check so form submission starts immediately with zero network stall. */
+/**
+ * Synchronous UX check keyed by local browser ID. No third-party IP lookup
+ * is performed; authoritative IP-based rate limiting lives on the backend.
+ */
 export const getContactRateStatus = (): ContactRateStatus => {
   const store = readStore();
   const deviceKey = `browser:${getStoredDeviceId()}`;
-  const ipKey = getCachedIp() ? `ip:${getCachedIp()}` : null;
-
-  // Enforce whichever key has more sends recorded today.
-  const deviceStatus = statusForKey(store, deviceKey);
-  if (!ipKey) return deviceStatus;
-  const ipStatus = statusForKey(store, ipKey);
-  return ipStatus.remaining <= deviceStatus.remaining ? ipStatus : deviceStatus;
+  return statusForKey(store, deviceKey);
 };
 
 /**
@@ -214,27 +136,23 @@ export const getContactRateStatus = (): ContactRateStatus => {
 export const recordContactMailSent = (): ContactRateStatus => {
   const store = readStore();
   const deviceKey = `browser:${getStoredDeviceId()}`;
-  const primaryKey = getRateKey();
-  const keys = primaryKey === deviceKey ? [deviceKey] : [primaryKey, deviceKey];
   const nowIso = new Date().toISOString();
 
-  for (const key of keys) {
-    const existing = store.byIp[key];
-    const prevCount =
-      existing &&
-      typeof existing.count === 'number' &&
-      Number.isFinite(existing.count)
-        ? Math.max(0, existing.count)
-        : 0;
-    const prevSentAt = Array.isArray(existing?.sentAt) ? existing.sentAt : [];
-    store.byIp[key] = {
-      count: Math.min(prevCount + 1, DAILY_CONTACT_LIMIT),
-      sentAt: [...prevSentAt, nowIso].slice(-DAILY_CONTACT_LIMIT),
-    };
-  }
+  const existing = store.byIp[deviceKey];
+  const prevCount =
+    existing &&
+    typeof existing.count === 'number' &&
+    Number.isFinite(existing.count)
+      ? Math.max(0, existing.count)
+      : 0;
+  const prevSentAt = Array.isArray(existing?.sentAt) ? existing.sentAt : [];
+  store.byIp[deviceKey] = {
+    count: Math.min(prevCount + 1, DAILY_CONTACT_LIMIT),
+    sentAt: [...prevSentAt, nowIso].slice(-DAILY_CONTACT_LIMIT),
+  };
 
   writeStore(store);
-  return statusForKey(store, primaryKey);
+  return statusForKey(store, deviceKey);
 };
 
 export const CONTACT_RATE_STORAGE_KEY = CONTACT_RATE_LIMIT_KEY;

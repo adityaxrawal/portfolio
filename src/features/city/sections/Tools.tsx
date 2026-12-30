@@ -17,7 +17,7 @@ export default function Tools() {
       <button
         className="tool"
         type="button"
-        aria-label="Open the command menu"
+        aria-label="⌘K, open the command menu"
         onClick={() => emit({ type: 'palette' })}
       >
         ⌘K
