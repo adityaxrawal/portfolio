@@ -1,152 +1,83 @@
-# Portfolio API Spring Boot Application
+# Portfolio API (Spring Boot)
 
-A Spring Boot application that provides a contact form API endpoint with Gmail integration for sending emails.
+Spring Boot 3.5 REST API backing the contact form at [www.adityarawal.com](https://www.adityarawal.com), sending styled airmail HTML + plain-text emails through Gmail SMTP.
 
-## Features
+## Endpoints
 
-- POST `/contact` endpoint for contact form submissions
-- Input validation for required fields
-- Gmail SMTP integration for email sending
-- Proper error handling and response formatting
-- Java 17 and Maven support
+| Method | Path | Description |
+| --- | --- | --- |
+| `POST` | `/contact` | Validates, sanitizes, rate-limits, and emails a contact submission. |
+| `GET` | `/health` | Lightweight liveness check (`{"status":"ok"}`), not rate-limited. |
 
 ## Project Structure
 
-```
-src/
-├── main/
-│   ├── java/com/backend/portfolio/
-│   │   ├── PortfolioApplication.java
-│   │   ├── controller/ContactController.java
-│   │   ├── dto/ContactRequest.java
-│   │   ├── service/EmailService.java
-│   │   └── config/MailConfig.java
-│   └── resources/
-│       └── application.properties
-└── test/
-    └── java/com/backend/portfolio/
-        └── PortfolioApplicationTests.java
-```
-
-## Configuration
-
-Before running the application, update the following properties in `src/main/resources/application.properties`:
-
-```properties
-# Replace with your Gmail credentials
-spring.mail.username=your-email@gmail.com
-spring.mail.password=your-app-password
-
-# The recipient email (currently set to aditya@gmail.com)
-app.email.recipient=aditya@gmail.com
+```text
+src/main/java/com/backend/portfolio/
+├── PortfolioApplication.java
+├── config/
+│   ├── MailConfig.java                 # Gmail SMTP sender + explicit timeouts
+│   ├── RateLimitConfig.java            # Bucket4j + Caffeine cache (per IP)
+│   ├── SecurityConfig.java             # CORS allowlist & exposed headers
+│   └── WebSecurityConfig.java          # CorsFilter + interceptor wiring
+├── controller/
+│   ├── ContactController.java
+│   └── HealthController.java
+├── dto/ContactRequest.java             # Bean Validation (Unicode names supported)
+├── exception/GlobalExceptionHandler.java
+├── interceptor/
+│   ├── RateLimitInterceptor.java       # X-Forwarded-For resolution (Cloud Run GFE)
+│   └── SecurityHeadersInterceptor.java # HSTS, CSP default-src 'none', nosniff, DENY
+└── service/
+    ├── EmailService.java               # Multipart HTML + plain-text MIME builder
+    └── InputSanitizerService.java      # OWASP HTML stripping & targeted abuse checks
 ```
 
-### Gmail Setup
+## Configuration (Environment Variables)
 
-1. Enable 2-Factor Authentication on your Gmail account
-2. Generate an App Password:
-   - Go to Google Account settings
-   - Security → 2-Step Verification → App passwords
-   - Generate a new app password for "Mail"
-   - Use this app password in the `spring.mail.password` field
+All secrets and environment-specific settings are injected at runtime (never committed):
 
-## API Usage
+| Variable | Default | Notes |
+| --- | --- | --- |
+| `PORT` | `8080` | HTTP server port |
+| `SPRING_MAIL_HOST` | `smtp.gmail.com` | SMTP host |
+| `SPRING_MAIL_PORT` | `587` | SMTP STARTTLS port |
+| `SPRING_MAIL_USERNAME` | *(required)* | Gmail sender address |
+| `SPRING_MAIL_PASSWORD` | *(required)* | Gmail App Password |
+| `SPRING_MAIL_SSL_TRUST` | `smtp.gmail.com` | TLS trust host |
+| `SPRING_MAIL_CONNECTION_TIMEOUT_MS` | `5000` | SMTP connect timeout |
+| `SPRING_MAIL_TIMEOUT_MS` | `10000` | SMTP socket read timeout |
+| `SPRING_MAIL_WRITE_TIMEOUT_MS` | `10000` | SMTP write timeout |
+| `CONTACT_RECEIVER_EMAIL` | `ar.adityarawal@gmail.com` | Destination inbox |
+| `RATE_LIMIT_CAPACITY` | `5` | Bucket size per IP |
+| `RATE_LIMIT_REFILL_TOKENS` | `5` | Tokens refilled per window |
+| `RATE_LIMIT_REFILL_DURATION` | `60` | Refill window in minutes |
+| `RATE_LIMIT_CACHE_SIZE` | `10000` | Max cached IPs |
+| `CORS_ALLOWED_ORIGINS` | `https://www.adityarawal.com,https://adityarawal.com` | Override to include `http://localhost:3000` for local FE testing |
+| `CORS_ALLOWED_METHODS` | `POST,OPTIONS,GET` | Allowed HTTP methods |
 
-### POST /contact
+## API Contract (`POST /contact`)
 
-Submit a contact form with the following JSON structure:
-
+Request JSON:
 ```json
 {
-  "name": "John Doe",
-  "email": "john@example.com",
-  "phone": "+1234567890",
-  "subject": "Inquiry about services",
-  "message": "I would like to know more about your services."
+  "name": "Jane Doe",
+  "email": "jane@example.com",
+  "subject": "Hello",
+  "message": "At least 10 characters, up to 2000."
 }
 ```
+Optional field: `phone` (7–15 digits after stripping formatting).
 
-#### Required Fields:
+- **200 OK:** `{"success": true, "message": "Contact form submitted successfully. We will get back to you soon!"}`
+- **400 Bad Request:** `{"success": false, "message": "Validation failed", "errors": ["field: reason"]}` (or `"Message content not allowed"` for blocked abuse/XSS payloads)
+- **429 Too Many Requests:** `{"success": false, "message": "Rate limit exceeded...", "retryAfter": <seconds>}` with `X-Rate-Limit-Retry-After-Seconds` header
+- **500 Internal Server Error:** generic error JSON (no internal stack trace or SMTP details exposed)
 
-- `name` (string)
-- `email` (string, must be valid email format)
-- `subject` (string)
-- `message` (string)
+## Development & Tests
 
-#### Optional Fields:
-
-- `phone` (string)
-
-#### Response Examples:
-
-**Success (200 OK):**
-
-```json
-{
-  "success": true,
-  "message": "Contact form submitted successfully. We will get back to you soon!"
-}
-```
-
-**Validation Error (400 Bad Request):**
-
-```json
-{
-  "success": false,
-  "message": "Validation failed",
-  "errors": ["name: Name is required", "email: Email must be valid"]
-}
-```
-
-**Server Error (500 Internal Server Error):**
-
-```json
-{
-  "success": false,
-  "message": "Failed to send email: [error details]"
-}
-```
-
-## Running the Application
-
-### Prerequisites
-
-- Java 17
-- Maven 3.6+
-
-### Build and Run
+Requires Java 17 and Maven 3.6+:
 
 ```bash
-mvn clean install
+mvn -B test
 mvn spring-boot:run
 ```
-
-The application will start on `http://localhost:8080`
-
-### Test the API
-
-```bash
-curl -X POST http://localhost:8080/contact \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "Test User",
-    "email": "test@example.com",
-    "subject": "Test Subject",
-    "message": "This is a test message"
-  }'
-```
-
-## Dependencies
-
-- Spring Boot Starter Web
-- Spring Boot Starter Validation
-- Spring Boot Starter Mail
-- Spring Boot Starter Test
-
-## Notes
-
-- The application uses Gmail SMTP for sending emails
-- All emails are sent to the configured recipient address (`aditya@gmail.com`)
-- The sender's email is set as the reply-to address for easy response
-- Input validation is handled using Bean Validation annotations
-- Proper error handling and logging is implemented
