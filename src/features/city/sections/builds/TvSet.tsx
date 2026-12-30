@@ -30,13 +30,16 @@ export function TvSet({
           </div>
         </div>
         <div className="knobs">
-          <button
-            type="button"
-            className="dial"
-            style={{ '--turn': `${dialAngle(ch)}deg` } as CSSProperties}
-            aria-label="Turn to the next channel"
-            onClick={() => onChannel((ch + 1) % CHANNELS.length)}
-          >
+          <div className="dial-wrap">
+            <button
+              type="button"
+              className="dial"
+              style={{ '--turn': `${dialAngle(ch)}deg` } as CSSProperties}
+              aria-label="Turn to the next channel"
+              onClick={() => onChannel((ch + 1) % CHANNELS.length)}
+            >
+              <span className="cap" aria-hidden="true" />
+            </button>
             {CHANNELS.map((chan, i) => (
               <span
                 key={chan.n}
@@ -47,8 +50,7 @@ export function TvSet({
                 {i + 1}
               </span>
             ))}
-            <span className="cap" aria-hidden="true" />
-          </button>
+          </div>
           <div className="keys" role="group" aria-label="Channels">
             {CHANNELS.map((chan, i) => (
               <button
