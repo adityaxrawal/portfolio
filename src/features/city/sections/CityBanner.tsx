@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { CITY_SCALE as SCALE, cityHeight } from '../engine/cityLayout';
 import { createCity } from '../engine/cityScene';
 import { clamp } from '../engine/pixel';
+import { useCityClock } from '../hooks/useCityClock';
 import { useLazyRef } from '../hooks/useLazyRef';
 import { usePixelCanvas } from '../hooks/usePixelCanvas';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import { istMinutes, on } from '../lib/events';
+import { cityClock } from '../lib/cityClock';
+import { on } from '../lib/events';
 import { beep } from '../lib/sound';
 
 import TimeBar from './city/TimeBar';
@@ -15,59 +17,33 @@ import Tools from './Tools';
 export default function CityBanner() {
   const reduced = useReducedMotion();
   const city = useLazyRef(createCity);
-  const [minute, setMinute] = useState(istMinutes);
-  const sim = useRef({
-    minute,
-    follow: true,
-    lapse: false,
-    mouseX: 0.5,
-    last: 0,
-  });
-  const [lapse, setLapse] = useState(false);
-  const [live, setLive] = useState(true);
+  const { minute, live, lapse } = useCityClock();
+  const pointerX = useRef(0.5);
 
-  function toggleLapse(force?: boolean) {
-    const next = force ?? !sim.current.lapse;
-    sim.current.lapse = next;
-    sim.current.follow = false;
-    setLive(false);
-    setLapse(next);
-  }
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      if (sim.current.follow) sim.current.minute = istMinutes();
-      setMinute(sim.current.minute);
-    }, 15000);
-    const off = on((e) => {
-      if (e.type === 'lapse') toggleLapse(true);
-    });
-    return () => {
-      window.clearInterval(id);
-      off();
-    };
-  }, []);
+  useEffect(
+    () =>
+      on((e) => {
+        if (e.type === 'lapse') cityClock.toggleLapse(true);
+      }),
+    [],
+  );
 
   const { box, canvas, size, pointer } = usePixelCanvas<HTMLElement>({
     scale: SCALE,
     build: (w, h) => city.current.build(w, h),
-    frame: (c, now) => {
-      const s = sim.current;
-      const k = s.last ? clamp((now - s.last) / 16.67, 0.2, 3) : 1;
-      s.last = now;
-      if (s.lapse) {
-        // A whole day in 10 seconds (k keeps it steady at any frame rate).
-        s.minute = (s.minute + 2.4 * k) % 1440;
-        if (Math.floor(now / 250) !== Math.floor((now - 16.67 * k) / 250))
-          setMinute(s.minute);
-      }
-      city.current.draw(c, now, s.minute / 60, s.mouseX, reduced);
-    },
+    frame: (c, now) =>
+      city.current.draw(
+        c,
+        now,
+        cityClock.at(now) / 60,
+        pointerX.current,
+        reduced,
+      ),
   });
 
   /** React to a tap on the scene at (x, y) in art pixels, with a sound. */
   const play = (x: number, y: number) => {
-    const hit = city.current.click(x, y, sim.current.minute / 60);
+    const hit = city.current.click(x, y, cityClock.at() / 60);
     if (hit === 'honk') {
       beep(392, 0.12);
       window.setTimeout(() => beep(392, 0.12), 160);
@@ -106,9 +82,9 @@ export default function CityBanner() {
         onClick={onClick}
         onKeyDown={onKeyDown}
         onPointerMove={(e) => {
-          sim.current.mouseX = clamp(pointer(e).share, 0, 1);
+          pointerX.current = clamp(pointer(e).share, 0, 1);
         }}
-        onPointerLeave={() => (sim.current.mouseX = 0.5)}
+        onPointerLeave={() => (pointerX.current = 0.5)}
       />
       <div className="citybar">
         <div className="citybar-left">
@@ -119,26 +95,9 @@ export default function CityBanner() {
             minute={minute}
             live={live}
             lapse={lapse}
-            onScrub={(m) => {
-              sim.current.minute = m;
-              sim.current.follow = false;
-              sim.current.lapse = false;
-              setLive(false);
-              setLapse(false);
-              setMinute(m);
-            }}
-            onNow={() => {
-              sim.current = {
-                ...sim.current,
-                follow: true,
-                lapse: false,
-                minute: istMinutes(),
-              };
-              setLive(true);
-              setLapse(false);
-              setMinute(sim.current.minute);
-            }}
-            onLapse={() => toggleLapse()}
+            onScrub={(m) => cityClock.scrub(m)}
+            onNow={() => cityClock.now()}
+            onLapse={() => cityClock.toggleLapse()}
           />
         </div>
         <Tools />

@@ -33,7 +33,7 @@ export function useTerminalLog() {
     },
   ]);
   const term = useRef<HTMLDivElement>(null);
-  const nextId = useRef(1);
+  const nextId = useRef(3);
 
   const push = (...nodes: ReactNode[]) => {
     setLines((ls) => [

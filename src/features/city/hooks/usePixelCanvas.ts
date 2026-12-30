@@ -3,6 +3,7 @@ import { useEffect, useRef, type RefObject } from 'react';
 import { ctx2d, fitPix, resetFill, type Ctx } from '../engine/pixel';
 
 import { useBoxSize } from './useBoxSize';
+import { useDevicePixelRatio } from './useDevicePixelRatio';
 import { useFrameLoop } from './useFrameLoop';
 
 type Options = {
@@ -14,6 +15,11 @@ type Options = {
   frame: (c: Ctx, now: number) => void;
   /** Element whose visibility runs the loop; defaults to the box itself. */
   loopTarget?: RefObject<Element | null>;
+  /**
+   * Canvas pixels across each art pixel, for scenes with sprites drawn
+   * finer than the scene. Drawing still happens in art pixels.
+   */
+  detail?: number;
 };
 
 /**
@@ -27,28 +33,40 @@ export function usePixelCanvas<T extends HTMLElement = HTMLDivElement>({
   build,
   frame,
   loopTarget,
+  detail = 1,
 }: Options) {
   const box = useRef<T>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const size = useBoxSize(box);
+  const dpr = useDevicePixelRatio();
   const px = useRef(scale);
   const latest = useRef({ build, frame });
   useEffect(() => {
     latest.current = { build, frame };
   });
 
+  // Size the canvas and lay the scene out again whenever the box or the
+  // screen's pixel ratio changes. Drawing happens only in the frame loop.
   useEffect(() => {
     const cv = canvas.current;
-    if (!cv || !size.w) return;
-    const [w, h, s] = fitPix(cv, scale, size.w, size.h);
+    if (!cv || !size.w || !size.h) return;
+    const [w, h, s] = fitPix(cv, scale, size.w, size.h, detail);
     px.current = s;
     latest.current.build(w, h);
-    resetFill(ctx2d(cv));
-  }, [scale, size.w, size.h]);
+    const c = ctx2d(cv);
+    if (c) resetFill(c);
+  }, [scale, size.w, size.h, dpr, detail]);
 
   useFrameLoop(loopTarget ?? box, (now) => {
     const cv = canvas.current;
-    if (cv?.width) latest.current.frame(ctx2d(cv), now);
+    // A canvas the browser won't give a context for is left blank.
+    const c = cv?.width ? ctx2d(cv) : null;
+    if (!c) return;
+    // Resizing the canvas resets its state, so set the scale every frame.
+    const d = Math.max(1, Math.round(detail));
+    c.setTransform(d, 0, 0, d, 0, 0);
+    c.imageSmoothingEnabled = false;
+    latest.current.frame(c, now);
   });
 
   /** Where a pointer event falls, in art pixels and as a 0–1 share of the width. */

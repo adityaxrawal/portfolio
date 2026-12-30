@@ -31,6 +31,7 @@ export default function Ledger() {
   const size = useBoxSize(box);
   const reduced = useReducedMotion();
   const bits = useRef<ReturnType<typeof bitmap> | null>(null);
+  const lastDraw = useRef({ scroll: -1, w: 0, h: 0 });
 
   useEffect(() => {
     const canvas = cv.current;
@@ -55,6 +56,14 @@ export default function Ledger() {
     const rows = Math.floor(canvas.height / cell);
     const top = Math.floor((rows - 7) / 2);
     const scroll = reduced ? 0 : Math.floor(now / 70);
+    if (
+      lastDraw.current.scroll === scroll &&
+      lastDraw.current.w === canvas.width &&
+      lastDraw.current.h === canvas.height
+    ) {
+      return;
+    }
+    lastDraw.current = { scroll, w: canvas.width, h: canvas.height };
     const r = cell * 0.36;
     const oy = (canvas.height - rows * cell) / 2;
     c.clearRect(0, 0, canvas.width, canvas.height);
@@ -100,6 +109,9 @@ export default function Ledger() {
             </div>
           ))}
         </div>
+        <p className="ledger-link">
+          <a href={LEDGER.reportUrl}>{LEDGER.reportLabel}</a>
+        </p>
       </div>
     </section>
   );

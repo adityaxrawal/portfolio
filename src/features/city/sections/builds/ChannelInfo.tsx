@@ -27,15 +27,33 @@ export function ChannelInfo({
       </div>
       {c.ctrl && <SimControls sim={sim} onChange={onSim} />}
       <p className="note">{c.note}</p>
-      {c.shot && (
-        <figure className="shot">
-          <img src={c.shot.src} alt={c.shot.alt} loading="lazy" />
-          <figcaption>The real app</figcaption>
-        </figure>
-      )}
-      <a className="btn ghost sm" href={`${OWNER.github}/${c.repo}`}>
-        See it on GitHub ↗
-      </a>
+      <div className="channel-ctas">
+        {c.demoUrl && (
+          <a
+            className="btn acc sm"
+            href={c.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open live app ↗
+          </a>
+        )}
+        {c.reportUrl && (
+          <a className="btn ghost sm" href={c.reportUrl}>
+            {c.reportLabel ?? 'Read case study →'}
+          </a>
+        )}
+        {!c.privateRepo && (
+          <a
+            className="btn ghost sm"
+            href={`${OWNER.github}/${c.repo}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            See it on GitHub ↗
+          </a>
+        )}
+      </div>
     </div>
   );
 }

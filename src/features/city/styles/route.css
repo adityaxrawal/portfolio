@@ -43,6 +43,24 @@
   opacity: 1;
   visibility: visible;
 }
+.route-tools {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s;
+}
+.route[data-stuck='true'] .route-tools {
+  opacity: 1;
+  visibility: visible;
+}
+.route[data-instant='true'] .train {
+  transition: none;
+}
 .line {
   --purple: #8a47ab;
   position: relative;
@@ -124,7 +142,8 @@
   height: 8px;
 }
 @media (max-width: 900px) {
-  .route-logo {
+  .route-logo,
+  .route-tools {
     display: none;
   }
   .line {
@@ -151,8 +170,10 @@
     left: calc(4px + (100% - 8px) * (var(--cur) + 0.5) / var(--n) - 12px);
   }
   .line a {
-    font-size: clamp(9px, 2.7vw, 12px);
+    font-size: clamp(9.5px, 2.55vw, 12px);
     letter-spacing: 0;
+    padding-left: 2px;
+    padding-right: 2px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

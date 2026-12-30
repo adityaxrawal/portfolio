@@ -6,7 +6,6 @@ import {
   getContactRateStatus,
   getTodayKey,
   recordContactMailSent,
-  resetIpWarmupForTests,
 } from './contactRateLimit';
 
 const createMemoryStorage = (): Storage => {
@@ -34,22 +33,14 @@ const createMemoryStorage = (): Storage => {
 };
 
 let storage: Storage;
-let session: Storage;
 
 beforeEach(() => {
   storage = createMemoryStorage();
-  session = createMemoryStorage();
   Object.defineProperty(window, 'localStorage', {
     value: storage,
     configurable: true,
     writable: true,
   });
-  Object.defineProperty(window, 'sessionStorage', {
-    value: session,
-    configurable: true,
-    writable: true,
-  });
-  resetIpWarmupForTests();
   vi.restoreAllMocks();
 });
 
@@ -106,14 +97,11 @@ describe('contactRateLimit', () => {
     expect(() => recordContactMailSent()).not.toThrow();
   });
 
-  test('enforces daily limit across both device and cached IP keys', () => {
-    session.setItem('aditya-portfolio-contact-ip-cache-v1', '203.0.113.10');
+  test('persists count under the local device key without calling external services', () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
     recordContactMailSent();
     recordContactMailSent();
     expect(getContactRateStatus().remaining).toBe(DAILY_CONTACT_LIMIT - 2);
-
-    // Even if a different IP is cached later, the device key still holds the count.
-    session.setItem('aditya-portfolio-contact-ip-cache-v1', '203.0.113.99');
-    expect(getContactRateStatus().remaining).toBe(DAILY_CONTACT_LIMIT - 2);
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 });

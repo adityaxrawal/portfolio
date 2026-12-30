@@ -39,3 +39,15 @@
   font: 700 32px / 1.15 var(--mono);
   font-variant-numeric: tabular-nums;
 }
+.ledger-link {
+  margin: 22px 0 0;
+  font: 600 14px var(--mono);
+}
+.ledger-link a {
+  color: var(--acc2);
+  text-decoration: none;
+}
+.ledger-link a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

@@ -29,6 +29,14 @@
   box-shadow: 0 3px 0 var(--line);
   font-size: 15px;
 }
+.skilltier {
+  font: 500 10px var(--mono);
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--line) 55%, transparent);
+}
 .skillicon {
   width: 18px;
   height: 18px;

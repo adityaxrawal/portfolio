@@ -87,6 +87,10 @@ const office = (c: Ctx, { b, y, base, dark, skyT }: Facade) => {
 
 const FACADES = { apt: apartment, tower, office };
 
+/** A building's wall in its day colour, tinted by the sky and darkened at night. */
+const wallColour = (day: string, skyB: string, dark: number) =>
+  mix(mix(day, skyB, 0.12), mix(T.deep, '#1C1626', 0.4), dark * 0.82);
+
 /** Draw the near row of buildings standing on `base`. */
 export function drawNearRow(
   c: Ctx,
@@ -103,9 +107,7 @@ export function drawNearRow(
       continue;
     }
     const y = base - b.h;
-    const day = DAY[b.type][(b.tone * 3) | 0];
-    const night = mix(T.deep, '#1C1626', 0.4);
-    const body = mix(mix(day, skyB, 0.12), night, dark * 0.82);
+    const body = wallColour(DAY[b.type][(b.tone * 3) | 0], skyB, dark);
     R(c, b.x, y, b.w, b.h, body);
     R(c, b.x + b.w - 3, y, 3, b.h, shade(body, 0.18));
     R(c, b.x, y, b.w, 1, mix(body, '#FFFFFF', 0.25));

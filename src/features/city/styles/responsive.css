@@ -54,7 +54,7 @@
 /* Touch screens have no cursor and no ⌘K: hide the cursor buddy, its
    switch and the command-menu button there. */
 @media (hover: none), (max-width: 720px) {
-  .footbox .buddyctl,
+  .foot .buddyctl,
   .tool[aria-label='Open the command menu'] {
     display: none;
   }
@@ -203,6 +203,11 @@
   .job .meta {
     font-size: 12px;
     margin: 2px 0 8px;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .job .meta .sep {
+    display: none;
   }
   .job .lede {
     font-size: 15px;
@@ -252,9 +257,34 @@
     margin-top: 10px;
   }
   .job .row .btn {
-    min-height: 36px;
-    padding: 0 12px;
+    min-height: 44px;
+    padding: 0 14px;
     font-size: 14px;
+  }
+  /* Generous touch targets on phones/tablets without distorting pixel chrome. */
+  .tool,
+  .tb-btn,
+  .prop .btn.sm,
+  .copybtn {
+    min-height: 44px;
+  }
+  .tb-icon {
+    min-width: 44px;
+  }
+  .chbtn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .letter input {
+    min-height: 44px;
+  }
+  .line a {
+    min-height: 44px;
+    justify-content: flex-start;
+  }
+  .dots button {
+    width: 44px;
+    height: 36px;
   }
 }
 
