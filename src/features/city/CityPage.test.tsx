@@ -1,5 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import {
+  act,
+  cleanup,
   fireEvent,
   render,
   screen,
@@ -19,7 +21,6 @@ import {
 
 import CityPage from './CityPage';
 import { cityClock } from './lib/cityClock';
-import { resetIpWarmupForTests } from './sections/contact/contactRateLimit';
 
 /** A canvas context whose methods do nothing, for jsdom. */
 const fakeContext = () =>
@@ -71,11 +72,13 @@ beforeAll(() => {
 beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
-  resetIpWarmupForTests();
 });
 
 afterEach(() => {
-  cityClock.now();
+  cleanup();
+  act(() => {
+    cityClock.now();
+  });
   vi.restoreAllMocks();
 });
 
@@ -156,7 +159,9 @@ describe('8-bit Bengaluru page', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: 'Send' }));
     expect(
-      screen.getByText('Letters, spaces, hyphens, and apostrophes only.'),
+      screen.getByText(
+        'Letters, spaces, periods, hyphens, and apostrophes only.',
+      ),
     ).toBeInTheDocument();
     const contactCalls = fetchSpy.mock.calls.filter(([url]) =>
       String(url).includes('/contact'),
@@ -164,14 +169,30 @@ describe('8-bit Bengaluru page', () => {
     expect(contactCalls).toHaveLength(0);
   });
 
+  test('the contact form accepts Unicode accented names and periods', () => {
+    render(<CityPage />);
+    for (const validName of [
+      'José',
+      'François',
+      'Søren',
+      'Dr. Rao',
+      "O'Connor",
+    ]) {
+      fireEvent.change(screen.getByLabelText(/From/i), {
+        target: { value: validName },
+      });
+      fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+      expect(
+        screen.queryByText(
+          'Letters, spaces, periods, hyphens, and apostrophes only.',
+        ),
+      ).not.toBeInTheDocument();
+    }
+  });
+
   test('the contact form sends once while pending, starts scooter, and resets on success', async () => {
     let resolveContact!: (res: Response) => void;
-    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation((url) => {
-      if (
-        new URL(String(url), 'http://localhost').hostname === 'api.ipify.org'
-      ) {
-        return Promise.reject(new Error('blocked'));
-      }
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(() => {
       return new Promise<Response>((resolve) => {
         resolveContact = resolve;
       });
@@ -235,12 +256,7 @@ describe('8-bit Bengaluru page', () => {
   });
 
   test('the contact form preserves inputs and shows an error banner on failure', async () => {
-    vi.spyOn(globalThis, 'fetch').mockImplementation((url) => {
-      if (
-        new URL(String(url), 'http://localhost').hostname === 'api.ipify.org'
-      ) {
-        return Promise.reject(new Error('blocked'));
-      }
+    vi.spyOn(globalThis, 'fetch').mockImplementation(() => {
       return Promise.resolve(
         new Response(
           JSON.stringify({ success: false, message: 'Server busy' }),

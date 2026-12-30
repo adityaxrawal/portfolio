@@ -13,7 +13,7 @@ import {
   type SimpleIcon,
 } from 'simple-icons';
 
-import { SECTIONS, SKILLS } from '../data/site.data';
+import { SECTIONS, SKILL_TIERS, SKILLS } from '../data/site.data';
 
 /** Brand icons from simple-icons, by the skill names used in site.data.ts. */
 const ICONS: Record<string, SimpleIcon> = {
@@ -30,12 +30,17 @@ const ICONS: Record<string, SimpleIcon> = {
   'C++ (learning)': siCplusplus,
 };
 
-/** Brand colours that are too dark to see on the page get the page's ink instead. */
+/** Keep brand colours readable on both light and dark chip surfaces. */
 const colourFor = (hex: string) => {
   const n = parseInt(hex, 16);
   const lum =
     0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255);
-  return lum < 70 ? 'var(--ink)' : `#${hex}`;
+  if (lum < 70) return 'var(--ink)';
+  // Mid-dark blues/teals (e.g. PostgreSQL, Python, Docker) lose contrast on #111b2e.
+  if (lum < 145) {
+    return `light-dark(#${hex}, color-mix(in srgb, #${hex} 58%, #ffffff))`;
+  }
+  return `#${hex}`;
 };
 
 function SkillIcon({ name }: { name: string }) {
@@ -53,7 +58,7 @@ function SkillIcon({ name }: { name: string }) {
       className="skillicon"
       viewBox="0 0 24 24"
       aria-hidden="true"
-      fill={colourFor(icon.hex)}
+      style={{ fill: colourFor(icon.hex) }}
     >
       <path d={icon.path} />
     </svg>
@@ -70,12 +75,18 @@ export default function Stack() {
             <div key={group} className="skillgroup">
               <h3>{group}</h3>
               <ul>
-                {items.map((s) => (
-                  <li key={s}>
-                    <SkillIcon name={s} />
-                    {s}
-                  </li>
-                ))}
+                {items.map((s) => {
+                  const tier = SKILL_TIERS[s];
+                  return (
+                    <li key={s} title={tier ? `${s} — ${tier}` : s}>
+                      <SkillIcon name={s} />
+                      <span>{s}</span>
+                      {tier && tier !== 'learning' && (
+                        <small className="skilltier">{tier}</small>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

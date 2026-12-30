@@ -5,6 +5,8 @@ import { goTo } from '../../lib/events';
 
 import { M, Y } from './TermText';
 
+import { navigate } from '@/app/router';
+
 /** What each terminal command prints (and, for some, where it scrolls to). */
 export const CMDS: Record<string, () => ReactNode> = {
   help: () => (
@@ -14,6 +16,7 @@ export const CMDS: Record<string, () => ReactNode> = {
         'work',
         'projects',
         'ledger',
+        'notes',
         'resume',
         'contact',
         'clear',
@@ -52,14 +55,18 @@ export const CMDS: Record<string, () => ReactNode> = {
       ))}
     </>
   ),
+  notes: () => {
+    navigate('/notes');
+    return 'Opening field notes…';
+  },
   resume: () => {
     if (!OWNER.resume) return 'No résumé link yet.';
-    window.open(OWNER.resume, '_blank', 'noopener');
+    window.open(OWNER.resume, '_blank', 'noopener,noreferrer');
     return 'Opening the résumé in a new tab.';
   },
   contact: () => {
     goTo('contact');
     return OWNER.email;
   },
-  ls: () => <>about/ work/ projects/ research/ skills/ contact/</>,
+  ls: () => <>about/ work/ projects/ research/ skills/ contact/ notes/</>,
 };
