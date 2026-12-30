@@ -156,10 +156,32 @@ class PortfolioWebSecurityTest {
     }
 
     @Test
+    void acceptsLegitimateTechAndRecruitingMessagesAndUnicodeNames() throws Exception {
+        String payload = "{\"name\":\"José Dr. O'Brien\",\"email\":\"recruiter@example.com\",\"subject\":\"TypeScript & JavaScript role\",\"message\":\"Congratulations on launching VANTA! I loved the aspect of clean data: pipelines and would like to chat.\"}";
+
+        mockMvc.perform(post("/contact")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(payload))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.success", is(true)));
+
+        verify(mailSender).send(any(MimeMessage.class));
+    }
+
+    @Test
     void suspiciousContentIsRejectedWith400() throws Exception {
         mockMvc.perform(post("/contact")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"name\":\"Test\",\"email\":\"visitor@example.com\",\"subject\":\"Hello\",\"message\":\"claim now lottery prize\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message", containsString("not allowed")));
+    }
+
+    @Test
+    void scriptTagIsRejectedWith400() throws Exception {
+        mockMvc.perform(post("/contact")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"Test\",\"email\":\"visitor@example.com\",\"subject\":\"Hello\",\"message\":\"<script>alert(1)</script> testing\"}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message", containsString("not allowed")));
     }

@@ -9,7 +9,7 @@ public class ContactRequest {
 
     @NotBlank(message = "Name is required")
     @Size(min = 2, max = 100, message = "Name must be between 2 and 100 characters")
-    @Pattern(regexp = "^[a-zA-Z\\s'-]+$", message = "Name can only contain letters, spaces, hyphens, and apostrophes")
+    @Pattern(regexp = "^[\\p{L}\\p{M}\\s'.-]+$", message = "Name can only contain letters, spaces, periods, hyphens, and apostrophes")
     private String name;
 
     @NotBlank(message = "Email is required")
