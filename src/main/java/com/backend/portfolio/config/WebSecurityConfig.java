@@ -1,7 +1,6 @@
 package com.backend.portfolio.config;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -25,9 +24,6 @@ public class WebSecurityConfig implements WebMvcConfigurer {
     @Autowired
     private CorsConfigurationSource corsConfigurationSource;
 
-    @Value("${server.max-http-header-size:8KB}")
-    private String maxHeaderSize;
-
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         // Add security headers interceptor first
@@ -35,9 +31,9 @@ public class WebSecurityConfig implements WebMvcConfigurer {
                 .addPathPatterns("/**")
                 .order(1);
         
-        // Add rate limiting interceptor specifically to contact endpoints
+        // Add rate limiting interceptor specifically to contact endpoint
         registry.addInterceptor(rateLimitInterceptor)
-                .addPathPatterns("/contact/**", "/api/contact/**")
+                .addPathPatterns("/contact/**")
                 .order(2);
     }
 
