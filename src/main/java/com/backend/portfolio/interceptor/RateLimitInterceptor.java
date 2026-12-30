@@ -47,6 +47,9 @@ public class RateLimitInterceptor implements HandlerInterceptor {
      * Resolve client IP safely behind reverse proxies (e.g., Google Cloud Run / GFE).
      * Uses the right-most non-empty entry in X-Forwarded-For so caller-supplied
      * left-hand values cannot spoof a fresh rate-limit bucket.
+     * Note: assumes Cloud Run terminates external traffic directly (single GFE hop).
+     * If an additional internal LB/proxy is ever added in front, switch to the
+     * hop-indexed entry corresponding to the edge proxy.
      */
     public static String resolveClientIP(HttpServletRequest request) {
         String forwarded = request.getHeader("X-Forwarded-For");

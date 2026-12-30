@@ -15,13 +15,13 @@ import io.github.bucket4j.Bucket;
 @Configuration
 public class RateLimitConfig {
 
-    @Value("${rate.limit.capacity:10}")
+    @Value("${rate.limit.capacity:5}")
     private int rateLimitCapacity;
 
-    @Value("${rate.limit.refill.tokens:10}")
+    @Value("${rate.limit.refill.tokens:5}")
     private int rateLimitRefillTokens;
 
-    @Value("${rate.limit.refill.duration:1}")
+    @Value("${rate.limit.refill.duration:60}")
     private int rateLimitRefillDuration;
 
     @Value("${rate.limit.cache.size:10000}")

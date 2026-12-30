@@ -139,7 +139,7 @@ class PortfolioWebSecurityTest {
     void spoofedLeftHandForwardedForDoesNotBypassRateLimit() throws Exception {
         String payload = "{\"name\":\"Aditya\",\"email\":\"visitor@example.com\",\"subject\":\"Hello\",\"message\":\"Rate limit test message\"}";
 
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 5; i++) {
             mockMvc.perform(post("/contact")
                             .header("X-Forwarded-For", "198.51.100." + i + ", 203.0.113.77")
                             .contentType(MediaType.APPLICATION_JSON)
