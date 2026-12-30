@@ -20,7 +20,6 @@ test.describe('Portfolio smoke suite', () => {
       if (msg.type() === 'error') {
         const text = msg.text();
         if (
-          text.includes('ipify.org') ||
           text.includes('vercel-insights') ||
           text.includes('va.vercel-scripts') ||
           text.includes('/_vercel/') ||
