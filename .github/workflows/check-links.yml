@@ -1,0 +1,73 @@
+name: Link Check
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check public HTTP URLs
+        run: |
+          python3 - <<'PY'
+          import re
+          import sys
+          import urllib.request
+
+          files = [
+              "README.md",
+              "index.html",
+              "public/sitemap.xml",
+              "public/reports/vanta-nifty500.html",
+              "public/projects/dinero.html",
+              "src/config/index.ts",
+              "src/features/city/data/site.data.ts",
+              "src/features/notes/data/notes.data.ts",
+          ]
+          urls = set()
+          url_re = re.compile(r"https?://[^\s)'\"`>]+")
+          for path in files:
+              with open(path, encoding="utf-8") as f:
+                  for m in url_re.findall(f.read()):
+                      urls.add(m.rstrip(".,"))
+
+          # GitHub links to known-active profiles sometimes block bots with 403/429.
+          skip_hosts = ("twitter.com", "www.twitter.com", "linkedin.com", "www.linkedin.com")
+          bad = []
+          for url in sorted(urls):
+              if any(h in url for h in skip_hosts):
+                  print(f"SKIP  {url}")
+                  continue
+              req = urllib.request.Request(
+                  url,
+                  method="HEAD",
+                  headers={"User-Agent": "Mozilla/5.0 portfolio-link-check"},
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=10) as res:
+                      status = res.status
+              except Exception:
+                  req.method = "GET"
+                  try:
+                      with urllib.request.urlopen(req, timeout=10) as res:
+                          status = res.status
+                  except Exception as e:
+                      bad.append((url, str(e)))
+                      print(f"FAIL  {url} -> {e}")
+                      continue
+              print(f"OK {status} {url}")
+              if status >= 400:
+                  bad.append((url, f"HTTP {status}"))
+
+          if bad:
+              sys.exit(1)
+          PY

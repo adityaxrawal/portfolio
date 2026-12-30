@@ -146,7 +146,7 @@ button {
   padding: 0 10px;
   border-radius: var(--r);
   border: 0;
-  background: rgba(6, 11, 24, 0.6);
+  background: rgba(6, 11, 24, 0.78);
   cursor: pointer;
   font: 500 12px var(--mono);
   color: #fff;

@@ -21,8 +21,8 @@ export default function CityPage() {
   // The buddy follows the mouse, so phones and touch screens don't get one.
   const noCursor = useMediaQuery(NO_CURSOR);
 
-  // CityPage is lazy-loaded, so the browser's initial hash jump runs before
-  // any section exists in the DOM.
+  // CityPage is lazy-loaded (and may be mounted standalone in tests), so the
+  // initial hash jump runs before any section exists in the DOM.
   useEffect(() => {
     const raw = window.location.hash.slice(1);
     if (!raw) return;

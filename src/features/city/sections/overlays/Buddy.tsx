@@ -17,6 +17,7 @@ const TIPS: Record<BuddyKind, string[]> = BUDDY_TIPS;
  */
 const KEEP_OUT = 90;
 const LEASH = 170;
+const IDLE_REST_MS = 3500;
 function keepInRing(
   b: ReturnType<typeof createBuddy>,
   mx: number,
@@ -60,6 +61,12 @@ export default function Buddy() {
   const st = useRef({
     hasMouse: false,
     last: 0,
+    lastMove: 0,
+    lastDraw: 0,
+    lastX: -1,
+    lastY: -1,
+    lastFace: 1,
+    lastState: '',
     zz: 0,
     id: 0,
     mx: 0,
@@ -91,6 +98,7 @@ export default function Buddy() {
       st.current.hasMouse = true;
       st.current.mx = e.clientX;
       st.current.my = e.clientY;
+      st.current.lastMove = performance.now();
     };
     window.addEventListener('pointermove', move, { passive: true });
     const off = on((e) => {
@@ -128,16 +136,48 @@ export default function Buddy() {
       const s = st.current;
       const k = s.last ? clamp((now - s.last) / 16.67, 0.2, 3) : 1;
       s.last = now;
-      if (s.hasMouse) keepInRing(b, s.mx, s.my, scale, s.ring);
-      else {
+      if (s.hasMouse) {
+        const idle = now - s.lastMove > IDLE_REST_MS;
+        if (idle) {
+          // Bias resting spot toward the bottom corner away from active text & controls.
+          const pad = 20;
+          const bw = MW * scale;
+          const bh = MH * scale;
+          const cornerX =
+            s.mx < window.innerWidth / 2 ? window.innerWidth - bw - pad : pad;
+          b.tx = cornerX;
+          b.ty = window.innerHeight - bh - pad;
+        } else {
+          keepInRing(b, s.mx, s.my, scale, s.ring);
+        }
+      } else {
         b.ty = window.innerHeight - 90;
         if (Math.abs(b.x - b.tx) < 6 && b.still > 240)
           b.tx = rnd(20, window.innerWidth - 120);
       }
       b.step(k, reduced);
-      b.draw(ctx2d(canvas, { willReadFrequently: true }), now, k);
-      canvas.style.transform = `translate(${Math.round(b.x)}px,${Math.round(b.y)}px) scaleX(${b.face})`;
-      if (b.st === 'sleep' && now - s.zz > 1100) {
+      const rx = Math.round(b.x);
+      const ry = Math.round(b.y);
+      const asleep = b.st === 'sleep';
+      const moved =
+        rx !== s.lastX ||
+        ry !== s.lastY ||
+        b.face !== s.lastFace ||
+        b.st !== s.lastState;
+      // Lower redraw cadence while asleep and stationary to keep idle CPU near zero.
+      if (moved || !asleep || now - s.lastDraw > 250) {
+        b.draw(ctx2d(canvas, { willReadFrequently: true }), now, k);
+        s.lastDraw = now;
+      }
+      if (moved) {
+        canvas.style.transform = `translate(${rx}px,${ry}px) scaleX(${b.face})`;
+        canvas.dataset.sleep = asleep ? 'true' : 'false';
+        s.lastX = rx;
+        s.lastY = ry;
+        s.lastFace = b.face;
+        s.lastState = b.st;
+      }
+      if (asleep && now - s.zz > 1100) {
         s.zz = now;
         add(
           { x: b.x + (b.face > 0 ? 70 : 10), y: b.y + 6, text: 'z', z: true },

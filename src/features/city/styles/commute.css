@@ -55,9 +55,15 @@
   font-size: 26px;
 }
 .job .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
   font: 500 14px var(--mono);
   color: #5b4d6e;
   margin: 4px 0 10px;
+}
+.job .meta .sep {
+  opacity: 0.7;
 }
 .job .lede {
   margin: 0 0 8px;
@@ -144,22 +150,42 @@
 .dots {
   position: absolute;
   left: 50%;
-  bottom: 18px;
+  bottom: 4px;
   transform: translateX(-50%);
   display: flex;
-  gap: 10px;
-}
-.dots i {
-  width: 12px;
-  height: 12px;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px;
   border-radius: var(--r);
-  background: rgba(255, 255, 255, 0.25);
-  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: rgba(14, 10, 20, 0.72);
+}
+.dots button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.dots button::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border-radius: var(--r);
+  background: rgba(255, 255, 255, 0.28);
+  border: 2px solid rgba(255, 255, 255, 0.55);
   transition:
     background 0.3s,
     transform 0.3s;
 }
-.dots i.on {
+.dots button.on::before {
   background: var(--auto);
-  transform: scale(1.25);
+  border-color: var(--auto);
+  transform: scale(1.2);
+}
+.dots button:hover::before {
+  border-color: #fff;
 }

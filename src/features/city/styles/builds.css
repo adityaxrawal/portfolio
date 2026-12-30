@@ -169,6 +169,11 @@
     inset 0 2px 0 #3e3630,
     inset 0 -2px 0 #15110e;
 }
+.dial-wrap {
+  position: relative;
+  width: 76px;
+  height: 76px;
+}
 .dial {
   position: relative;
   width: 76px;
@@ -190,7 +195,7 @@
     inset 0 -4px 0 #a8956c,
     0 1px 0 #120e0b;
 }
-.dial .tick {
+.dial-wrap .tick {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -198,6 +203,9 @@
   margin-left: -5px;
   margin-top: -6px;
   text-align: center;
+  font: 700 10px var(--mono);
+  color: #3a2918;
+  pointer-events: none;
   transform: rotate(var(--at)) translateY(-29px) rotate(calc(-1 * var(--at)));
 }
 .dial .cap {
@@ -373,25 +381,26 @@
 .ctrl input {
   accent-color: var(--acc);
 }
+.simtoggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.simtoggle input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
 .note {
   font-size: 14px;
   color: var(--muted);
 }
-
-.shot {
-  margin: 12px 0;
-  border: 2px solid #0a0f1c;
-  border-radius: var(--r);
-  background: #0a0f1c;
-  box-shadow: 4px 4px 0 #0a0f1c;
-}
-.shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.shot figcaption {
-  padding: 4px 8px;
-  font: 600 11px var(--mono);
-  color: #b7c9be;
+.channel-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
 }

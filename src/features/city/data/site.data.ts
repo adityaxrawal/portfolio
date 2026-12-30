@@ -7,6 +7,7 @@ export const OWNER = {
   email: links.email,
   github: links.githubLink,
   linkedIn: links.linkedInLink,
+  twitter: links.twitterLink,
   resume: links.resumeLink,
 };
 
@@ -15,6 +16,26 @@ export const HERO = {
   lede: "A few years of shipping products taught me how people use data. These days I'm relearning the maths beneath it, from probability and linear algebra to modern C++, to see how markets read the same numbers.",
   photoAlt: 'Aditya Rawal, smiling, in glasses, against a cloudy sky',
   cta: { work: 'See my work', contact: 'Contact me' },
+};
+
+/** The page's sections, in order: the stations on the menu and the footer's links. */
+export const STATIONS = [
+  ['about', 'About'],
+  ['work', 'Work'],
+  ['projects', 'Projects'],
+  ['research', 'Research'],
+  ['skills', 'Skills'],
+  ['contact', 'Contact'],
+] as const;
+
+/** The footer's words. */
+export const FOOTER = {
+  line: 'Good products make hard numbers feel simple. Now I’m learning the numbers behind markets.',
+  heads: { sections: 'Sections', elsewhere: 'Elsewhere', hi: 'Say hi' },
+  top: 'Back to top',
+  hint: 'Click the ball, lamps, lights or turntable',
+  scene:
+    'Aditya’s Bengaluru apartment room at night: a big window draped with fairy lights looking out over Vidhana Soudha, the moon and the Purple Line metro; Aditya at his desk with his laptop, glowing candlestick monitor, books, headphones and lamp; a football, sneakers and diamond rug on the wooden floor; a coffee table with a pizza box and steaming mug beside a beanbag, floor lamp, mini-fridge with magnets and moka pot, vinyl turntable, bookshelf, skateboard, wall clock and framed jersey',
 };
 
 /** Section headings and the one-line intros some sections have. */
@@ -60,7 +81,7 @@ export const BUDDY_TIPS = {
   robot: [
     'Beep. Small robot, big fan of moka pots.',
     'Aditya is learning C++ for low-latency systems.',
-    '2 of his 12 trading strategies are live so far. Nothing goes live until it passes every gate.',
+    '0 of his 12 strategy plugins are promoted to live yet. Nothing goes live until it passes every gate.',
     'He builds enterprise analytics at MathCo.',
   ],
 };
@@ -156,13 +177,12 @@ export type Channel = {
   t: string;
   s: string[];
   repo: string;
+  privateRepo?: boolean;
+  demoUrl?: string;
+  reportUrl?: string;
+  reportLabel?: string;
   note: string;
   ctrl?: boolean;
-  /**
-   * A real screenshot of the app, as a path under public/, e.g.
-   * '/projects/dinero.png'. Shown under the demo when set.
-   */
-  shot?: { src: string; alt: string };
 };
 export const CHANNELS: Channel[] = [
   {
@@ -170,6 +190,9 @@ export const CHANNELS: Channel[] = [
     t: 'I built VANTA to stop trusting pretty backtests. Backtest, paper and live trading share one code path, and nothing goes live until it passes every gate.',
     s: ['Python', 'FastAPI', 'React', 'TanStack Query', 'Parquet'],
     repo: 'algos-dashboard',
+    privateRepo: true,
+    reportUrl: '/reports/vanta-nifty500.html',
+    reportLabel: 'Private repo — read report →',
     note: 'The bars are real t-statistics from my research ledger, green if they survived costs.',
   },
   {
@@ -177,6 +200,8 @@ export const CHANNELS: Channel[] = [
     t: "I didn't want to hand my bank statements to another cloud app. So I built Dinero for macOS, reading bank alerts and statements and reconciling them offline in an encrypted local database.",
     s: ['Rust', 'Tauri v2', 'SQLCipher', 'React 19'],
     repo: 'dinero',
+    reportUrl: '/projects/dinero.html',
+    reportLabel: 'Read case study →',
     note: 'Sample entries, matched the same way Dinero reconciles them locally.',
   },
   {
@@ -184,6 +209,7 @@ export const CHANNELS: Channel[] = [
     t: 'Revising for CFA Level I made me want everything in one quiet tab. I built 1lasthour with the syllabus by topic, formulas rendered in KaTeX and cheat sheets for the final stretch.',
     s: ['React 19', 'Tailwind v4', 'Zustand', 'KaTeX'],
     repo: '1lasthour',
+    demoUrl: 'https://1lasthour.vercel.app',
     note: 'A few cards from the deck, flipping on their own.',
   },
   {
@@ -191,7 +217,8 @@ export const CHANNELS: Channel[] = [
     t: 'One equity curve makes a strategy look far calmer than it is. I built this to run a win rate and reward-to-risk through hundreds of paths instead, with real charges and Kelly sizing.',
     s: ['React', 'Recharts', 'Web Workers'],
     repo: 'trade-simulator',
-    note: 'Move the sliders. The Monte Carlo runs live in your browser.',
+    demoUrl: 'https://trade-simulator-mocha.vercel.app',
+    note: '40-path browser preview with adjustable round-trip cost drag and half-Kelly sizing. Full SEBI/crypto charges live in the linked app.',
     ctrl: true,
   },
   {
@@ -199,7 +226,7 @@ export const CHANNELS: Channel[] = [
     t: 'I wanted to see what happens between a headline landing and a chart moving. News and Reddit streams run through Kafka and PyFlink for sentiment, land in TimescaleDB and show up live.',
     s: ['Python', 'Kafka', 'PyFlink', 'TimescaleDB'],
     repo: 'realtime-market-events',
-    note: 'These packets are sample events, not a live feed.',
+    note: 'Archived prototype pipeline; these packets are sample events, not a live feed.',
   },
 ];
 
@@ -209,7 +236,7 @@ export const SIGNALS: [string, number, boolean][] = [
   ['52W HIGH', 3.6, true],
   ['LOW-VOL', 3.3, true],
   ['REV 5D', 4.16, false],
-  ['INTRA MOM', 6.4, false],
+  ['INTRA MOM', 6.42, false],
 ];
 
 /** CFA Level I formulas, shown on the TV's formula channel: name and formula. */
@@ -264,7 +291,7 @@ export const BOOKS: Book[] = [
   {
     id: 'meyers',
     title: 'Effective Modern C++',
-    spine: 'Effective Modern C++',
+    spine: 'Modern C++',
     author: 'Scott Meyers',
     shelf: 'C++',
     color: '#b5452f',
@@ -322,13 +349,30 @@ export const LEDGER = {
   intro:
     'Testing trading ideas on the NIFTY 500 is teaching me how easily a good-looking chart can lie. I write the rules down before running 2011 to 2025, include real costs and drop whatever fails.',
   board:
-    'MOM 12-1 T=4.35 OK  *  52W HIGH T=3.60 OK  *  LOW-VOL T=3.30 OK  *  REV 5D T=4.16 FAIL AFTER COSTS  *  INTRA MOM T=6.40 FAIL AFTER COSTS  *  EQUITY SLEEVE: OOS SHARPE 0.27, PBO 0.39, VERDICT CLOSED  *  ',
+    'MOM 12-1 T=4.35 OK  *  52W HIGH T=3.60 OK  *  LOW-VOL T=3.30 OK  *  REV 5D T=4.16 FAIL AFTER COSTS  *  INTRA MOM T=6.42 FAIL AFTER COSTS  *  EQUITY SLEEVE: OOS SHARPE 0.27, PBO 0.39, VERDICT CLOSED  *  ',
   facts: [
     ['12', 'strategy plugins built in VANTA'],
-    ['2', 'live so far'],
+    ['0', 'promoted to live yet'],
     ['4,161', 'backend tests behind the platform'],
     ['t = 4.35', '12-1 momentum, after real costs'],
   ] as [string, string][],
+  reportUrl: '/reports/vanta-nifty500.html',
+  reportLabel: 'Read the NIFTY 500 research report →',
+};
+
+export const SKILL_TIERS: Record<string, string> = {
+  React: 'production',
+  TypeScript: 'production',
+  'Next.js': 'production',
+  Python: 'production',
+  FastAPI: 'production',
+  'Node.js': 'production',
+  'AWS Lambda': 'production',
+  PostgreSQL: 'projects',
+  Kafka: 'projects',
+  Docker: 'projects',
+  Rust: 'shipped solo',
+  'C++ (learning)': 'learning',
 };
 
 export const SKILLS: [group: string, items: string[]][] = [
@@ -355,7 +399,7 @@ export const CONTACT = {
   errors: {
     name: 'Tell me your name.',
     nameLength: 'Name must be 2–100 characters.',
-    nameFormat: 'Letters, spaces, hyphens, and apostrophes only.',
+    nameFormat: 'Letters, spaces, periods, hyphens, and apostrophes only.',
     email: 'That email looks off.',
     emailLength: 'Email address is too long.',
     subject: 'Add a subject (3+ characters).',

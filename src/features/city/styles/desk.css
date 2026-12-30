@@ -85,7 +85,7 @@
   margin: 0 4px 10px;
   font: 600 11px var(--mono);
   letter-spacing: 0.14em;
-  color: #9e95ae;
+  color: #c4bcd2;
 }
 .leds {
   display: flex;
@@ -341,13 +341,13 @@
 }
 .bk .spine {
   position: absolute;
-  inset: calc(18 * var(--u)) 0;
+  inset: calc(14 * var(--u)) 0;
   display: grid;
   place-items: center;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font: 700 calc(11 * var(--u)) / 1 var(--mono);
-  letter-spacing: 0.06em;
+  font: 700 calc(10.5 * var(--u)) / 1 var(--mono);
+  letter-spacing: 0.03em;
   white-space: nowrap;
   overflow: hidden;
   transition: opacity 0.15s;

@@ -15,7 +15,7 @@ import { ChannelInfo } from './builds/ChannelInfo';
 import { TvSet } from './builds/TvSet';
 import { useChannelKeys } from './builds/useChannelKeys';
 
-const START: Sim = { win: 52, rr: 1.6, risk: 1 };
+const START: Sim = { win: 52, rr: 1.6, risk: 1, costBps: 0, halfKelly: false };
 
 /** Projects, shown as channels on an old TV with a live demo on the screen. */
 export default function Builds() {
@@ -24,13 +24,23 @@ export default function Builds() {
   const [ch, setCh] = useState(0);
   const [sim, setSim] = useState<Sim>(START);
   const tvRef = useLazyRef(() => createTvState(START));
+  const mountedChRef = useRef(false);
+  const mountedSimRef = useRef(false);
 
   useEffect(() => {
     tvRef.current.since = performance.now();
     tvRef.current.ch = ch;
+    if (!mountedChRef.current) {
+      mountedChRef.current = true;
+      return;
+    }
     beep(200 + ch * 80, 0.15, 'sawtooth', 0.02);
   }, [ch, tvRef]);
   useEffect(() => {
+    if (!mountedSimRef.current) {
+      mountedSimRef.current = true;
+      return;
+    }
     tvRef.current.sim = sim;
     tvRef.current.paths = monteCarlo(sim);
   }, [sim, tvRef]);

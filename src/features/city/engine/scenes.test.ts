@@ -20,7 +20,7 @@ describe('scenes wait until they are sized', () => {
     expect(() => createCity().draw(angry, 16, 12, 0.5, false)).not.toThrow();
   });
   test('the footer draws nothing before build', () => {
-    expect(() => createFooter().draw(angry, 16, false)).not.toThrow();
+    expect(() => createFooter().draw(angry, 16, 12, false)).not.toThrow();
   });
   test('the post box street draws nothing before build', () => {
     expect(createPostScene().draw(angry, 16, false)).toBe(false);

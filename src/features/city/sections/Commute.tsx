@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { JOBS, NOW_CARD, SECTIONS } from '../data/site.data';
+import { FINE } from '../engine/character';
 import { createCommute } from '../engine/commuteScene';
 import { clamp } from '../engine/pixel';
 import { useLazyRef } from '../hooks/useLazyRef';
@@ -45,7 +46,11 @@ function JobCard({ idx }: { idx: number }) {
     <>
       <h3>{j.company}</h3>
       <div className="meta">
-        {j.role} · {j.dates}
+        <span>{j.role}</span>
+        <span className="sep" aria-hidden="true">
+          {' · '}
+        </span>
+        <span>{j.dates}</span>
       </div>
       <p className="lede">{j.pts[0]}</p>
       <ul className={open ? 'open' : undefined}>
@@ -97,6 +102,8 @@ export default function Commute() {
   const { box: stage, canvas } = usePixelCanvas({
     // Smaller pixels on phones, so a whole office and its sign fit on screen.
     scale: phone ? 2 : 3.6,
+    // Aditya is drawn with finer pixels than the street
+    detail: FINE,
     loopTarget: sec,
     build: (w, h) => scene.current.build(w, h),
     frame: (c, now) => {
@@ -111,6 +118,17 @@ export default function Commute() {
     },
   });
 
+  const jumpTo = (i: number) => {
+    const el = sec.current;
+    if (!el) return;
+    const total = el.offsetHeight - window.innerHeight;
+    const top =
+      el.getBoundingClientRect().top +
+      window.scrollY +
+      total * scene.current.stopProgress(i);
+    window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+  };
+
   return (
     <section
       className="commute"
@@ -124,11 +142,18 @@ export default function Commute() {
         <article className={`job${idx < 0 ? ' hide' : ''}`} aria-live="polite">
           {shown >= 0 && <JobCard key={shown} idx={shown} />}
         </article>
-        <div className="dots" aria-hidden="true">
-          {[...JOBS, null].map((_, i) => (
-            <i key={i} className={i === idx ? 'on' : ''} />
+        <nav className="dots" aria-label="Jump to a role">
+          {[...JOBS.map((j) => j.company), NOW_CARD.title].map((label, i) => (
+            <button
+              key={label}
+              type="button"
+              className={i === idx ? 'on' : ''}
+              aria-label={`Jump to ${label}`}
+              aria-current={i === idx ? 'step' : undefined}
+              onClick={() => jumpTo(i)}
+            />
           ))}
-        </div>
+        </nav>
       </div>
     </section>
   );
