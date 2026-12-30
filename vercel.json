@@ -3,13 +3,39 @@
     "ignoreBuildStep": "[[ \"$VERCEL_GIT_COMMIT_REF\" != \"prod-fe\" ]]"
   },
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/writing", "destination": "/notes", "permanent": true },
+    { "source": "/writing/", "destination": "/notes", "permanent": true },
+    {
+      "source": "/writing/:slug.html",
+      "destination": "/notes/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/writing/:slug",
+      "destination": "/notes/:slug",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    { "source": "/notes", "destination": "/index.html" },
+    { "source": "/notes/:path*", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
         { "key": "X-Frame-Options", "value": "DENY" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://portfolio-backend-v1-373822582459.asia-south1.run.app https://vitals.vercel-insights.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
       ]
     },
     {
